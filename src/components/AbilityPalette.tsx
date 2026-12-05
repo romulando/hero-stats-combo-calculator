@@ -80,7 +80,8 @@ export function AbilityPalette({
                     </span>
                   )}
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-mist">
+                {/* Duas linhas de altura fixa: o texto não quebra, então o seletor abaixo não sai do lugar. */}
+                <div className="mt-1 flex h-5 items-center gap-1.5 overflow-hidden whitespace-nowrap text-[11px] text-mist">
                   <DamageBadge type={ab.damageSource === "none" ? null : ab.damageType} />
                   {ab.compute ? (
                     <span className="text-bone/80">fórmula</span>
@@ -88,6 +89,8 @@ export function AbilityPalette({
                     <span className="font-semibold text-bone">{fmt(dmg)} dano</span>
                   ) : null}
                   {mana > 0 && <span className="text-int">{fmt(mana)} mana</span>}
+                </div>
+                <div className="h-4 truncate text-[11px] leading-4 text-mist">
                   {cd > 0 && <span>CD {fmt(cd, cd % 1 ? 1 : 0)}s</span>}
                 </div>
                 <div className="mt-1.5">
@@ -97,7 +100,7 @@ export function AbilityPalette({
                     <LevelPips max={ab.maxLevel} value={lvl} onChange={(l) => onLevelChange(ab.key, l)} />
                   )}
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 border-t border-ink-700/70 pt-1.5 text-[10.5px] text-fog">
+                <div className="mt-1.5 flex min-h-11 flex-wrap content-start items-center gap-x-2.5 gap-y-0.5 border-t border-ink-700/70 pt-1.5 text-[10.5px] text-fog">
                   <span
                     title={`Cast point / backswing — ${
                       ab.animationSource === "liquipedia"
@@ -202,7 +205,7 @@ export function LevelPips({ max, value, onChange }: { max: number; value: number
       <StepButton label="Aumentar nível da skill" disabled={value >= max} onClick={() => onChange(value + 1)}>
         +
       </StepButton>
-      <span className="ml-1 text-[11px] font-semibold text-dota-gold">{value}</span>
+      <span className="ml-1 w-3 text-[11px] font-semibold tabular-nums text-dota-gold">{value}</span>
     </div>
   );
 }
