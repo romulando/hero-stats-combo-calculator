@@ -5,8 +5,9 @@ import type { AbilityDef, Hero } from "@/types/dota";
 import type { DotaDataPayload } from "@/lib/normalize";
 import { applyOverrides } from "@/data/abilitiesData";
 
-// v2: payload com tempos da Liquipedia e apelidos de heróis (invalida o cache antigo).
-const STORAGE_KEY = "dota-calc:data:v2";
+// v3: payload com tempos da Liquipedia (incl. backswing de ataque) e apelidos (invalida caches antigos).
+const STORAGE_KEY = "dota-calc:data:v3";
+const OLD_KEYS = ["dota-calc:data:v1", "dota-calc:data:v2"];
 const TTL_MS = 12 * 60 * 60 * 1000;
 
 interface Stored {
@@ -16,7 +17,7 @@ interface Stored {
 
 function readCache(): DotaDataPayload | null {
   try {
-    localStorage.removeItem("dota-calc:data:v1"); // libera o espaço do formato antigo
+    for (const k of OLD_KEYS) localStorage.removeItem(k); // libera o espaço dos formatos antigos
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const stored = JSON.parse(raw) as Stored;

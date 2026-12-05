@@ -136,7 +136,7 @@ export function CalculatorApp() {
             <HeroHeader hero={hero} />
             <LevelSelector level={ui.level} onChange={(l) => setUi((p) => ({ ...p, level: l }))} />
             <AttributeCards hero={hero} stats={stats} />
-            <StatsGrid stats={stats} />
+            <StatsGrid hero={hero} stats={stats} />
             <ProgressionTable hero={hero} level={ui.level} onSelect={(l) => setUi((p) => ({ ...p, level: l }))} />
 
             {COMBO_PRESETS[hero.shortName] && (

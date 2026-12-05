@@ -141,11 +141,12 @@ function Stat({ label, value, sub, hint }: { label: string; value: string; sub?:
   );
 }
 
-export function StatsGrid({ stats }: { stats: HeroLevelStats }) {
+export function StatsGrid({ hero, stats }: { hero: Hero; stats: HeroLevelStats }) {
+  const asFactor = stats.attackSpeed / 100;
   return (
     <div className="panel p-4">
       <h2 className="panel-title mb-3">Status detalhados</h2>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-5">
         <Stat label="HP" value={fmt(stats.hp)} sub={`+${fmt(stats.hpRegen, 2)} regen/s`} hint="base_health + 22 × STR" />
         <Stat label="Mana" value={fmt(stats.mana)} sub={`+${fmt(stats.manaRegen, 2)} regen/s`} hint="base_mana + 12 × INT" />
         <Stat
@@ -164,8 +165,24 @@ export function StatsGrid({ stats }: { stats: HeroLevelStats }) {
         <Stat
           label="Tempo por ataque"
           value={`${fmt(stats.attackTime, 3)}s`}
-          sub={`point ${fmt(stats.attackPoint, 2)}s · backswing ${stats.attackBackswingEstimated ? "N/A*" : `${fmt(stats.attackBackswing, 2)}s`}`}
-          hint="BAT / (AS / 100) · attack point e backswing escalados pela AS (backswing: Liquipedia)"
+          sub="ciclo completo do ataque"
+          hint="BAT / (AS / 100)"
+        />
+        <Stat
+          label="Pré-ataque (attack point)"
+          value={`${fmt(stats.attackPoint, 3)}s`}
+          sub={`base ${fmt(hero.attack_point, 2)}s ÷ ${fmt(asFactor, 2)}`}
+          hint="Tempo do início da animação até o golpe sair. Escala com a attack speed. Fonte: OpenDota (Liquipedia como reserva)."
+        />
+        <Stat
+          label="Pós-ataque (backswing)"
+          value={stats.attackBackswingEstimated ? "N/A*" : `${fmt(stats.attackBackswing, 3)}s`}
+          sub={
+            stats.attackBackswingEstimated || hero.attack_backswing == null
+              ? "sem dado na Liquipedia"
+              : `base ${fmt(hero.attack_backswing, 2)}s ÷ ${fmt(asFactor, 2)}`
+          }
+          hint="Resto da animação depois do golpe (pode ser cortado). Escala com a attack speed. Fonte: Liquipedia."
         />
         <Stat label="Ataques/seg" value={fmt(stats.attacksPerSecond, 2)} sub={`Vel. mov. ${fmt(stats.moveSpeed)}`} hint="AS / (100 × BAT)" />
       </div>
@@ -185,6 +202,8 @@ const COLUMNS: { key: keyof HeroLevelStats; label: string; digits: number }[] = 
   { key: "attackAvg", label: "Dano médio", digits: 1 },
   { key: "attackSpeed", label: "AS", digits: 0 },
   { key: "attackTime", label: "s/ataque", digits: 3 },
+  { key: "attackPoint", label: "Pré-atq", digits: 3 },
+  { key: "attackBackswing", label: "Pós-atq", digits: 3 },
   { key: "attacksPerSecond", label: "Ataques/s", digits: 2 },
 ];
 

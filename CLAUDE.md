@@ -36,7 +36,7 @@ dotaconstants hero_abil. ┘      │  cache em memória de 6h; se falhar → sr
                              canalização; cast point (jogo) e backswing (Liquipedia)
                                 ▼  JSON (~775 KB)
                          src/lib/useDotaData.ts  (cliente)
-                           • localStorage "dota-calc:data:v2", TTL 12h
+                           • localStorage "dota-calc:data:v3", TTL 12h
                            • applyOverrides() de src/data/abilitiesData.ts (ajustes finos e fórmulas)
                                 ▼
                          src/components/CalculatorApp.tsx → painéis e construtor de combo
@@ -45,7 +45,7 @@ dotaconstants hero_abil. ┘      │  cache em memória de 6h; se falhar → sr
 ```
 
 > ⚠️ **Mudou o formato do payload** (novos campos em `Hero`/`AbilityDef` vindos do servidor)? Troque a chave
-> `STORAGE_KEY` em `src/lib/useDotaData.ts` (ex.: `v2` → `v3`) e apague a chave antiga em `readCache()`.
+> `STORAGE_KEY` em `src/lib/useDotaData.ts` (ex.: `v3` → `v4`) e coloque a chave antiga em `OLD_KEYS`, para ela ser apagada.
 > Senão, o navegador dos usuários continua usando o payload antigo por até 12h.
 
 ## Mapa de arquivos
@@ -75,7 +75,7 @@ src/
   components/
     CalculatorApp.tsx     orquestra tudo, persiste a UI, carrega presets
     HeroList.tsx          grade de heróis, filtros por atributo/mapeados, busca com apelidos
-    HeroStatsPanel.tsx    HeroHeader, LevelSelector (−/+ e slider), AttributeCards, StatsGrid, ProgressionTable
+    HeroStatsPanel.tsx    HeroHeader, LevelSelector (−/+ e slider), AttributeCards, StatsGrid (com pré/pós-ataque), ProgressionTable
     ComboBuilder.tsx      layout do construtor: esquerda (alvo → ataque básico → habilidades), direita (sequência → resumo)
     AbilityPalette.tsx    cards de habilidade, BasicAttackCard, LevelPips (quadradinhos + −/+), StepButton
     ComboSequence.tsx     etapas do combo (arrastar pela alça ⋮⋮, ⚙ ajustes, ChargeControl)
