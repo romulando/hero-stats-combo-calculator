@@ -7,7 +7,21 @@ import { PAYLOAD_SCHEMA } from "./payloadSchema";
 // Dados da Liquipedia (fonte principal; CC-BY-SA 3.0). Chegam por parâmetro: ao vivo (liquipediaCache.ts) ou a reserva.
 import type { LiquipediaAbility, LiquipediaData, LiquipediaHero } from "./liquipedia";
 
+// Dados do jogo instalado (npm run extract:vpk): valem mais que Liquipedia/OpenDota nos campos que trazem.
+import vpkHeroes from "@/data/vpk/heroes.json";
+import vpkAbilities from "@/data/vpk/abilities.json";
+
 export { STEAM_CDN };
+
+const VPK_HEROES = vpkHeroes.heroes as Record<string, Record<string, number>>;
+const VPK_ABILITIES = vpkAbilities.abilities as Record<
+  string,
+  { manaCostByLevel?: number[]; cooldownByLevel?: number[]; castPoint?: number }
+>;
+const differs = (a: number[], b: number[]) =>
+  Array.from({ length: Math.max(a.length, b.length) }, (_, i) => i).some(
+    (i) => Math.abs((a[i] ?? a[a.length - 1]) - (b[i] ?? b[b.length - 1])) > 0.011,
+  );
 
 export const DEFAULT_CAST_POINT = 0.3;
 export const DEFAULT_BACKSWING = 0.5;
@@ -79,10 +93,11 @@ const ATTRS: PrimaryAttr[] = ["str", "agi", "int", "all"];
 export function normalizeHero(raw: RawHero, lq?: LiquipediaHero): Hero {
   const shortName = raw.name.replace("npc_dota_hero_", "");
   const lqNum = (field: string) => (typeof lq?.[field] === "number" ? (lq[field] as number) : undefined);
-  /** Liquipedia primeiro; sem o campo, usa o OpenDota. */
-  const stat = (field: string, fallback = 0) => lqNum(field) ?? num(raw[field], fallback);
+  const game = VPK_HEROES[shortName];
+  /** Jogo (VPK) primeiro, depois Liquipedia; sem o campo, usa o OpenDota. */
+  const stat = (field: string, fallback = 0) => game?.[field] ?? lqNum(field) ?? num(raw[field], fallback);
   // No OpenDota, `base_attack_time` guarda o attack speed base (100), não o BAT.
-  const baseAS = lqNum("base_attack_speed") ?? num(raw.base_attack_time, 100);
+  const baseAS = game?.base_attack_speed ?? lqNum("base_attack_speed") ?? num(raw.base_attack_time, 100);
   const primary = lq?.primary_attr ?? raw.primary_attr;
   return {
     id: raw.id,
@@ -113,7 +128,7 @@ export function normalizeHero(raw: RawHero, lq?: LiquipediaHero): Hero {
     attack_point: stat("attack_point", 0.4),
     attack_backswing: lqNum("attack_backswing"),
     move_speed: stat("move_speed"),
-    statsSource: lq ? "liquipedia" : "opendota",
+    statsSource: game ? "jogo" : lq ? "liquipedia" : "opendota",
     statsPatch: lq?.patch,
     aliases: buildHeroAliases(shortName, raw.localized_name, Array.isArray(raw.aliases) ? (raw.aliases as string[]) : []),
   };
@@ -240,6 +255,25 @@ export function normalizeAbility(key: string, raw: RawAbility, lq?: LiquipediaAb
   // Cast point e backswing: Liquipedia → dotaconstants (só cast point) → padrão estimado.
   const castPoint = prefer("cast point", lq?.castPoint, attribs.abilitycastpoint?.[0]);
   const lqBackswing = lq?.castBackswing;
+
+  // Jogo (VPK): corrige mana, cooldown e cast point das habilidades ativas quando diferem.
+  const game = behaviors.includes("Passive") || behaviors.includes("Hidden") ? undefined : VPK_ABILITIES[key];
+  const fromGame: string[] = [];
+  const useGame = (label: string, gameValue: number[] | undefined, current: number[]) => {
+    const value = clip(gameValue);
+    if (!value?.length || !current.length || !differs(value, current)) return current;
+    fromGame.push(label);
+    const i = fromLiquipedia.indexOf(label);
+    if (i >= 0) fromLiquipedia.splice(i, 1);
+    return value;
+  };
+  const finalMana = useGame("mana", game?.manaCostByLevel, manaCostByLevel);
+  const finalCooldown = useGame("cooldown", game?.cooldownByLevel, cooldownByLevel);
+  const finalCastPoint = useGame(
+    "cast point",
+    game?.castPoint !== undefined ? [game.castPoint] : undefined,
+    [castPoint ?? DEFAULT_CAST_POINT],
+  )[0];
   const lqDamageType = lq?.damageType && (hasDamage || raw.dmg_type) ? lq.damageType : undefined;
 
   return {
@@ -253,9 +287,9 @@ export function normalizeAbility(key: string, raw: RawAbility, lq?: LiquipediaAb
     isHidden: behaviors.includes("Hidden"),
     maxLevel,
     damageByLevel,
-    manaCostByLevel,
-    cooldownByLevel,
-    castPoint: castPoint ?? DEFAULT_CAST_POINT,
+    manaCostByLevel: finalMana,
+    cooldownByLevel: finalCooldown,
+    castPoint: finalCastPoint,
     castBackswing: lqBackswing ?? DEFAULT_BACKSWING,
     damageDelay: inferDelay(attribs),
     damageDuration: isChanneled ? channelTime : damageDuration,
@@ -265,6 +299,7 @@ export function normalizeAbility(key: string, raw: RawAbility, lq?: LiquipediaAb
     damageSource: !hasDamage ? "none" : lqDamage ? "liquipedia" : "auto",
     lqTraits: lq?.traits,
     fromLiquipedia,
+    fromGame,
     backswingEstimated: lqBackswing === undefined,
     animationSource: lqBackswing !== undefined ? "liquipedia" : "default",
   };

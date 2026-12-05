@@ -30,9 +30,14 @@ export function HeroHeader({ hero }: { hero: Hero }) {
             )}
             <span
               className="rounded bg-ink-700/70 px-2 py-0.5 text-[11px] text-fog"
-              title="Status base: Liquipedia primeiro, OpenDota quando a Liquipedia não tiver o campo"
+              title="Status base: arquivos do jogo primeiro, depois Liquipedia e OpenDota"
             >
-              Status: {hero.statsSource === "liquipedia" ? `Liquipedia${hero.statsPatch ? ` ${hero.statsPatch}` : ""}` : "OpenDota"}
+              Status:{" "}
+              {hero.statsSource === "jogo"
+                ? "arquivos do jogo"
+                : hero.statsSource === "liquipedia"
+                  ? `Liquipedia${hero.statsPatch ? ` ${hero.statsPatch}` : ""}`
+                  : "OpenDota"}
             </span>
             {hero.roles.map((r) => (
               <span key={r} className="rounded bg-ink-700/70 px-2 py-0.5 text-[11px] text-mist">

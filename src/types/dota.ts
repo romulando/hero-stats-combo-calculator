@@ -38,8 +38,8 @@ export interface Hero {
   /** Backswing do ataque (Liquipedia `atkbacks`); ausente se a fonte não trouxer. */
   attack_backswing?: number;
   move_speed: number;
-  /** De onde vieram os status base: Liquipedia (prioridade) ou OpenDota (reserva). */
-  statsSource: "liquipedia" | "opendota";
+  /** De onde vieram os status base: jogo instalado (VPK), Liquipedia ou OpenDota (reserva). */
+  statsSource: "jogo" | "liquipedia" | "opendota";
   /** Patch dos dados da Liquipedia (ex.: "7.41f"). */
   statsPatch?: string;
   /** Nomes alternativos para busca (ex.: "sf", "nevermore"). */
@@ -163,6 +163,8 @@ export interface AbilityDef {
   lqTraits?: Record<string, number[]>;
   /** Campos que vieram da Liquipedia (mana, cooldown, dano, cast point, alcance). */
   fromLiquipedia?: string[];
+  /** Campos corrigidos pelos arquivos do jogo (VPK). */
+  fromGame?: string[];
   /** Indica se cast point / backswing são estimados (não vêm dos dados). */
   backswingEstimated: boolean;
   /** De onde vêm os tempos de animação: Liquipedia, ajuste manual ou padrão estimado. */

@@ -8,7 +8,8 @@
     "start": "next start -p 5000",
     "typecheck": "tsc --noEmit",
     "snapshot": "node scripts/build-snapshot.mjs",
-    "scrape:liquipedia": "tsx scripts/scrape-liquipedia.ts"
+    "scrape:liquipedia": "tsx scripts/scrape-liquipedia.ts",
+    "extract:vpk": "tsx scripts/extract-vpk.ts"
   },
   "dependencies": {
     "next": "^16.5.0",

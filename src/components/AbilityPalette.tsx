@@ -63,6 +63,14 @@ export function AbilityPalette({
                 <div className="flex items-center gap-1.5">
                   <span className="truncate text-sm font-semibold text-bone">{ab.name}</span>
                   {ab.isPassive && <span className="text-[10px] uppercase text-fog">passiva</span>}
+                  {!!ab.fromGame?.length && (
+                    <span
+                      className="shrink-0 rounded bg-dota-gold/15 px-1 text-[9px] font-semibold uppercase tracking-wider text-dota-gold"
+                      title={`Corrigido pelos arquivos do jogo: ${ab.fromGame.join(", ")}.`}
+                    >
+                      Jogo
+                    </span>
+                  )}
                   {!!ab.fromLiquipedia?.length && (
                     <span
                       className="ml-auto shrink-0 rounded bg-ink-700/70 px-1 text-[9px] font-semibold uppercase tracking-wider text-fog"

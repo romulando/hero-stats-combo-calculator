@@ -1,0 +1,7560 @@
+{
+ "source": "Dota 2 instalado (pak01_dir.vpk, somente leitura)",
+ "gameFilesDate": "2026-12-05T07:56:07.193Z",
+ "abilities": {
+  "abaddon_death_coil": {
+   "manaCostByLevel": [
+    50,
+    55,
+    60,
+    65
+   ],
+   "cooldownByLevel": [
+    8,
+    7,
+    6,
+    5
+   ],
+   "castPoint": 0.25
+  },
+  "abaddon_aphotic_shield": {
+   "manaCostByLevel": [
+    110,
+    120,
+    130,
+    140
+   ],
+   "cooldownByLevel": [
+    13,
+    11,
+    9,
+    7
+   ],
+   "castPoint": 0.3
+  },
+  "abaddon_borrowed_time": {
+   "cooldownByLevel": [
+    85,
+    75,
+    65
+   ]
+  },
+  "abyssal_underlord_firestorm": {
+   "manaCostByLevel": [
+    110,
+    125,
+    140,
+    155
+   ],
+   "cooldownByLevel": [
+    16,
+    15,
+    14,
+    13
+   ],
+   "castPoint": 0.5
+  },
+  "abyssal_underlord_pit_of_malice": {
+   "manaCostByLevel": [
+    110,
+    120,
+    130,
+    140
+   ],
+   "cooldownByLevel": [
+    30,
+    25,
+    20,
+    15
+   ],
+   "castPoint": 0.25
+  },
+  "abyssal_underlord_dark_rift": {
+   "manaCostByLevel": [
+    100,
+    200,
+    300
+   ],
+   "cooldownByLevel": [
+    110,
+    100,
+    90
+   ],
+   "castPoint": 0.6
+  },
+  "abyssal_underlord_dark_portal": {
+   "manaCostByLevel": [
+    175
+   ],
+   "cooldownByLevel": [
+    115,
+    105,
+    95
+   ]
+  },
+  "alchemist_berserk_potion": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    35
+   ],
+   "castPoint": 0.2
+  },
+  "alchemist_acid_spray": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    21
+   ],
+   "castPoint": 0.1
+  },
+  "alchemist_unstable_concoction": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    17
+   ]
+  },
+  "alchemist_unstable_concoction_throw": {
+   "castPoint": 0.2
+  },
+  "alchemist_goblins_greed": {
+   "castPoint": 0.2
+  },
+  "alchemist_chemical_rage": {
+   "manaCostByLevel": [
+    50,
+    75,
+    100
+   ],
+   "cooldownByLevel": [
+    60
+   ]
+  },
+  "ancient_apparition_cold_feet": {
+   "manaCostByLevel": [
+    110,
+    115,
+    120,
+    125
+   ],
+   "cooldownByLevel": [
+    15,
+    13,
+    11,
+    9
+   ],
+   "castPoint": 0.01
+  },
+  "ancient_apparition_ice_vortex": {
+   "manaCostByLevel": [
+    40,
+    55,
+    70,
+    85
+   ],
+   "cooldownByLevel": [
+    10,
+    8,
+    6,
+    4
+   ],
+   "castPoint": 0.01
+  },
+  "ancient_apparition_chilling_touch": {
+   "manaCostByLevel": [
+    30
+   ],
+   "cooldownByLevel": [
+    10,
+    7.5,
+    5,
+    2.5
+   ]
+  },
+  "ancient_apparition_ice_blast": {
+   "manaCostByLevel": [
+    175
+   ],
+   "cooldownByLevel": [
+    50,
+    45,
+    40
+   ],
+   "castPoint": 0.01
+  },
+  "ancient_apparition_ice_blast_release": {
+   "cooldownByLevel": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ancient_apparition_ice_age": {
+   "manaCostByLevel": [
+    200
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.01
+  },
+  "antimage_blink": {
+   "manaCostByLevel": [
+    60,
+    55,
+    50,
+    45
+   ],
+   "cooldownByLevel": [
+    10.5,
+    9,
+    7.5,
+    6
+   ],
+   "castPoint": 0.4
+  },
+  "antimage_counterspell": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    15,
+    11,
+    7,
+    3
+   ]
+  },
+  "antimage_counterspell_ally": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    3
+   ]
+  },
+  "antimage_mana_void": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    100,
+    85,
+    70
+   ],
+   "castPoint": 0.3
+  },
+  "antimage_mana_overload": {
+   "manaCostByLevel": [
+    50
+   ],
+   "castPoint": 0.2
+  },
+  "arc_warden_scepter": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 0.15
+  },
+  "arc_warden_flux": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    16
+   ],
+   "castPoint": 0.3
+  },
+  "arc_warden_magnetic_field": {
+   "manaCostByLevel": [
+    60,
+    70,
+    80,
+    90
+   ],
+   "cooldownByLevel": [
+    20,
+    19,
+    18,
+    17
+   ],
+   "castPoint": 0.3
+  },
+  "arc_warden_spark_wraith": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "castPoint": 0.3
+  },
+  "arc_warden_tempest_double": {
+   "cooldownByLevel": [
+    60,
+    55,
+    50
+   ],
+   "castPoint": 0.15
+  },
+  "arc_warden_tempest_recall": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    50
+   ],
+   "castPoint": 0.3
+  },
+  "axe_berserkers_call": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "axe_battle_hunger": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    20,
+    15,
+    10,
+    5
+   ],
+   "castPoint": 0.3
+  },
+  "axe_counter_helix": {
+   "cooldownByLevel": [
+    0.3
+   ]
+  },
+  "axe_culling_blade": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    80,
+    75,
+    70
+   ],
+   "castPoint": 0.3
+  },
+  "bane_enfeeble": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    22,
+    17,
+    12,
+    7
+   ],
+   "castPoint": 0.2
+  },
+  "bane_brain_sap": {
+   "manaCostByLevel": [
+    105,
+    120,
+    135,
+    150
+   ],
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.2
+  },
+  "bane_fiends_grip": {
+   "manaCostByLevel": [
+    200,
+    300,
+    400
+   ],
+   "cooldownByLevel": [
+    125,
+    110,
+    95
+   ],
+   "castPoint": 0.2
+  },
+  "bane_nightmare": {
+   "manaCostByLevel": [
+    120,
+    130,
+    140,
+    150
+   ],
+   "cooldownByLevel": [
+    25,
+    22,
+    19,
+    16
+   ],
+   "castPoint": 0.4
+  },
+  "batrider_sticky_napalm": {
+   "manaCostByLevel": [
+    25
+   ],
+   "cooldownByLevel": [
+    4
+   ]
+  },
+  "batrider_flamebreak": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    22,
+    19,
+    16,
+    13
+   ],
+   "castPoint": 0.2
+  },
+  "batrider_firefly": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    48,
+    42,
+    36,
+    30
+   ]
+  },
+  "batrider_flaming_lasso": {
+   "manaCostByLevel": [
+    125,
+    150,
+    175
+   ],
+   "cooldownByLevel": [
+    90,
+    75,
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "beastmaster_mark_of_the_beast": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    16
+   ],
+   "castPoint": 0.2
+  },
+  "beastmaster_wild_axes": {
+   "manaCostByLevel": [
+    65
+   ],
+   "cooldownByLevel": [
+    8
+   ],
+   "castPoint": 0.3
+  },
+  "beastmaster_summon_razorback": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "beastmaster_summon_thunderhide": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "beastmaster_hawk_dive": {
+   "castPoint": 0.4
+  },
+  "beastmaster_hawk_perch": {
+   "cooldownByLevel": [
+    1
+   ]
+  },
+  "beastmaster_summon_raptor": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.3
+  },
+  "beastmaster_summon_raptor_attack": {
+   "cooldownByLevel": [
+    10
+   ]
+  },
+  "beastmaster_primal_roar": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    90,
+    75,
+    60
+   ],
+   "castPoint": 0.5
+  },
+  "bloodseeker_bloodrage": {
+   "cooldownByLevel": [
+    14,
+    12,
+    10,
+    8
+   ]
+  },
+  "bloodseeker_blood_bath": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "bloodseeker_thirst": {
+   "castPoint": 0.3
+  },
+  "bloodseeker_rupture": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    75,
+    70,
+    65
+   ],
+   "castPoint": 0.4
+  },
+  "bloodseeker_blood_mist": {
+   "cooldownByLevel": [
+    3
+   ],
+   "castPoint": 0.5
+  },
+  "bloodseeker_sanguivore": {
+   "castPoint": 0.3
+  },
+  "bounty_hunter_shuriken_toss": {
+   "manaCostByLevel": [
+    75,
+    85,
+    95,
+    105
+   ],
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.3
+  },
+  "bounty_hunter_jinada": {
+   "cooldownByLevel": [
+    9,
+    7,
+    5,
+    3
+   ]
+  },
+  "bounty_hunter_wind_walk": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    18,
+    17,
+    16,
+    15
+   ]
+  },
+  "bounty_hunter_wind_walk_ally": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    15
+   ]
+  },
+  "bounty_hunter_track": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    6,
+    5,
+    4
+   ],
+   "castPoint": 0.3
+  },
+  "bounty_hunter_lookout": {
+   "manaCostByLevel": [
+    30
+   ],
+   "cooldownByLevel": [
+    18
+   ],
+   "castPoint": 0.1
+  },
+  "brewmaster_thunder_clap": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "brewmaster_drunken_haze": {
+   "manaCostByLevel": [
+    25
+   ],
+   "cooldownByLevel": [
+    11,
+    9,
+    7,
+    5
+   ],
+   "castPoint": 0.2
+  },
+  "brewmaster_cinder_brew": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    19,
+    17,
+    15,
+    13
+   ],
+   "castPoint": 0.2
+  },
+  "brewmaster_drunken_brawler_brew_up": {
+   "cooldownByLevel": [
+    9
+   ]
+  },
+  "brewmaster_primal_split": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250,
+    250
+   ],
+   "cooldownByLevel": [
+    140,
+    130,
+    120
+   ],
+   "castPoint": 0.55
+  },
+  "brewmaster_primal_split_cancel": {
+   "cooldownByLevel": [
+    3
+   ]
+  },
+  "brewmaster_primal_companion": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "brewmaster_earth_hurl_boulder": {
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.25
+  },
+  "brewmaster_void_astral_pulse": {
+   "cooldownByLevel": [
+    12
+   ],
+   "castPoint": 0.15
+  },
+  "brewmaster_storm_dispel_magic": {
+   "manaCostByLevel": [
+    75,
+    75,
+    75,
+    75
+   ],
+   "cooldownByLevel": [
+    4
+   ],
+   "castPoint": 0.4
+  },
+  "brewmaster_storm_cyclone": {
+   "manaCostByLevel": [
+    150,
+    150,
+    150,
+    150
+   ],
+   "cooldownByLevel": [
+    8
+   ],
+   "castPoint": 0.4
+  },
+  "brewmaster_storm_wind_walk": {
+   "manaCostByLevel": [
+    75,
+    75,
+    75,
+    75
+   ],
+   "cooldownByLevel": [
+    20,
+    14,
+    8,
+    6
+   ]
+  },
+  "brewmaster_fire_pull": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    8
+   ],
+   "castPoint": 0.1
+  },
+  "bristleback_hairball": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.1
+  },
+  "bristleback_viscous_nasal_goo": {
+   "manaCostByLevel": [
+    10,
+    15,
+    20,
+    25
+   ],
+   "cooldownByLevel": [
+    1.75
+   ],
+   "castPoint": 0.3
+  },
+  "bristleback_quill_spray": {
+   "manaCostByLevel": [
+    35,
+    35,
+    35,
+    35
+   ],
+   "cooldownByLevel": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "broodmother_spawn_spiderlings": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    9,
+    8,
+    7
+   ],
+   "castPoint": 0.2
+  },
+  "broodmother_spin_web": {
+   "manaCostByLevel": [
+    40
+   ],
+   "castPoint": 0.4
+  },
+  "broodmother_silken_bola": {
+   "manaCostByLevel": [
+    70,
+    75,
+    80,
+    85
+   ],
+   "cooldownByLevel": [
+    24,
+    20,
+    16,
+    12
+   ],
+   "castPoint": 0.1
+  },
+  "broodmother_insatiable_hunger": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    45,
+    40,
+    35,
+    30
+   ],
+   "castPoint": 0.2
+  },
+  "broodmother_sticky_snare": {
+   "manaCostByLevel": [
+    70
+   ],
+   "castPoint": 0.2
+  },
+  "centaur_hoof_stomp": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ]
+  },
+  "centaur_double_edge": {
+   "cooldownByLevel": [
+    3.5
+   ],
+   "castPoint": 0.25
+  },
+  "centaur_stampede": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    100,
+    95,
+    90
+   ]
+  },
+  "centaur_work_horse": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    35
+   ]
+  },
+  "centaur_mount": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "centaur_overrun": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    16
+   ]
+  },
+  "chaos_knight_chaos_bolt": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    13,
+    12,
+    11,
+    10
+   ],
+   "castPoint": 0.4
+  },
+  "chaos_knight_reality_rift": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ],
+   "castPoint": 0.25
+  },
+  "chaos_knight_phantasm": {
+   "manaCostByLevel": [
+    100,
+    200,
+    300
+   ],
+   "cooldownByLevel": [
+    85,
+    80,
+    75
+   ],
+   "castPoint": 0.4
+  },
+  "chaos_knight_armageddon": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.4
+  },
+  "chaos_knight_armageddons_flank": {
+   "manaCostByLevel": [
+    25
+   ],
+   "cooldownByLevel": [
+    20
+   ]
+  },
+  "chaos_knight_armageddons_flank_end": {
+   "cooldownByLevel": [
+    0.3
+   ]
+  },
+  "chen_penitence": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    20,
+    17,
+    14,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "chen_test_of_faith": {
+   "manaCostByLevel": [
+    60,
+    80,
+    100,
+    120
+   ],
+   "cooldownByLevel": [
+    16
+   ],
+   "castPoint": 0.3
+  },
+  "chen_divine_favor": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.2
+  },
+  "chen_test_of_faith_teleport": {
+   "manaCostByLevel": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "cooldownByLevel": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "castPoint": 0.3
+  },
+  "chen_holy_persuasion": {
+   "manaCostByLevel": [
+    110,
+    130,
+    150,
+    170
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.3
+  },
+  "chen_martyrdom": {
+   "castPoint": 0.3
+  },
+  "chen_hand_of_god": {
+   "manaCostByLevel": [
+    200,
+    300,
+    400
+   ],
+   "cooldownByLevel": [
+    150,
+    130,
+    110
+   ],
+   "castPoint": 0.3
+  },
+  "chen_zealot": {
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "clinkz_strafe": {
+   "manaCostByLevel": [
+    55,
+    60,
+    65,
+    70
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ]
+  },
+  "clinkz_burning_barrage": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    17
+   ],
+   "castPoint": 0.2
+  },
+  "clinkz_searing_arrows": {
+   "manaCostByLevel": [
+    10
+   ]
+  },
+  "clinkz_wind_walk": {
+   "manaCostByLevel": [
+    80,
+    105,
+    130
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18
+   ]
+  },
+  "clinkz_burning_army": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    70
+   ]
+  },
+  "clinkz_scepter": {
+   "cooldownByLevel": [
+    7
+   ]
+  },
+  "clinkz_death_pact": {
+   "manaCostByLevel": [
+    50
+   ],
+   "castPoint": 0.2
+  },
+  "clinkz_tar_bomb": {
+   "manaCostByLevel": [
+    45,
+    50,
+    55,
+    60
+   ],
+   "cooldownByLevel": [
+    7,
+    6,
+    5,
+    4
+   ],
+   "castPoint": 0.2
+  },
+  "crystal_maiden_let_it_go": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.1
+  },
+  "crystal_maiden_crystal_nova": {
+   "manaCostByLevel": [
+    115,
+    135,
+    155,
+    175
+   ],
+   "cooldownByLevel": [
+    11,
+    10,
+    9,
+    8
+   ],
+   "castPoint": 0.3
+  },
+  "crystal_maiden_frostbite": {
+   "manaCostByLevel": [
+    125,
+    135,
+    145,
+    155
+   ],
+   "cooldownByLevel": [
+    9,
+    8,
+    7,
+    6
+   ],
+   "castPoint": 0.3
+  },
+  "crystal_maiden_freezing_field": {
+   "manaCostByLevel": [
+    250,
+    425,
+    600
+   ],
+   "cooldownByLevel": [
+    110,
+    100,
+    90
+   ]
+  },
+  "crystal_maiden_freezing_field_stop": {
+   "cooldownByLevel": [
+    1
+   ]
+  },
+  "crystal_maiden_crystal_clone": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    12
+   ]
+  },
+  "dark_seer_normal_punch": {
+   "cooldownByLevel": [
+    10
+   ]
+  },
+  "dark_seer_vacuum": {
+   "manaCostByLevel": [
+    60,
+    90,
+    120,
+    150
+   ],
+   "cooldownByLevel": [
+    50,
+    42,
+    34,
+    26
+   ],
+   "castPoint": 0.4
+  },
+  "dark_seer_ion_shell": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "castPoint": 0.2
+  },
+  "dark_seer_surge": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    24,
+    19,
+    14,
+    9
+   ],
+   "castPoint": 0.4
+  },
+  "dark_seer_wall_of_replica": {
+   "manaCostByLevel": [
+    125,
+    250,
+    375
+   ],
+   "cooldownByLevel": [
+    80,
+    80,
+    80
+   ],
+   "castPoint": 0.2
+  },
+  "dark_willow_bramble_maze": {
+   "manaCostByLevel": [
+    100,
+    120,
+    140,
+    160
+   ],
+   "cooldownByLevel": [
+    22
+   ],
+   "castPoint": 0.3
+  },
+  "dark_willow_bedlam": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "dark_willow_terrorize": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 1
+  },
+  "dark_willow_shadow_realm": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    21,
+    19,
+    17,
+    15
+   ]
+  },
+  "dark_willow_cursed_crown": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.2
+  },
+  "dawnbreaker_fire_wreath": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.1
+  },
+  "dawnbreaker_celestial_hammer": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "dawnbreaker_converge": {
+   "cooldownByLevel": [
+    0.25
+   ]
+  },
+  "dawnbreaker_solar_guardian": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    110,
+    100,
+    90
+   ],
+   "castPoint": 0.1
+  },
+  "dawnbreaker_land": {
+   "cooldownByLevel": [
+    2
+   ]
+  },
+  "dazzle_rain_of_vermin": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.1
+  },
+  "dazzle_poison_touch": {
+   "manaCostByLevel": [
+    125,
+    130,
+    135,
+    140
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ],
+   "castPoint": 0.3
+  },
+  "dazzle_shallow_grave": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    30,
+    26,
+    22,
+    18
+   ],
+   "castPoint": 0.3
+  },
+  "dazzle_shadow_wave": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    10,
+    9,
+    8,
+    7
+   ],
+   "castPoint": 0.3
+  },
+  "dazzle_weave": {
+   "manaCostByLevel": [
+    100,
+    100,
+    100
+   ],
+   "cooldownByLevel": [
+    40,
+    40,
+    40
+   ],
+   "castPoint": 0.3
+  },
+  "dazzle_bad_juju": {
+   "cooldownByLevel": [
+    3
+   ],
+   "castPoint": 0.2
+  },
+  "dazzle_good_juju": {
+   "castPoint": 0.2
+  },
+  "dazzle_nothl_projection": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    70,
+    60,
+    50
+   ],
+   "castPoint": 0.2
+  },
+  "death_prophet_carrion_swarm": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    10,
+    9,
+    8,
+    7
+   ],
+   "castPoint": 0.2
+  },
+  "death_prophet_silence": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.2
+  },
+  "death_prophet_spirit_siphon": {
+   "manaCostByLevel": [
+    60
+   ],
+   "castPoint": 0.1
+  },
+  "death_prophet_exorcism": {
+   "manaCostByLevel": [
+    200,
+    300,
+    400
+   ],
+   "cooldownByLevel": [
+    145,
+    135,
+    125
+   ],
+   "castPoint": 0.5
+  },
+  "disruptor_thunder_strike": {
+   "manaCostByLevel": [
+    115,
+    120,
+    125,
+    130
+   ],
+   "cooldownByLevel": [
+    18,
+    15,
+    12,
+    9
+   ],
+   "castPoint": 0.05
+  },
+  "disruptor_glimpse": {
+   "manaCostByLevel": [
+    70,
+    85,
+    100,
+    115
+   ],
+   "cooldownByLevel": [
+    24,
+    22,
+    20,
+    18
+   ],
+   "castPoint": 0.05
+  },
+  "disruptor_kinetic_field": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.05
+  },
+  "disruptor_kinetic_fence": {
+   "manaCostByLevel": [
+    50
+   ],
+   "castPoint": 0.05
+  },
+  "disruptor_static_storm": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    100,
+    85,
+    70
+   ],
+   "castPoint": 0.05
+  },
+  "disruptor_electromagnetic_repulsion": {
+   "cooldownByLevel": [
+    5
+   ]
+  },
+  "doom_bringer_devour": {
+   "manaCostByLevel": [
+    66
+   ],
+   "cooldownByLevel": [
+    66
+   ],
+   "castPoint": 0.3
+  },
+  "doom_bringer_scorched_earth": {
+   "manaCostByLevel": [
+    60,
+    70,
+    80,
+    90
+   ],
+   "cooldownByLevel": [
+    45,
+    42,
+    39,
+    36
+   ]
+  },
+  "doom_bringer_infernal_blade": {
+   "manaCostByLevel": [
+    35
+   ],
+   "cooldownByLevel": [
+    13,
+    10,
+    7,
+    4
+   ]
+  },
+  "doom_bringer_doom": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    140,
+    130,
+    120
+   ],
+   "castPoint": 0.5
+  },
+  "dragon_knight_fireball": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.2
+  },
+  "dragon_knight_breathe_fire": {
+   "manaCostByLevel": [
+    90,
+    95,
+    100,
+    105
+   ],
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ],
+   "castPoint": 0.2
+  },
+  "dragon_knight_dragon_tail": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ]
+  },
+  "dragon_knight_elder_dragon_form": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    100
+   ]
+  },
+  "drow_ranger_frost_arrows": {
+   "manaCostByLevel": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "drow_ranger_multishot": {
+   "manaCostByLevel": [
+    70,
+    85,
+    100,
+    115
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ]
+  },
+  "drow_ranger_silence": {
+   "manaCostByLevel": [
+    90,
+    90,
+    90,
+    90
+   ],
+   "cooldownByLevel": [
+    16,
+    15,
+    14,
+    13
+   ],
+   "castPoint": 0.4
+  },
+  "drow_ranger_wave_of_silence": {
+   "manaCostByLevel": [
+    55
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ],
+   "castPoint": 0.25
+  },
+  "drow_ranger_glacier": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.1
+  },
+  "earth_spirit_boulder_smash": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    20,
+    17,
+    14,
+    11
+   ]
+  },
+  "earth_spirit_rolling_boulder": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    16,
+    12,
+    8,
+    4
+   ]
+  },
+  "earth_spirit_geomagnetic_grip": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    13
+   ],
+   "castPoint": 0.1
+  },
+  "earth_spirit_petrify": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.2
+  },
+  "earth_spirit_magnetize": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 0.2
+  },
+  "earthshaker_fissure": {
+   "manaCostByLevel": [
+    115,
+    120,
+    125,
+    130
+   ],
+   "cooldownByLevel": [
+    18,
+    17,
+    16,
+    15
+   ],
+   "castPoint": 0.69
+  },
+  "earthshaker_enchant_totem": {
+   "manaCostByLevel": [
+    45,
+    55,
+    65,
+    75
+   ],
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.5
+  },
+  "earthshaker_echo_slam": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    125,
+    115,
+    105
+   ]
+  },
+  "elder_titan_echo_stomp": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ],
+   "castPoint": 0.4
+  },
+  "elder_titan_echo_stomp_spirit": {
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ]
+  },
+  "elder_titan_ancestral_spirit": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    23,
+    21,
+    19,
+    17
+   ],
+   "castPoint": 0.4
+  },
+  "elder_titan_fundamental_fury": {
+   "manaCostByLevel": [
+    50,
+    65,
+    80,
+    95
+   ],
+   "cooldownByLevel": [
+    30,
+    28,
+    26,
+    24
+   ]
+  },
+  "elder_titan_fundamental_fury_spirit": {
+   "cooldownByLevel": [
+    30,
+    28,
+    26,
+    24
+   ]
+  },
+  "elder_titan_earth_splitter": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    100,
+    95,
+    90
+   ],
+   "castPoint": 0.4
+  },
+  "ember_spirit_searing_chains": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    13,
+    12,
+    11,
+    10
+   ]
+  },
+  "ember_spirit_sleight_of_fist": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    13,
+    11,
+    9,
+    7
+   ]
+  },
+  "ember_spirit_flame_guard": {
+   "manaCostByLevel": [
+    65,
+    80,
+    95,
+    110
+   ],
+   "cooldownByLevel": [
+    32
+   ]
+  },
+  "ember_spirit_fire_remnant": {
+   "cooldownByLevel": [
+    0.5
+   ]
+  },
+  "ember_spirit_activate_fire_remnant": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "castPoint": 0.2
+  },
+  "enchantress_bunny_hop": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    10
+   ]
+  },
+  "enchantress_little_friends": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    20
+   ]
+  },
+  "enchantress_enchant": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    30,
+    24,
+    18,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "enchantress_natures_attendants": {
+   "manaCostByLevel": [
+    140
+   ],
+   "cooldownByLevel": [
+    35
+   ],
+   "castPoint": 0.3
+  },
+  "enchantress_impetus": {
+   "manaCostByLevel": [
+    40,
+    45,
+    50,
+    55
+   ],
+   "cooldownByLevel": [
+    6,
+    4,
+    2,
+    0
+   ]
+  },
+  "enigma_malefice": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.3
+  },
+  "enigma_demonic_conversion": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    45,
+    40,
+    35,
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "enigma_midnight_pulse": {
+   "manaCostByLevel": [
+    65,
+    90,
+    115,
+    140
+   ],
+   "cooldownByLevel": [
+    40,
+    35,
+    30,
+    25
+   ],
+   "castPoint": 0.1
+  },
+  "enigma_black_hole": {
+   "manaCostByLevel": [
+    300,
+    400,
+    500
+   ],
+   "cooldownByLevel": [
+    180,
+    170,
+    160
+   ],
+   "castPoint": 0.3
+  },
+  "faceless_void_time_walk": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    21,
+    16,
+    11,
+    6
+   ],
+   "castPoint": 0.3
+  },
+  "faceless_void_time_walk_reverse": {
+   "cooldownByLevel": [
+    0.5
+   ]
+  },
+  "faceless_void_time_dilation": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ],
+   "castPoint": 0.1
+  },
+  "faceless_void_chronosphere": {
+   "manaCostByLevel": [
+    125,
+    200,
+    275
+   ],
+   "cooldownByLevel": [
+    155,
+    145,
+    135
+   ],
+   "castPoint": 0.35
+  },
+  "faceless_void_time_zone": {
+   "castPoint": 0.35
+  },
+  "furion_sprout": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    14,
+    12,
+    10,
+    8
+   ],
+   "castPoint": 0.35
+  },
+  "furion_greater_sprout": {
+   "manaCostByLevel": [
+    130
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.35
+  },
+  "furion_teleportation": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    80,
+    60,
+    40,
+    20
+   ],
+   "castPoint": 3
+  },
+  "furion_force_of_nature": {
+   "manaCostByLevel": [
+    85,
+    90,
+    95,
+    100
+   ],
+   "cooldownByLevel": [
+    45,
+    40,
+    35,
+    30
+   ],
+   "castPoint": 0.5
+  },
+  "furion_wrath_of_nature": {
+   "manaCostByLevel": [
+    130,
+    160,
+    190
+   ],
+   "cooldownByLevel": [
+    85
+   ],
+   "castPoint": 0.5
+  },
+  "furion_summon_fey": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    35
+   ],
+   "castPoint": 0.35
+  },
+  "furion_hedgerow": {
+   "manaCostByLevel": [
+    80,
+    70,
+    60,
+    50
+   ],
+   "cooldownByLevel": [
+    16,
+    15,
+    14,
+    13
+   ]
+  },
+  "furion_arboreal_might": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.5
+  },
+  "grimstroke_dark_artistry": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    11,
+    9,
+    7,
+    5
+   ],
+   "castPoint": 0.6
+  },
+  "grimstroke_ink_creature": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120,
+    140
+   ],
+   "cooldownByLevel": [
+    30,
+    26,
+    22,
+    18
+   ]
+  },
+  "grimstroke_dark_portrait": {
+   "manaCostByLevel": [
+    200
+   ],
+   "cooldownByLevel": [
+    40
+   ]
+  },
+  "grimstroke_ink_over": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    14
+   ]
+  },
+  "grimstroke_spirit_walk": {
+   "manaCostByLevel": [
+    120,
+    130,
+    140,
+    150
+   ],
+   "cooldownByLevel": [
+    27,
+    24,
+    21,
+    18
+   ],
+   "castPoint": 0.15
+  },
+  "grimstroke_return": {
+   "cooldownByLevel": [
+    1
+   ],
+   "castPoint": 0.2
+  },
+  "grimstroke_soul_chain": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    70,
+    65,
+    60
+   ],
+   "castPoint": 0.15
+  },
+  "gyrocopter_rocket_barrage": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    7,
+    6.5,
+    6,
+    5.5
+   ]
+  },
+  "gyrocopter_homing_missile": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    26,
+    21,
+    16,
+    11
+   ]
+  },
+  "gyrocopter_flak_cannon": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    24
+   ]
+  },
+  "gyrocopter_call_down": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    75,
+    65,
+    55
+   ],
+   "castPoint": 0.3
+  },
+  "hoodwink_hunters_boomerang": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.2
+  },
+  "hoodwink_decoy": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "hoodwink_acorn_shot": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    19,
+    16,
+    13,
+    10
+   ],
+   "castPoint": 0.2
+  },
+  "hoodwink_bushwhack": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "hoodwink_scurry": {
+   "manaCostByLevel": [
+    35
+   ]
+  },
+  "hoodwink_sharpshooter": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    45
+   ]
+  },
+  "hoodwink_forager": {
+   "cooldownByLevel": [
+    88
+   ]
+  },
+  "huskar_inner_vitality": {
+   "manaCostByLevel": [
+    140,
+    150,
+    160,
+    170
+   ],
+   "cooldownByLevel": [
+    22,
+    18,
+    14,
+    10
+   ],
+   "castPoint": 0.3
+  },
+  "huskar_inner_fire": {
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.35
+  },
+  "huskar_life_break": {
+   "cooldownByLevel": [
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "invoker_invoke": {
+   "cooldownByLevel": [
+    7
+   ]
+  },
+  "invoker_cold_snap": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    19
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_ghost_walk": {
+   "manaCostByLevel": [
+    175
+   ],
+   "cooldownByLevel": [
+    40
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_tornado": {
+   "manaCostByLevel": [
+    140
+   ],
+   "cooldownByLevel": [
+    27
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_emp": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    27
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_alacrity": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_chaos_meteor": {
+   "manaCostByLevel": [
+    200
+   ],
+   "cooldownByLevel": [
+    50
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_sun_strike": {
+   "manaCostByLevel": [
+    175
+   ],
+   "cooldownByLevel": [
+    23
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_forge_spirit": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    27
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_ice_wall": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    23
+   ],
+   "castPoint": 0.05
+  },
+  "invoker_deafening_blast": {
+   "manaCostByLevel": [
+    250
+   ],
+   "cooldownByLevel": [
+    36
+   ],
+   "castPoint": 0.05
+  },
+  "jakiro_dual_breath": {
+   "manaCostByLevel": [
+    135,
+    150,
+    165,
+    180
+   ],
+   "cooldownByLevel": [
+    12,
+    11,
+    10,
+    9
+   ],
+   "castPoint": 0.35
+  },
+  "jakiro_ice_path": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    20,
+    17,
+    14,
+    11
+   ],
+   "castPoint": 0.65
+  },
+  "jakiro_ice_path_detonate": {
+   "cooldownByLevel": [
+    1
+   ]
+  },
+  "jakiro_liquid_fire": {
+   "manaCostByLevel": [
+    20
+   ],
+   "cooldownByLevel": [
+    13,
+    10,
+    7,
+    4
+   ]
+  },
+  "jakiro_liquid_ice": {
+   "manaCostByLevel": [
+    20
+   ],
+   "cooldownByLevel": [
+    13,
+    10,
+    7,
+    4
+   ]
+  },
+  "jakiro_macropyre": {
+   "manaCostByLevel": [
+    225,
+    325,
+    425
+   ],
+   "cooldownByLevel": [
+    90,
+    80,
+    70
+   ],
+   "castPoint": 0.4
+  },
+  "juggernaut_blade_fury": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    30,
+    26,
+    22,
+    18
+   ]
+  },
+  "juggernaut_healing_ward": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "juggernaut_omni_slash": {
+   "manaCostByLevel": [
+    200,
+    275,
+    350
+   ],
+   "cooldownByLevel": [
+    120
+   ],
+   "castPoint": 0.3
+  },
+  "juggernaut_swift_slash": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.3
+  },
+  "juggernaut_trinity": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    12
+   ],
+   "castPoint": 0.05
+  },
+  "juggernaut_vaulted_strike": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.1
+  },
+  "keeper_of_the_light_illuminate": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150,
+    175
+   ],
+   "cooldownByLevel": [
+    13
+   ]
+  },
+  "keeper_of_the_light_mana_leak": {
+   "manaCostByLevel": [
+    160
+   ],
+   "cooldownByLevel": [
+    13,
+    12,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "keeper_of_the_light_radiant_bind": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    14
+   ],
+   "castPoint": 0.2
+  },
+  "keeper_of_the_light_will_o_wisp": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    55
+   ],
+   "castPoint": 0.1
+  },
+  "keeper_of_the_light_chakra_magic": {
+   "cooldownByLevel": [
+    20,
+    17,
+    14,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "keeper_of_the_light_spirit_form": {
+   "manaCostByLevel": [
+    75,
+    125,
+    175
+   ],
+   "cooldownByLevel": [
+    85,
+    80,
+    75
+   ]
+  },
+  "keeper_of_the_light_recall": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "keeper_of_the_light_blinding_light": {
+   "manaCostByLevel": [
+    120,
+    130,
+    140,
+    150
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ],
+   "castPoint": 0.3
+  },
+  "kez_switch_weapons": {
+   "cooldownByLevel": [
+    8
+   ]
+  },
+  "kez_echo_slash": {
+   "manaCostByLevel": [
+    75,
+    90,
+    105,
+    120
+   ],
+   "cooldownByLevel": [
+    21,
+    18,
+    15,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "kez_grappling_claw": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    13,
+    11,
+    9,
+    7
+   ]
+  },
+  "kez_kazurai_katana": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    24,
+    18,
+    12,
+    6
+   ]
+  },
+  "kez_raptor_dance": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    40,
+    35,
+    30
+   ],
+   "castPoint": 1
+  },
+  "kez_falcon_rush": {
+   "manaCostByLevel": [
+    85,
+    90,
+    95,
+    100
+   ],
+   "cooldownByLevel": [
+    21,
+    18,
+    15,
+    12
+   ]
+  },
+  "kez_talon_toss": {
+   "manaCostByLevel": [
+    60,
+    65,
+    70,
+    75
+   ],
+   "cooldownByLevel": [
+    13,
+    11,
+    9,
+    7
+   ],
+   "castPoint": 0.2
+  },
+  "kez_shodo_sai": {
+   "manaCostByLevel": [
+    30,
+    20,
+    10,
+    0
+   ],
+   "cooldownByLevel": [
+    24,
+    18,
+    12,
+    6
+   ]
+  },
+  "kez_ravens_veil": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    40,
+    35,
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "kunkka_tidal_wave": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "kunkka_torrent": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ],
+   "castPoint": 0.4
+  },
+  "kunkka_torrent_storm": {
+   "manaCostByLevel": [
+    275
+   ],
+   "cooldownByLevel": [
+    75
+   ],
+   "castPoint": 0.4
+  },
+  "kunkka_tidebringer": {
+   "cooldownByLevel": [
+    13,
+    10,
+    7,
+    4
+   ]
+  },
+  "kunkka_x_marks_the_spot": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    24,
+    20,
+    16,
+    12
+   ],
+   "castPoint": 0.4
+  },
+  "kunkka_return": {
+   "cooldownByLevel": [
+    1
+   ],
+   "castPoint": 0.2
+  },
+  "kunkka_ghostship": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    90,
+    80,
+    70
+   ],
+   "castPoint": 0.3
+  },
+  "kunkka_admirals_rum": {
+   "cooldownByLevel": [
+    50.5
+   ]
+  },
+  "largo_amphibian_rhapsody": {
+   "cooldownByLevel": [
+    1.5
+   ]
+  },
+  "largo_song_fight_song": {
+   "manaCostByLevel": [
+    25,
+    35,
+    45
+   ],
+   "cooldownByLevel": [
+    0.2
+   ]
+  },
+  "largo_song_double_time": {
+   "manaCostByLevel": [
+    25,
+    35,
+    45
+   ],
+   "cooldownByLevel": [
+    0.2
+   ]
+  },
+  "largo_song_good_vibrations": {
+   "manaCostByLevel": [
+    25,
+    35,
+    45
+   ],
+   "cooldownByLevel": [
+    0.2
+   ]
+  },
+  "largo_frogstomp": {
+   "manaCostByLevel": [
+    85,
+    95,
+    105,
+    115
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.2
+  },
+  "largo_croak_of_genius": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.2
+  },
+  "largo_catchy_lick": {
+   "manaCostByLevel": [
+    80,
+    85,
+    90,
+    95
+   ],
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ],
+   "castPoint": 0.2
+  },
+  "legion_commander_overwhelming_odds": {
+   "manaCostByLevel": [
+    90,
+    105,
+    120,
+    135
+   ],
+   "cooldownByLevel": [
+    18
+   ],
+   "castPoint": 0.3
+  },
+  "legion_commander_press_the_attack": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    16,
+    15,
+    14,
+    13
+   ],
+   "castPoint": 0.2
+  },
+  "legion_commander_moment_of_courage": {
+   "cooldownByLevel": [
+    0.3
+   ]
+  },
+  "legion_commander_duel": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120
+   ],
+   "cooldownByLevel": [
+    60,
+    55,
+    50
+   ],
+   "castPoint": 0.3
+  },
+  "legion_commander_intimidate": {
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "leshrac_split_earth": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120,
+    140
+   ],
+   "cooldownByLevel": [
+    11
+   ],
+   "castPoint": 0.7
+  },
+  "leshrac_diabolic_edict": {
+   "manaCostByLevel": [
+    90,
+    120,
+    150,
+    180
+   ],
+   "cooldownByLevel": [
+    22,
+    21,
+    20,
+    19
+   ],
+   "castPoint": 0.5
+  },
+  "leshrac_lightning_storm": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120,
+    140
+   ],
+   "cooldownByLevel": [
+    4
+   ],
+   "castPoint": 0.3
+  },
+  "leshrac_greater_lightning_storm": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    25
+   ]
+  },
+  "leshrac_pulse_nova": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70
+   ],
+   "cooldownByLevel": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "lich_frost_nova": {
+   "manaCostByLevel": [
+    105,
+    120,
+    135,
+    150
+   ],
+   "cooldownByLevel": [
+    7
+   ],
+   "castPoint": 0.3
+  },
+  "lich_dark_sorcery": {
+   "cooldownByLevel": [
+    25,
+    20,
+    15,
+    10
+   ]
+  },
+  "lich_death_charge": {
+   "castPoint": 0.4
+  },
+  "lich_sinister_gaze": {
+   "manaCostByLevel": [
+    25
+   ],
+   "cooldownByLevel": [
+    24,
+    22,
+    20,
+    18
+   ]
+  },
+  "lich_frost_armor": {
+   "manaCostByLevel": [
+    50,
+    50,
+    50,
+    50
+   ],
+   "cooldownByLevel": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "castPoint": 0.4
+  },
+  "lich_frost_shield": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    30,
+    25,
+    20,
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "lich_chain_frost": {
+   "manaCostByLevel": [
+    180,
+    300,
+    420
+   ],
+   "cooldownByLevel": [
+    100,
+    80,
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "lich_ice_spire": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.3
+  },
+  "life_stealer_rage": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120,
+    140
+   ],
+   "cooldownByLevel": [
+    21,
+    20,
+    19,
+    18
+   ]
+  },
+  "life_stealer_unfettered": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120,
+    140
+   ],
+   "cooldownByLevel": [
+    20,
+    19,
+    18,
+    17
+   ]
+  },
+  "life_stealer_open_wounds": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    30,
+    25,
+    20,
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "life_stealer_infest": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    80,
+    65,
+    50
+   ],
+   "castPoint": 0.2
+  },
+  "life_stealer_assimilate": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    50
+   ],
+   "castPoint": 0.2
+  },
+  "lina_dragon_slave": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    11,
+    10,
+    9,
+    8
+   ],
+   "castPoint": 0.35
+  },
+  "lina_light_strike_array": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    13,
+    11,
+    9,
+    7
+   ],
+   "castPoint": 0.45
+  },
+  "lina_flame_cloak": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    25
+   ]
+  },
+  "lina_laguna_blade": {
+   "manaCostByLevel": [
+    150,
+    300,
+    450
+   ],
+   "cooldownByLevel": [
+    70,
+    60,
+    50
+   ],
+   "castPoint": 0.3
+  },
+  "lion_impale": {
+   "manaCostByLevel": [
+    90,
+    110,
+    130,
+    150
+   ],
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "lion_voodoo": {
+   "manaCostByLevel": [
+    110,
+    140,
+    170,
+    200
+   ],
+   "cooldownByLevel": [
+    24,
+    20,
+    16,
+    12
+   ]
+  },
+  "lion_mana_drain": {
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ],
+   "castPoint": 0.3
+  },
+  "lion_finger_of_death": {
+   "manaCostByLevel": [
+    200,
+    400,
+    600
+   ],
+   "cooldownByLevel": [
+    110,
+    70,
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "lone_druid_spirit_bear": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    120
+   ],
+   "castPoint": 0.5
+  },
+  "lone_druid_rabid": {
+   "manaCostByLevel": [
+    50,
+    50,
+    50,
+    50
+   ],
+   "cooldownByLevel": [
+    35
+   ]
+  },
+  "lone_druid_savage_roar": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    29,
+    26,
+    23,
+    20
+   ],
+   "castPoint": 0.1
+  },
+  "lone_druid_savage_roar_bear": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    38,
+    32,
+    26,
+    20
+   ],
+   "castPoint": 0.1
+  },
+  "lone_druid_true_form": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    60,
+    55,
+    50
+   ]
+  },
+  "lone_druid_true_form_druid": {
+   "manaCostByLevel": [
+    25,
+    25,
+    25
+   ]
+  },
+  "lone_druid_true_form_battle_cry": {
+   "manaCostByLevel": [
+    50,
+    50,
+    50
+   ],
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.5
+  },
+  "lone_druid_spirit_bear_return": {
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "lone_druid_spirit_bear_summon_druid": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    120
+   ],
+   "castPoint": 0.5
+  },
+  "lone_druid_entangle": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    20,
+    19,
+    18,
+    17
+   ],
+   "castPoint": 0.3
+  },
+  "lone_druid_spirit_bear_fetch": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.2
+  },
+  "luna_lucent_beam": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    9,
+    8,
+    7,
+    6
+   ],
+   "castPoint": 0.4
+  },
+  "luna_lunar_orbit": {
+   "manaCostByLevel": [
+    65,
+    70,
+    75,
+    80
+   ],
+   "cooldownByLevel": [
+    40,
+    35,
+    30,
+    25
+   ]
+  },
+  "luna_lunar_grace": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    30,
+    25,
+    20,
+    15
+   ]
+  },
+  "luna_eclipse": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    105
+   ],
+   "castPoint": 0.5
+  },
+  "lycan_summon_wolves": {
+   "manaCostByLevel": [
+    115,
+    120,
+    125,
+    130
+   ],
+   "cooldownByLevel": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "lycan_wolf_bite": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    105,
+    95,
+    85
+   ],
+   "castPoint": 0.3
+  },
+  "lycan_howl": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    22,
+    20,
+    18,
+    16
+   ],
+   "castPoint": 0.3
+  },
+  "lycan_shapeshift": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    105,
+    95,
+    85
+   ]
+  },
+  "lycan_summon_wolves_hamstring": {
+   "cooldownByLevel": [
+    8
+   ]
+  },
+  "lycan_summon_wolves_hightail": {
+   "cooldownByLevel": [
+    50
+   ]
+  },
+  "magnataur_horn_toss": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.2
+  },
+  "magnataur_shockwave": {
+   "manaCostByLevel": [
+    85,
+    90,
+    95,
+    100
+   ],
+   "cooldownByLevel": [
+    13,
+    12,
+    11,
+    10
+   ],
+   "castPoint": 0.3
+  },
+  "magnataur_greater_shockwave": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    16
+   ],
+   "castPoint": 0.1
+  },
+  "magnataur_empower": {
+   "manaCostByLevel": [
+    45,
+    55,
+    65,
+    75
+   ],
+   "cooldownByLevel": [
+    8
+   ],
+   "castPoint": 0.3
+  },
+  "magnataur_skewer": {
+   "manaCostByLevel": [
+    80,
+    80,
+    80,
+    80
+   ],
+   "cooldownByLevel": [
+    22,
+    20,
+    18,
+    16
+   ],
+   "castPoint": 0.3
+  },
+  "magnataur_reverse_polarity": {
+   "manaCostByLevel": [
+    150,
+    225,
+    300
+   ],
+   "cooldownByLevel": [
+    115
+   ],
+   "castPoint": 0.3
+  },
+  "marci_grapple": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ],
+   "castPoint": 0.2
+  },
+  "marci_unleash": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    80,
+    70,
+    60
+   ],
+   "castPoint": 0.2
+  },
+  "marci_companion_run": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    24,
+    20,
+    16,
+    12
+   ],
+   "castPoint": 0.1
+  },
+  "marci_guardian": {
+   "manaCostByLevel": [
+    45,
+    40,
+    35,
+    30
+   ],
+   "cooldownByLevel": [
+    20
+   ]
+  },
+  "marci_bodyguard": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    21,
+    20,
+    19,
+    18
+   ],
+   "castPoint": 0.2
+  },
+  "marci_special_delivery": {
+   "cooldownByLevel": [
+    200
+   ],
+   "castPoint": 1
+  },
+  "mars_spear": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ],
+   "castPoint": 0.25
+  },
+  "mars_gods_rebuke": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    14,
+    12,
+    10,
+    8
+   ],
+   "castPoint": 0.2
+  },
+  "mars_arena_of_blood": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    105,
+    95,
+    85
+   ],
+   "castPoint": 0.2
+  },
+  "medusa_cold_blooded": {
+   "cooldownByLevel": [
+    12
+   ]
+  },
+  "medusa_split_shot": {
+   "castPoint": 0.4
+  },
+  "medusa_mystic_snake": {
+   "manaCostByLevel": [
+    80,
+    95,
+    110,
+    125
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "medusa_stone_gaze": {
+   "manaCostByLevel": [
+    250
+   ],
+   "cooldownByLevel": [
+    90
+   ],
+   "castPoint": 0.4
+  },
+  "medusa_gorgon_grasp": {
+   "manaCostByLevel": [
+    65,
+    85,
+    105,
+    125
+   ],
+   "cooldownByLevel": [
+    30,
+    25,
+    20,
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "meepo_earthbind": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ],
+   "castPoint": 0.3
+  },
+  "meepo_poof": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    12,
+    10,
+    8,
+    6
+   ],
+   "castPoint": 1.5
+  },
+  "meepo_divided_we_stand": {
+   "castPoint": 0.2
+  },
+  "meepo_megameepo": {
+   "cooldownByLevel": [
+    120
+   ]
+  },
+  "meepo_megameepo_fling": {
+   "cooldownByLevel": [
+    0.5
+   ],
+   "castPoint": 0.2
+  },
+  "meepo_petrify": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    40
+   ],
+   "castPoint": 0.2
+  },
+  "meepo_fling_release": {
+   "castPoint": 0.2
+  },
+  "mirana_arrow": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    19,
+    18,
+    17,
+    16
+   ],
+   "castPoint": 0.5
+  },
+  "mirana_invis": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    120,
+    110,
+    100
+   ],
+   "castPoint": 0.5
+  },
+  "mirana_solar_flare": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    120,
+    110,
+    100
+   ],
+   "castPoint": 0.5
+  },
+  "mirana_leap": {
+   "manaCostByLevel": [
+    50
+   ]
+  },
+  "mirana_starfall": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "castPoint": 0.4
+  },
+  "monkey_king_boundless_strike": {
+   "manaCostByLevel": [
+    85,
+    90,
+    95,
+    100
+   ],
+   "cooldownByLevel": [
+    24,
+    20,
+    16,
+    12
+   ],
+   "castPoint": 0.4
+  },
+  "monkey_king_mischief": {
+   "cooldownByLevel": [
+    24.5
+   ]
+  },
+  "monkey_king_untransform": {
+   "cooldownByLevel": [
+    1
+   ]
+  },
+  "monkey_king_tree_dance": {
+   "cooldownByLevel": [
+    0.9,
+    0.6,
+    0.3,
+    0
+   ],
+   "castPoint": 0.2
+  },
+  "monkey_king_primal_spring": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ]
+  },
+  "monkey_king_wukongs_command": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 1
+  },
+  "monkey_king_transfiguration": {
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.3
+  },
+  "morphling_waveform": {
+   "manaCostByLevel": [
+    115
+   ],
+   "cooldownByLevel": [
+    21,
+    18,
+    15,
+    12
+   ],
+   "castPoint": 0.25
+  },
+  "morphling_adaptive_strike_agi": {
+   "manaCostByLevel": [
+    40,
+    50,
+    60,
+    70
+   ],
+   "cooldownByLevel": [
+    17,
+    14,
+    11,
+    8
+   ],
+   "castPoint": 0.25
+  },
+  "morphling_syntropy": {
+   "manaCostByLevel": [
+    10,
+    12,
+    14,
+    16
+   ]
+  },
+  "morphling_replicate": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    125,
+    90,
+    55
+   ],
+   "castPoint": 0.25
+  },
+  "morphling_morph_replicate": {
+   "cooldownByLevel": [
+    2
+   ]
+  },
+  "morphling_hybrid": {
+   "manaCostByLevel": [
+    200
+   ],
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 0.25
+  },
+  "muerta_dead_shot": {
+   "manaCostByLevel": [
+    100,
+    120,
+    140,
+    160
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ],
+   "castPoint": 0.15
+  },
+  "muerta_the_calling": {
+   "manaCostByLevel": [
+    135,
+    150,
+    165,
+    180
+   ],
+   "cooldownByLevel": [
+    30,
+    28,
+    26,
+    24
+   ],
+   "castPoint": 0.1
+  },
+  "muerta_pierce_the_veil": {
+   "manaCostByLevel": [
+    150,
+    250,
+    350
+   ],
+   "cooldownByLevel": [
+    75,
+    60,
+    45
+   ]
+  },
+  "muerta_ofrenda": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "muerta_spectral_slug": {
+   "manaCostByLevel": [
+    75
+   ],
+   "castPoint": 0.2
+  },
+  "muerta_ofrenda_destroy": {
+   "cooldownByLevel": [
+    0.5
+   ],
+   "castPoint": 0.3
+  },
+  "muerta_grave_visitation": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.2
+  },
+  "muerta_parting_shot": {
+   "manaCostByLevel": [
+    250
+   ],
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.3
+  },
+  "naga_siren_mirror_image": {
+   "manaCostByLevel": [
+    75,
+    90,
+    105,
+    120
+   ],
+   "cooldownByLevel": [
+    40,
+    35,
+    30,
+    25
+   ],
+   "castPoint": 0.4
+  },
+  "naga_siren_ensnare": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    21,
+    18,
+    15,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "naga_siren_deluge": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    13,
+    11,
+    9,
+    7
+   ]
+  },
+  "naga_siren_song_of_the_siren": {
+   "manaCostByLevel": [
+    150,
+    250,
+    350
+   ],
+   "cooldownByLevel": [
+    160,
+    130,
+    100
+   ],
+   "castPoint": 1
+  },
+  "naga_siren_song_of_the_siren_cancel": {
+   "cooldownByLevel": [
+    1,
+    1,
+    1
+   ]
+  },
+  "naga_siren_reel_in": {
+   "cooldownByLevel": [
+    8
+   ]
+  },
+  "necrolyte_death_seeker": {
+   "manaCostByLevel": [
+    160
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.2
+  },
+  "necrolyte_death_pulse": {
+   "manaCostByLevel": [
+    115,
+    130,
+    145,
+    160
+   ],
+   "cooldownByLevel": [
+    8,
+    7,
+    6,
+    5
+   ]
+  },
+  "necrolyte_ghost_shroud": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    28,
+    24,
+    20,
+    16
+   ]
+  },
+  "necrolyte_reapers_scythe": {
+   "manaCostByLevel": [
+    250,
+    375,
+    500
+   ],
+   "cooldownByLevel": [
+    95
+   ],
+   "castPoint": 0.45
+  },
+  "nevermore_shadowraze1": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    9
+   ],
+   "castPoint": 0.55
+  },
+  "nevermore_shadowraze2": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    9
+   ],
+   "castPoint": 0.55
+  },
+  "nevermore_shadowraze3": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    9
+   ],
+   "castPoint": 0.55
+  },
+  "nevermore_frenzy": {
+   "manaCostByLevel": [
+    60,
+    65,
+    70,
+    75
+   ],
+   "cooldownByLevel": [
+    21
+   ]
+  },
+  "nevermore_requiem": {
+   "manaCostByLevel": [
+    150,
+    175,
+    200
+   ],
+   "cooldownByLevel": [
+    120,
+    110,
+    100
+   ],
+   "castPoint": 1.67
+  },
+  "night_stalker_void": {
+   "manaCostByLevel": [
+    90,
+    95,
+    100,
+    105
+   ],
+   "cooldownByLevel": [
+    11,
+    10,
+    9,
+    8
+   ],
+   "castPoint": 0.3
+  },
+  "night_stalker_crippling_fear": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    30,
+    25,
+    20,
+    15
+   ]
+  },
+  "night_stalker_darkness": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    140,
+    135,
+    130
+   ],
+   "castPoint": 0.3
+  },
+  "night_stalker_midnight_feast": {
+   "cooldownByLevel": [
+    39,
+    36,
+    33,
+    30
+   ]
+  },
+  "nyx_assassin_impale": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "nyx_assassin_mana_burn": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    20,
+    15,
+    10,
+    5
+   ],
+   "castPoint": 0.4
+  },
+  "nyx_assassin_jolt": {
+   "manaCostByLevel": [
+    100,
+    105,
+    110,
+    115
+   ],
+   "cooldownByLevel": [
+    11,
+    9.5,
+    8,
+    6.5
+   ],
+   "castPoint": 0.4
+  },
+  "nyx_assassin_spiked_carapace": {
+   "manaCostByLevel": [
+    40,
+    40,
+    40,
+    40
+   ],
+   "cooldownByLevel": [
+    20,
+    16,
+    12,
+    8
+   ]
+  },
+  "nyx_assassin_vendetta": {
+   "manaCostByLevel": [
+    180,
+    240,
+    300
+   ],
+   "cooldownByLevel": [
+    80,
+    70,
+    60
+   ]
+  },
+  "nyx_assassin_burrow": {
+   "castPoint": 1.5
+  },
+  "obsidian_destroyer_arcane_orb": {
+   "cooldownByLevel": [
+    4.5,
+    3,
+    1.5,
+    0
+   ]
+  },
+  "obsidian_destroyer_astral_imprisonment": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "obsidian_destroyer_equilibrium": {
+   "castPoint": 0.75
+  },
+  "obsidian_destroyer_sanity_eclipse": {
+   "manaCostByLevel": [
+    200,
+    300,
+    400
+   ],
+   "cooldownByLevel": [
+    140,
+    130,
+    120
+   ],
+   "castPoint": 0.25
+  },
+  "obsidian_destroyer_objurgation": {
+   "manaCostByLevel": [
+    175
+   ],
+   "cooldownByLevel": [
+    36,
+    33,
+    30,
+    27
+   ]
+  },
+  "ogre_magi_fireblast": {
+   "manaCostByLevel": [
+    85,
+    95,
+    105,
+    115
+   ],
+   "cooldownByLevel": [
+    14,
+    12,
+    10,
+    8
+   ],
+   "castPoint": 0.45
+  },
+  "ogre_magi_smash": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "ogre_magi_unrefined_fireblast": {
+   "manaCostByLevel": [
+    400
+   ],
+   "cooldownByLevel": [
+    7
+   ],
+   "castPoint": 0.45
+  },
+  "ogre_magi_ignite": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    17
+   ],
+   "castPoint": 0.35
+  },
+  "ogre_magi_bloodlust": {
+   "manaCostByLevel": [
+    40,
+    50,
+    60,
+    70
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.45
+  },
+  "ogre_magi_frost_armor": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.56
+  },
+  "omniknight_hammer_of_purity": {
+   "cooldownByLevel": [
+    13,
+    10,
+    7,
+    4
+   ]
+  },
+  "omniknight_purification": {
+   "manaCostByLevel": [
+    90,
+    105,
+    120,
+    135
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "omniknight_repel": {
+   "manaCostByLevel": [
+    90,
+    105,
+    120,
+    135
+   ],
+   "cooldownByLevel": [
+    26,
+    22,
+    18,
+    14
+   ],
+   "castPoint": 0.25
+  },
+  "omniknight_pacify": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "omniknight_martyr": {
+   "manaCostByLevel": [
+    90,
+    105,
+    120,
+    135
+   ],
+   "cooldownByLevel": [
+    40,
+    35,
+    30,
+    25
+   ],
+   "castPoint": 0.3
+  },
+  "omniknight_guardian_angel": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 0.4
+  },
+  "omniknight_angelic_flight": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.2
+  },
+  "oracle_fortunes_end": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    18,
+    14,
+    10,
+    6
+   ]
+  },
+  "oracle_fates_edict": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    14,
+    12,
+    10,
+    8
+   ],
+   "castPoint": 0.3
+  },
+  "oracle_purifying_flames": {
+   "manaCostByLevel": [
+    60,
+    65,
+    70,
+    75
+   ],
+   "cooldownByLevel": [
+    2.5
+   ],
+   "castPoint": 0.1
+  },
+  "oracle_false_promise": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    110,
+    85,
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "oracle_rain_of_destiny": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    40
+   ],
+   "castPoint": 0.2
+  },
+  "pangolier_swashbuckle": {
+   "manaCostByLevel": [
+    85,
+    90,
+    95,
+    100
+   ],
+   "cooldownByLevel": [
+    19,
+    16,
+    13,
+    10
+   ],
+   "castPoint": 0.15
+  },
+  "pangolier_shield_crash": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ]
+  },
+  "pangolier_gyroshell": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 1.2
+  },
+  "pangolier_rollup": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    40
+   ],
+   "castPoint": 0.1
+  },
+  "phantom_assassin_fan_of_knives": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    14
+   ],
+   "castPoint": 0.15
+  },
+  "phantom_assassin_stifling_dagger": {
+   "manaCostByLevel": [
+    30
+   ],
+   "cooldownByLevel": [
+    6
+   ],
+   "castPoint": 0.3
+  },
+  "phantom_assassin_phantom_strike": {
+   "manaCostByLevel": [
+    35,
+    40,
+    45,
+    50
+   ],
+   "cooldownByLevel": [
+    0.1
+   ],
+   "castPoint": 0.25
+  },
+  "phantom_assassin_blur": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.3
+  },
+  "phantom_lancer_spirit_lance": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    10,
+    9,
+    8,
+    7
+   ],
+   "castPoint": 0.3
+  },
+  "phantom_lancer_doppelwalk": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    22,
+    18,
+    14,
+    10
+   ],
+   "castPoint": 0.1
+  },
+  "phantom_lancer_phantom_edge": {
+   "cooldownByLevel": [
+    15,
+    11,
+    7,
+    3
+   ]
+  },
+  "phoenix_icarus_dive": {
+   "cooldownByLevel": [
+    40,
+    35,
+    30,
+    25
+   ],
+   "castPoint": 0.2
+  },
+  "phoenix_fire_spirits": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    50,
+    40,
+    30,
+    20
+   ]
+  },
+  "phoenix_sun_ray": {
+   "manaCostByLevel": [
+    90,
+    105,
+    120,
+    135
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.01
+  },
+  "phoenix_supernova": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    120
+   ],
+   "castPoint": 0.01
+  },
+  "primal_beast_onslaught": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    25,
+    22,
+    19,
+    16
+   ]
+  },
+  "primal_beast_onslaught_release": {
+   "cooldownByLevel": [
+    0.3
+   ]
+  },
+  "primal_beast_trample": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    30,
+    27,
+    24,
+    21
+   ]
+  },
+  "primal_beast_pulverize": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    45,
+    40,
+    35
+   ],
+   "castPoint": 0.25
+  },
+  "primal_beast_rock_throw": {
+   "manaCostByLevel": [
+    85
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.25
+  },
+  "puck_illusory_orb": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    12,
+    11,
+    10,
+    9
+   ],
+   "castPoint": 0.1
+  },
+  "puck_waning_rift": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "castPoint": 0.1
+  },
+  "puck_phase_shift": {
+   "cooldownByLevel": [
+    8,
+    7.5,
+    7,
+    6.5
+   ],
+   "castPoint": 0.01
+  },
+  "puck_dream_coil": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    80,
+    75,
+    70
+   ],
+   "castPoint": 0.1
+  },
+  "pudge_flesh_heap": {
+   "manaCostByLevel": [
+    65,
+    70,
+    75,
+    80
+   ],
+   "cooldownByLevel": [
+    20,
+    19,
+    18,
+    17
+   ]
+  },
+  "pudge_meat_hook": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    18,
+    16,
+    14,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "pudge_dismember": {
+   "manaCostByLevel": [
+    100,
+    130,
+    170
+   ],
+   "cooldownByLevel": [
+    30,
+    25,
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "pugna_nether_blast": {
+   "manaCostByLevel": [
+    100,
+    115,
+    130,
+    145
+   ],
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.2
+  },
+  "pugna_decrepify": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    16,
+    13,
+    10,
+    7
+   ],
+   "castPoint": 0.2
+  },
+  "pugna_nether_ward": {
+   "manaCostByLevel": [
+    75,
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    40
+   ],
+   "castPoint": 0.2
+  },
+  "pugna_life_drain": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    7
+   ],
+   "castPoint": 0.2
+  },
+  "queenofpain_shadow_strike": {
+   "manaCostByLevel": [
+    100,
+    105,
+    110,
+    115
+   ],
+   "cooldownByLevel": [
+    11,
+    9,
+    7,
+    5
+   ],
+   "castPoint": 0.3
+  },
+  "queenofpain_blink": {
+   "manaCostByLevel": [
+    65
+   ],
+   "cooldownByLevel": [
+    12,
+    10,
+    8,
+    6
+   ],
+   "castPoint": 0.33
+  },
+  "queenofpain_scream_of_pain": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    7.5,
+    7,
+    6.5,
+    6
+   ]
+  },
+  "queenofpain_sonic_wave": {
+   "manaCostByLevel": [
+    250,
+    400,
+    550
+   ],
+   "cooldownByLevel": [
+    105,
+    90,
+    75
+   ],
+   "castPoint": 0.452
+  },
+  "rattletrap_jetpack": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    16
+   ]
+  },
+  "rattletrap_jetpack_toggle": {
+   "cooldownByLevel": [
+    1,
+    1,
+    1
+   ]
+  },
+  "rattletrap_overclocking": {
+   "cooldownByLevel": [
+    45
+   ]
+  },
+  "rattletrap_battery_assault": {
+   "manaCostByLevel": [
+    70,
+    75,
+    80,
+    85
+   ],
+   "cooldownByLevel": [
+    24,
+    22,
+    20,
+    18
+   ]
+  },
+  "rattletrap_power_cogs": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    21,
+    19,
+    17,
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "rattletrap_rocket_flare": {
+   "manaCostByLevel": [
+    35,
+    40,
+    45,
+    50
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.3
+  },
+  "rattletrap_hookshot": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    60,
+    45,
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "razor_plasma_field": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    13,
+    12,
+    11,
+    10
+   ]
+  },
+  "razor_static_link": {
+   "manaCostByLevel": [
+    45,
+    50,
+    55,
+    60
+   ],
+   "cooldownByLevel": [
+    44,
+    36,
+    28,
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "razor_eye_of_the_storm": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    80,
+    70,
+    60
+   ]
+  },
+  "riki_poison_dart": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "riki_smoke_screen": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    16,
+    15,
+    14,
+    13
+   ],
+   "castPoint": 0.2
+  },
+  "riki_blink_strike": {
+   "manaCostByLevel": [
+    50,
+    55,
+    60,
+    65
+   ],
+   "cooldownByLevel": [
+    13,
+    10,
+    7,
+    4
+   ],
+   "castPoint": 0.3
+  },
+  "riki_tricks_of_the_trade": {
+   "manaCostByLevel": [
+    65
+   ],
+   "cooldownByLevel": [
+    21,
+    18,
+    15,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "ringmaster_spotlight": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.5
+  },
+  "ringmaster_tame_the_beasts": {
+   "manaCostByLevel": [
+    90,
+    105,
+    120,
+    135
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ]
+  },
+  "ringmaster_tame_the_beasts_crack": {
+   "cooldownByLevel": [
+    0.5
+   ]
+  },
+  "ringmaster_the_box": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    38,
+    32,
+    26,
+    20
+   ],
+   "castPoint": 0.4
+  },
+  "ringmaster_wheel": {
+   "manaCostByLevel": [
+    150,
+    225,
+    300
+   ],
+   "cooldownByLevel": [
+    90,
+    80,
+    70
+   ],
+   "castPoint": 0.2
+  },
+  "ringmaster_impalement": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    1
+   ],
+   "castPoint": 0.3
+  },
+  "ringmaster_funhouse_mirror": {
+   "cooldownByLevel": [
+    3
+   ]
+  },
+  "ringmaster_whoopee_cushion": {
+   "cooldownByLevel": [
+    3
+   ]
+  },
+  "ringmaster_strongman_tonic": {
+   "cooldownByLevel": [
+    3
+   ]
+  },
+  "ringmaster_summon_unicycle": {
+   "cooldownByLevel": [
+    3
+   ],
+   "castPoint": 0.5
+  },
+  "ringmaster_weighted_pie": {
+   "cooldownByLevel": [
+    3
+   ]
+  },
+  "ringmaster_crystal_ball": {
+   "cooldownByLevel": [
+    3
+   ]
+  },
+  "rubick_telekinesis": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    22,
+    19,
+    16,
+    13
+   ],
+   "castPoint": 0.1
+  },
+  "rubick_fade_bolt": {
+   "manaCostByLevel": [
+    110,
+    125,
+    140,
+    155
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ],
+   "castPoint": 0.1
+  },
+  "rubick_null_field": {
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "rubick_spell_steal": {
+   "manaCostByLevel": [
+    25,
+    25,
+    25
+   ],
+   "cooldownByLevel": [
+    16,
+    10,
+    4
+   ],
+   "castPoint": 0.1
+  },
+  "sandking_burrowstrike": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ]
+  },
+  "sandking_sand_storm": {
+   "manaCostByLevel": [
+    85
+   ],
+   "cooldownByLevel": [
+    40,
+    34,
+    28,
+    22
+   ]
+  },
+  "sandking_epicenter": {
+   "manaCostByLevel": [
+    150,
+    225,
+    300
+   ],
+   "cooldownByLevel": [
+    120,
+    110,
+    100
+   ],
+   "castPoint": 2
+  },
+  "sandking_scorpion_strike": {
+   "manaCostByLevel": [
+    35,
+    40,
+    45,
+    50
+   ],
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ],
+   "castPoint": 0.4
+  },
+  "shadow_demon_disruption": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    26,
+    24,
+    22,
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_demon_soul_catcher": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120,
+    140
+   ],
+   "cooldownByLevel": [
+    26,
+    24,
+    22,
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_demon_shadow_poison": {
+   "manaCostByLevel": [
+    40
+   ],
+   "cooldownByLevel": [
+    2.5
+   ],
+   "castPoint": 0.25
+  },
+  "shadow_demon_shadow_poison_release": {
+   "cooldownByLevel": [
+    1
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_demon_demonic_purge": {
+   "manaCostByLevel": [
+    150,
+    175,
+    200
+   ],
+   "cooldownByLevel": [
+    70,
+    65,
+    60
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_demon_demonic_cleanse": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    40
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_demon_disseminate": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    26,
+    22,
+    18,
+    14
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_shaman_ether_shock": {
+   "manaCostByLevel": [
+    90,
+    105,
+    120,
+    135
+   ],
+   "cooldownByLevel": [
+    14,
+    12,
+    10,
+    8
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_shaman_voodoo": {
+   "manaCostByLevel": [
+    120,
+    140,
+    160,
+    180
+   ],
+   "cooldownByLevel": [
+    24,
+    20,
+    16,
+    12
+   ]
+  },
+  "shadow_shaman_shackles": {
+   "manaCostByLevel": [
+    125,
+    140,
+    155,
+    170
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_shaman_mass_serpent_ward": {
+   "manaCostByLevel": [
+    200,
+    350,
+    550
+   ],
+   "cooldownByLevel": [
+    110
+   ],
+   "castPoint": 0.3
+  },
+  "shadow_shaman_serpentine": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    35
+   ],
+   "castPoint": 0.1
+  },
+  "shadow_shaman_fowl_play": {
+   "cooldownByLevel": [
+    120
+   ]
+  },
+  "shadow_shaman_voodoo_hands": {
+   "cooldownByLevel": [
+    15
+   ]
+  },
+  "shadow_shaman_urnaconda": {
+   "manaCostByLevel": [
+    140
+   ],
+   "cooldownByLevel": [
+    50
+   ],
+   "castPoint": 0.3
+  },
+  "shredder_flamethrower": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    20
+   ]
+  },
+  "shredder_whirling_death": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    7.5,
+    7,
+    6.5,
+    6
+   ]
+  },
+  "shredder_timber_chain": {
+   "manaCostByLevel": [
+    60,
+    70,
+    80,
+    90
+   ],
+   "cooldownByLevel": [
+    4
+   ],
+   "castPoint": 0.3
+  },
+  "shredder_chakram": {
+   "manaCostByLevel": [
+    90,
+    120,
+    150
+   ],
+   "cooldownByLevel": [
+    8,
+    8,
+    8
+   ],
+   "castPoint": 0.15
+  },
+  "shredder_chakram_2": {
+   "manaCostByLevel": [
+    100,
+    140,
+    180
+   ],
+   "cooldownByLevel": [
+    8,
+    8,
+    8
+   ],
+   "castPoint": 0.15
+  },
+  "shredder_twisted_chakram": {
+   "manaCostByLevel": [
+    100,
+    140,
+    180
+   ],
+   "cooldownByLevel": [
+    20,
+    16,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "silencer_curse_of_the_silent": {
+   "manaCostByLevel": [
+    120,
+    130,
+    140,
+    150
+   ],
+   "cooldownByLevel": [
+    22,
+    20,
+    18,
+    16
+   ],
+   "castPoint": 0.3
+  },
+  "silencer_glaives_of_wisdom": {
+   "manaCostByLevel": [
+    12,
+    14,
+    16,
+    18
+   ]
+  },
+  "silencer_last_word": {
+   "manaCostByLevel": [
+    100,
+    105,
+    110,
+    115
+   ],
+   "cooldownByLevel": [
+    22,
+    18,
+    14,
+    10
+   ],
+   "castPoint": 0.3
+  },
+  "silencer_global_silence": {
+   "manaCostByLevel": [
+    300,
+    450,
+    600
+   ],
+   "cooldownByLevel": [
+    120
+   ],
+   "castPoint": 0.3
+  },
+  "skeleton_king_hellfire_blast": {
+   "manaCostByLevel": [
+    95,
+    110,
+    125,
+    140
+   ],
+   "cooldownByLevel": [
+    14,
+    12,
+    10,
+    8
+   ],
+   "castPoint": 0.35
+  },
+  "skeleton_king_bone_guard": {
+   "manaCostByLevel": [
+    70,
+    85,
+    100,
+    115
+   ],
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.1
+  },
+  "skeleton_king_mortal_strike": {
+   "cooldownByLevel": [
+    5
+   ]
+  },
+  "skeleton_king_reincarnation": {
+   "manaCostByLevel": [
+    220,
+    110,
+    0
+   ],
+   "cooldownByLevel": [
+    180,
+    150,
+    120
+   ]
+  },
+  "skywrath_mage_arcane_bolt": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    5,
+    4,
+    3,
+    2
+   ],
+   "castPoint": 0.1
+  },
+  "skywrath_mage_concussive_shot": {
+   "manaCostByLevel": [
+    80,
+    85,
+    90,
+    95
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ]
+  },
+  "skywrath_mage_ancient_seal": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    14
+   ],
+   "castPoint": 0.1
+  },
+  "skywrath_mage_mystic_flare": {
+   "manaCostByLevel": [
+    300,
+    550,
+    800
+   ],
+   "cooldownByLevel": [
+    55,
+    35,
+    15
+   ],
+   "castPoint": 0.1
+  },
+  "slardar_sprint": {
+   "manaCostByLevel": [
+    25
+   ],
+   "cooldownByLevel": [
+    33,
+    28,
+    23,
+    18
+   ]
+  },
+  "slardar_scepter": {
+   "manaCostByLevel": [
+    20
+   ],
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.2
+  },
+  "slardar_slithereen_crush": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    8.5,
+    8,
+    7.5,
+    7
+   ],
+   "castPoint": 0.25
+  },
+  "slardar_amplify_damage": {
+   "manaCostByLevel": [
+    25
+   ],
+   "cooldownByLevel": [
+    5
+   ],
+   "castPoint": 0.3
+  },
+  "slark_fish_bait": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    9
+   ],
+   "castPoint": 0.2
+  },
+  "slark_depth_shroud": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    75
+   ],
+   "castPoint": 0.1
+  },
+  "slark_dark_pact": {
+   "manaCostByLevel": [
+    65
+   ],
+   "cooldownByLevel": [
+    9,
+    8,
+    7,
+    6
+   ],
+   "castPoint": 0.001
+  },
+  "slark_pounce": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    24,
+    20,
+    16,
+    12
+   ]
+  },
+  "slark_shadow_dance": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    50,
+    40,
+    30
+   ]
+  },
+  "slark_saltwater_shiv": {
+   "manaCostByLevel": [
+    25,
+    30,
+    35,
+    40
+   ],
+   "cooldownByLevel": [
+    12,
+    10.5,
+    9,
+    7.5
+   ]
+  },
+  "snapfire_scatterblast": {
+   "manaCostByLevel": [
+    85,
+    90,
+    95,
+    100
+   ],
+   "cooldownByLevel": [
+    17,
+    14,
+    11,
+    8
+   ],
+   "castPoint": 0.4
+  },
+  "snapfire_mortimer_kisses": {
+   "manaCostByLevel": [
+    125,
+    150,
+    175
+   ],
+   "cooldownByLevel": [
+    120,
+    110,
+    100
+   ],
+   "castPoint": 0.5
+  },
+  "snapfire_gobble_up": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    40
+   ],
+   "castPoint": 0.3
+  },
+  "snapfire_spit_creep": {
+   "castPoint": 0.3
+  },
+  "snapfire_firesnap_cookie": {
+   "manaCostByLevel": [
+    105
+   ],
+   "cooldownByLevel": [
+    17,
+    16,
+    15,
+    14
+   ],
+   "castPoint": 0.2
+  },
+  "snapfire_lil_shredder": {
+   "manaCostByLevel": [
+    60,
+    65,
+    70,
+    75
+   ],
+   "cooldownByLevel": [
+    21,
+    18,
+    15,
+    12
+   ]
+  },
+  "sniper_concussive_grenade": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    10
+   ],
+   "castPoint": 0.1
+  },
+  "sniper_shrapnel": {
+   "manaCostByLevel": [
+    75
+   ],
+   "castPoint": 0.3
+  },
+  "sniper_take_aim": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    22,
+    20,
+    18,
+    16
+   ]
+  },
+  "sniper_assassinate": {
+   "manaCostByLevel": [
+    175
+   ],
+   "cooldownByLevel": [
+    20,
+    15,
+    10
+   ],
+   "castPoint": 2
+  },
+  "spectre_spectral_dagger": {
+   "manaCostByLevel": [
+    100,
+    110,
+    120,
+    130
+   ],
+   "cooldownByLevel": [
+    22,
+    20,
+    18,
+    16
+   ],
+   "castPoint": 0.3
+  },
+  "spectre_haunt": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    160,
+    150,
+    140
+   ],
+   "castPoint": 0.3
+  },
+  "spectre_shadow_step": {
+   "manaCostByLevel": [
+    60,
+    65,
+    70,
+    75
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ],
+   "castPoint": 0.3
+  },
+  "spectre_reality": {
+   "manaCostByLevel": [
+    25
+   ],
+   "cooldownByLevel": [
+    1.5
+   ]
+  },
+  "spirit_breaker_charge_of_darkness": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    22,
+    19,
+    16,
+    13
+   ],
+   "castPoint": 0.1
+  },
+  "spirit_breaker_bulldoze": {
+   "manaCostByLevel": [
+    30,
+    40,
+    50,
+    60
+   ],
+   "cooldownByLevel": [
+    22,
+    20,
+    18,
+    16
+   ]
+  },
+  "spirit_breaker_empowering_haste": {
+   "cooldownByLevel": [
+    20
+   ]
+  },
+  "spirit_breaker_greater_bash": {
+   "cooldownByLevel": [
+    1.2
+   ]
+  },
+  "spirit_breaker_nether_strike": {
+   "manaCostByLevel": [
+    125,
+    150,
+    175
+   ],
+   "cooldownByLevel": [
+    75,
+    55,
+    35
+   ],
+   "castPoint": 1
+  },
+  "spirit_breaker_planar_pocket": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "storm_spirit_electric_rave": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "storm_spirit_static_remnant": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    3.5
+   ]
+  },
+  "storm_spirit_electric_vortex": {
+   "manaCostByLevel": [
+    60,
+    70,
+    80,
+    90
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.3
+  },
+  "storm_spirit_ball_lightning": {
+   "manaCostByLevel": [
+    30
+   ],
+   "castPoint": 0.3
+  },
+  "sven_storm_bolt": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    21,
+    18,
+    15,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "sven_warcry": {
+   "manaCostByLevel": [
+    45
+   ],
+   "cooldownByLevel": [
+    36,
+    32,
+    28,
+    24
+   ]
+  },
+  "sven_gods_strength": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    110,
+    105,
+    100
+   ],
+   "castPoint": 0.3
+  },
+  "techies_land_mines": {
+   "manaCostByLevel": [
+    125,
+    175,
+    225
+   ],
+   "cooldownByLevel": [
+    0.25
+   ]
+  },
+  "techies_snare_trap": {
+   "manaCostByLevel": [
+    140
+   ],
+   "cooldownByLevel": [
+    16
+   ],
+   "castPoint": 0.6
+  },
+  "techies_stasis_trap": {
+   "manaCostByLevel": [
+    80,
+    110,
+    140,
+    160
+   ],
+   "cooldownByLevel": [
+    20,
+    16,
+    13,
+    10
+   ],
+   "castPoint": 1
+  },
+  "techies_suicide": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150,
+    175
+   ],
+   "cooldownByLevel": [
+    40,
+    35,
+    30,
+    25
+   ],
+   "castPoint": 1
+  },
+  "techies_sticky_bomb": {
+   "manaCostByLevel": [
+    100,
+    115,
+    130,
+    145
+   ],
+   "cooldownByLevel": [
+    16,
+    13,
+    10,
+    7
+   ],
+   "castPoint": 0.1
+  },
+  "techies_reactive_tazer": {
+   "manaCostByLevel": [
+    60
+   ],
+   "cooldownByLevel": [
+    26,
+    22,
+    18,
+    14
+   ],
+   "castPoint": 0.1
+  },
+  "techies_reactive_tazer_stop": {
+   "cooldownByLevel": [
+    0.5
+   ]
+  },
+  "techies_remote_mines": {
+   "manaCostByLevel": [
+    120,
+    180,
+    240
+   ],
+   "cooldownByLevel": [
+    8
+   ],
+   "castPoint": 0.75
+  },
+  "techies_focused_detonate": {
+   "cooldownByLevel": [
+    1,
+    1,
+    1
+   ]
+  },
+  "techies_minefield_sign": {
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 1.25
+  },
+  "techies_mutually_assured_destruction": {
+   "castPoint": 1
+  },
+  "templar_assassin_refraction": {
+   "manaCostByLevel": [
+    95
+   ],
+   "cooldownByLevel": [
+    14
+   ]
+  },
+  "templar_assassin_meld": {
+   "manaCostByLevel": [
+    35,
+    40,
+    45,
+    50
+   ],
+   "cooldownByLevel": [
+    11,
+    9,
+    7,
+    5
+   ]
+  },
+  "templar_assassin_psionic_trap": {
+   "manaCostByLevel": [
+    15,
+    15,
+    15
+   ],
+   "cooldownByLevel": [
+    11,
+    8,
+    5
+   ],
+   "castPoint": 0.3
+  },
+  "templar_assassin_hidden_gates": {
+   "manaCostByLevel": [
+    25
+   ]
+  },
+  "templar_assassin_trap": {
+   "cooldownByLevel": [
+    0.5
+   ]
+  },
+  "templar_assassin_trap_teleport": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    10
+   ],
+   "castPoint": 0.2
+  },
+  "templar_assassin_self_trap": {
+   "cooldownByLevel": [
+    0.5
+   ],
+   "castPoint": 0.3
+  },
+  "terrorblade_reflection": {
+   "manaCostByLevel": [
+    60,
+    65,
+    70,
+    75
+   ],
+   "cooldownByLevel": [
+    23,
+    20,
+    17,
+    14
+   ],
+   "castPoint": 0.3
+  },
+  "terrorblade_conjure_image": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    16
+   ],
+   "castPoint": 0.15
+  },
+  "terrorblade_metamorphosis": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    145,
+    140,
+    135,
+    130
+   ]
+  },
+  "terrorblade_terror_wave": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    85
+   ]
+  },
+  "terrorblade_demon_zeal": {
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.2
+  },
+  "terrorblade_sunder": {
+   "manaCostByLevel": [
+    100,
+    75,
+    50
+   ],
+   "cooldownByLevel": [
+    110,
+    75,
+    40
+   ],
+   "castPoint": 0.35
+  },
+  "tidehunter_gush": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    12
+   ],
+   "castPoint": 0.3
+  },
+  "tidehunter_kraken_shell": {
+   "manaCostByLevel": [
+    45
+   ],
+   "cooldownByLevel": [
+    30
+   ]
+  },
+  "tidehunter_anchor_smash": {
+   "manaCostByLevel": [
+    40,
+    45,
+    50,
+    55
+   ],
+   "cooldownByLevel": [
+    7,
+    6,
+    5,
+    4
+   ],
+   "castPoint": 0.4
+  },
+  "tidehunter_ravage": {
+   "manaCostByLevel": [
+    125,
+    225,
+    325
+   ],
+   "cooldownByLevel": [
+    150,
+    145,
+    140
+   ],
+   "castPoint": 0.3
+  },
+  "tidehunter_arm_of_the_deep": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "tidehunter_dead_in_the_water": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    35
+   ],
+   "castPoint": 0.3
+  },
+  "tinker_defense_matrix": {
+   "manaCostByLevel": [
+    120
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.2
+  },
+  "tinker_keen_teleport": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    50
+   ]
+  },
+  "tinker_laser": {
+   "manaCostByLevel": [
+    95,
+    105,
+    115,
+    125
+   ],
+   "cooldownByLevel": [
+    19,
+    18,
+    17,
+    16
+   ],
+   "castPoint": 0.4
+  },
+  "tinker_shrink_ray": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.1
+  },
+  "tinker_heat_seeking_missile": {
+   "manaCostByLevel": [
+    105,
+    115,
+    125,
+    135
+   ],
+   "cooldownByLevel": [
+    18
+   ]
+  },
+  "tinker_march_of_the_machines": {
+   "manaCostByLevel": [
+    100,
+    120,
+    140,
+    160
+   ],
+   "cooldownByLevel": [
+    35,
+    33,
+    31,
+    29
+   ],
+   "castPoint": 0.53
+  },
+  "tinker_rearm": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    5.5,
+    5,
+    4.5
+   ]
+  },
+  "tinker_warp_grenade": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.2
+  },
+  "tinker_deploy_turrets": {
+   "manaCostByLevel": [
+    100,
+    120,
+    140,
+    160
+   ],
+   "cooldownByLevel": [
+    24,
+    22,
+    20,
+    18
+   ],
+   "castPoint": 0.1
+  },
+  "tiny_avalanche": {
+   "manaCostByLevel": [
+    105,
+    120,
+    135,
+    150
+   ],
+   "cooldownByLevel": [
+    23,
+    20,
+    17,
+    14
+   ]
+  },
+  "tiny_toss": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    20,
+    17,
+    14,
+    11
+   ]
+  },
+  "tiny_tree_grab": {
+   "manaCostByLevel": [
+    40,
+    35,
+    30,
+    25
+   ],
+   "cooldownByLevel": [
+    16,
+    13,
+    10,
+    7
+   ],
+   "castPoint": 0.2
+  },
+  "tiny_toss_tree": {
+   "castPoint": 0.2
+  },
+  "tiny_tree_channel": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    17
+   ],
+   "castPoint": 0.2
+  },
+  "treant_natures_guise": {
+   "cooldownByLevel": [
+    36
+   ]
+  },
+  "treant_natures_grasp": {
+   "manaCostByLevel": [
+    90
+   ],
+   "cooldownByLevel": [
+    23,
+    21,
+    19,
+    17
+   ],
+   "castPoint": 0.2
+  },
+  "treant_leech_seed": {
+   "manaCostByLevel": [
+    20
+   ],
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ]
+  },
+  "treant_living_armor": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ],
+   "castPoint": 0.3
+  },
+  "treant_overgrowth": {
+   "manaCostByLevel": [
+    200,
+    250,
+    300
+   ],
+   "cooldownByLevel": [
+    110,
+    100,
+    90
+   ],
+   "castPoint": 0.5
+  },
+  "treant_eyes_in_the_forest": {
+   "manaCostByLevel": [
+    30
+   ],
+   "castPoint": 0.2
+  },
+  "treant_super_bloom": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    60
+   ],
+   "castPoint": 0.2
+  },
+  "troll_warlord_rampage": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    80
+   ]
+  },
+  "troll_warlord_switch_stance": {
+   "castPoint": 0.2
+  },
+  "troll_warlord_whirling_axes_ranged": {
+   "cooldownByLevel": [
+    9
+   ],
+   "castPoint": 0.2
+  },
+  "troll_warlord_whirling_axes_melee": {
+   "cooldownByLevel": [
+    9
+   ]
+  },
+  "troll_warlord_scepter": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.2
+  },
+  "troll_warlord_battle_trance": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    90,
+    80,
+    70
+   ]
+  },
+  "dark_troll_warlord_ensnare": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    15
+   ],
+   "castPoint": 0.3
+  },
+  "dark_troll_warlord_raise_dead": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "tusk_ice_shards": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    23,
+    20,
+    17,
+    14
+   ],
+   "castPoint": 0.1
+  },
+  "tusk_snowball": {
+   "manaCostByLevel": [
+    75,
+    75,
+    75,
+    75
+   ],
+   "cooldownByLevel": [
+    21,
+    19,
+    17,
+    15
+   ],
+   "castPoint": 0.1
+  },
+  "tusk_frozen_sigil": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    30
+   ],
+   "castPoint": 0.1
+  },
+  "tusk_tag_team": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ]
+  },
+  "tusk_drinking_buddies": {
+   "manaCostByLevel": [
+    80
+   ],
+   "cooldownByLevel": [
+    14
+   ],
+   "castPoint": 0.1
+  },
+  "tusk_walrus_punch": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    16,
+    13,
+    10
+   ]
+  },
+  "tusk_walrus_kick": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "undying_decay": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    13,
+    10,
+    7,
+    4
+   ],
+   "castPoint": 0.3
+  },
+  "undying_soul_rip": {
+   "manaCostByLevel": [
+    80,
+    90,
+    100,
+    110
+   ],
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ],
+   "castPoint": 0.3
+  },
+  "undying_tombstone": {
+   "manaCostByLevel": [
+    125,
+    150,
+    175,
+    200
+   ],
+   "cooldownByLevel": [
+    80
+   ],
+   "castPoint": 0.6
+  },
+  "undying_flesh_golem": {
+   "manaCostByLevel": [
+    100,
+    125,
+    150
+   ],
+   "cooldownByLevel": [
+    140
+   ]
+  },
+  "undying_bite": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    18
+   ]
+  },
+  "undying_tombstone_grab": {
+   "cooldownByLevel": [
+    10
+   ]
+  },
+  "undying_tombstone_unit_grab": {
+   "cooldownByLevel": [
+    10
+   ]
+  },
+  "undying_ceaseless_dirge": {
+   "cooldownByLevel": [
+    480
+   ]
+  },
+  "ursa_earthshock": {
+   "manaCostByLevel": [
+    95
+   ],
+   "cooldownByLevel": [
+    15,
+    13,
+    11,
+    9
+   ]
+  },
+  "ursa_overpower": {
+   "manaCostByLevel": [
+    45,
+    50,
+    55,
+    60
+   ],
+   "cooldownByLevel": [
+    12,
+    11,
+    10,
+    9
+   ],
+   "castPoint": 0.3
+  },
+  "ursa_enrage": {
+   "cooldownByLevel": [
+    60,
+    45,
+    30
+   ]
+  },
+  "vengefulspirit_magic_missile": {
+   "manaCostByLevel": [
+    90,
+    95,
+    100,
+    105
+   ],
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "vengefulspirit_wave_of_terror": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ],
+   "castPoint": 0.3
+  },
+  "vengefulspirit_nether_swap": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    46,
+    38,
+    30
+   ],
+   "castPoint": 0.4
+  },
+  "venomancer_area_poison": {
+   "manaCostByLevel": [
+    150
+   ],
+   "cooldownByLevel": [
+    60
+   ]
+  },
+  "venomancer_venomous_gale": {
+   "manaCostByLevel": [
+    95,
+    105,
+    115,
+    125
+   ],
+   "cooldownByLevel": [
+    21,
+    20,
+    19,
+    18
+   ]
+  },
+  "venomancer_plague_ward": {
+   "manaCostByLevel": [
+    24,
+    26,
+    28,
+    30
+   ],
+   "cooldownByLevel": [
+    5
+   ]
+  },
+  "venomancer_noxious_plague": {
+   "manaCostByLevel": [
+    200,
+    250,
+    300
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 0.15
+  },
+  "venomancer_snakebite": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.2
+  },
+  "venomancer_poison_nova": {
+   "manaCostByLevel": [
+    200,
+    300,
+    400
+   ],
+   "cooldownByLevel": [
+    120,
+    110,
+    100
+   ]
+  },
+  "venomancer_latent_poison": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    20
+   ],
+   "castPoint": 0.2
+  },
+  "viper_poison_attack": {
+   "manaCostByLevel": [
+    20
+   ]
+  },
+  "viper_nethertoxin": {
+   "manaCostByLevel": [
+    70
+   ],
+   "cooldownByLevel": [
+    14
+   ],
+   "castPoint": 0.2
+  },
+  "viper_viper_strike": {
+   "manaCostByLevel": [
+    100,
+    150,
+    200
+   ],
+   "cooldownByLevel": [
+    50,
+    40,
+    30
+   ],
+   "castPoint": 0.2
+  },
+  "viper_nose_dive": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.1
+  },
+  "visage_grave_chill": {
+   "manaCostByLevel": [
+    75
+   ],
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ],
+   "castPoint": 0.2
+  },
+  "visage_soul_assumption": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    4
+   ],
+   "castPoint": 0.2
+  },
+  "visage_summon_familiars": {
+   "manaCostByLevel": [
+    150,
+    150,
+    150
+   ],
+   "cooldownByLevel": [
+    120,
+    110,
+    100
+   ]
+  },
+  "visage_silent_as_the_grave": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    45.5
+   ]
+  },
+  "visage_summon_familiars_stone_form": {
+   "cooldownByLevel": [
+    11
+   ]
+  },
+  "visage_summon_familiars_recall": {
+   "cooldownByLevel": [
+    10
+   ]
+  },
+  "void_spirit_aether_remnant": {
+   "manaCostByLevel": [
+    75,
+    80,
+    85,
+    90
+   ],
+   "cooldownByLevel": [
+    17,
+    15,
+    13,
+    11
+   ]
+  },
+  "void_spirit_dissimilate": {
+   "manaCostByLevel": [
+    110
+   ],
+   "cooldownByLevel": [
+    20,
+    17,
+    14,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "void_spirit_astral_step": {
+   "manaCostByLevel": [
+    90
+   ],
+   "castPoint": 0.2
+  },
+  "void_spirit_resonant_pulse": {
+   "manaCostByLevel": [
+    115,
+    120,
+    125,
+    130
+   ],
+   "cooldownByLevel": [
+    18
+   ]
+  },
+  "warlock_fatal_bonds": {
+   "manaCostByLevel": [
+    120,
+    130,
+    140,
+    150
+   ],
+   "cooldownByLevel": [
+    42,
+    34,
+    26,
+    18
+   ],
+   "castPoint": 0.2
+  },
+  "warlock_shadow_word": {
+   "manaCostByLevel": [
+    110,
+    120,
+    130,
+    140
+   ],
+   "cooldownByLevel": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "castPoint": 0.2
+  },
+  "warlock_upheaval": {
+   "manaCostByLevel": [
+    100
+   ],
+   "cooldownByLevel": [
+    45,
+    40,
+    35,
+    30
+   ],
+   "castPoint": 0.4
+  },
+  "warlock_rain_of_chaos": {
+   "manaCostByLevel": [
+    200,
+    400,
+    600
+   ],
+   "cooldownByLevel": [
+    165
+   ],
+   "castPoint": 0.5
+  },
+  "weaver_the_swarm": {
+   "manaCostByLevel": [
+    110,
+    105,
+    100,
+    95
+   ],
+   "cooldownByLevel": [
+    44,
+    36,
+    28,
+    20
+   ],
+   "castPoint": 0.3
+  },
+  "weaver_shukuchi": {
+   "manaCostByLevel": [
+    65
+   ],
+   "cooldownByLevel": [
+    15,
+    12,
+    9,
+    6
+   ]
+  },
+  "weaver_geminate_attack": {
+   "cooldownByLevel": [
+    9,
+    7,
+    5,
+    3
+   ]
+  },
+  "weaver_time_lapse": {
+   "manaCostByLevel": [
+    150,
+    75,
+    0
+   ],
+   "cooldownByLevel": [
+    70,
+    55,
+    40
+   ],
+   "castPoint": 0.3
+  },
+  "windrunner_gale_force": {
+   "manaCostByLevel": [
+    125
+   ],
+   "cooldownByLevel": [
+    25
+   ],
+   "castPoint": 0.2
+  },
+  "windrunner_shackleshot": {
+   "manaCostByLevel": [
+    70,
+    80,
+    90,
+    100
+   ],
+   "cooldownByLevel": [
+    16,
+    14,
+    12,
+    10
+   ],
+   "castPoint": 0.15
+  },
+  "windrunner_powershot": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    12,
+    11,
+    10,
+    9
+   ]
+  },
+  "windrunner_windrun": {
+   "manaCostByLevel": [
+    50
+   ],
+   "cooldownByLevel": [
+    14,
+    13,
+    12,
+    11
+   ],
+   "castPoint": 0.3
+  },
+  "windrunner_focusfire": {
+   "manaCostByLevel": [
+    75,
+    100,
+    125
+   ],
+   "cooldownByLevel": [
+    50,
+    40,
+    30
+   ]
+  },
+  "winter_wyvern_arctic_burn": {
+   "manaCostByLevel": [
+    100,
+    105,
+    110,
+    115
+   ],
+   "cooldownByLevel": [
+    29,
+    26,
+    23,
+    20
+   ]
+  },
+  "winter_wyvern_splinter_blast": {
+   "manaCostByLevel": [
+    105,
+    115,
+    125,
+    135
+   ],
+   "cooldownByLevel": [
+    6
+   ],
+   "castPoint": 0.3
+  },
+  "winter_wyvern_cold_embrace": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    24,
+    21,
+    18,
+    15
+   ],
+   "castPoint": 0.3
+  },
+  "winter_wyvern_winters_curse": {
+   "manaCostByLevel": [
+    150,
+    200,
+    250
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 0.3
+  },
+  "wisp_tether": {
+   "manaCostByLevel": [
+    40,
+    40,
+    40,
+    40
+   ],
+   "cooldownByLevel": [
+    12
+   ]
+  },
+  "wisp_spirits": {
+   "manaCostByLevel": [
+    90,
+    100,
+    110,
+    120
+   ],
+   "cooldownByLevel": [
+    15
+   ]
+  },
+  "wisp_overcharge": {
+   "manaCostByLevel": [
+    40,
+    60,
+    80,
+    100
+   ],
+   "cooldownByLevel": [
+    25,
+    22,
+    19,
+    16
+   ]
+  },
+  "wisp_relocate": {
+   "manaCostByLevel": [
+    175
+   ],
+   "cooldownByLevel": [
+    90,
+    80,
+    70
+   ]
+  },
+  "wisp_tether_break": {
+   "cooldownByLevel": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "witch_doctor_paralyzing_cask": {
+   "manaCostByLevel": [
+    80,
+    100,
+    120,
+    140
+   ],
+   "cooldownByLevel": [
+    20,
+    18,
+    16,
+    14
+   ],
+   "castPoint": 0.2
+  },
+  "witch_doctor_voodoo_restoration": {
+   "manaCostByLevel": [
+    25
+   ]
+  },
+  "witch_doctor_maledict": {
+   "manaCostByLevel": [
+    105,
+    110,
+    115,
+    120
+   ],
+   "cooldownByLevel": [
+    30,
+    26,
+    22,
+    18
+   ],
+   "castPoint": 0.35
+  },
+  "witch_doctor_death_ward": {
+   "manaCostByLevel": [
+    200,
+    250,
+    300
+   ],
+   "cooldownByLevel": [
+    100,
+    90,
+    80
+   ],
+   "castPoint": 0.35
+  },
+  "witch_doctor_voodoo_switcheroo": {
+   "manaCostByLevel": [
+    200
+   ],
+   "cooldownByLevel": [
+    50
+   ],
+   "castPoint": 0.1
+  },
+  "zuus_heavenly_jump": {
+   "manaCostByLevel": [
+    50,
+    60,
+    70,
+    80
+   ],
+   "cooldownByLevel": [
+    26,
+    22,
+    18,
+    14
+   ]
+  },
+  "zuus_arc_lightning": {
+   "manaCostByLevel": [
+    85,
+    90,
+    95,
+    100
+   ],
+   "cooldownByLevel": [
+    1.6
+   ],
+   "castPoint": 0.2
+  },
+  "zuus_lightning_bolt": {
+   "manaCostByLevel": [
+    120,
+    125,
+    130,
+    135
+   ],
+   "cooldownByLevel": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "castPoint": 0.3
+  },
+  "zuus_cloud": {
+   "manaCostByLevel": [
+    275
+   ],
+   "cooldownByLevel": [
+    45
+   ],
+   "castPoint": 0.2
+  },
+  "zuus_thundergods_wrath": {
+   "manaCostByLevel": [
+    250,
+    375,
+    500
+   ],
+   "cooldownByLevel": [
+    130
+   ],
+   "castPoint": 0.4
+  }
+ }
+}

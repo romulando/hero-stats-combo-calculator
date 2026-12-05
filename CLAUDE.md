@@ -19,6 +19,7 @@ App web que, para qualquer herói do Dota 2:
 |---|---|
 | `npm run dev` | Servidor de desenvolvimento em **http://localhost:5000**. A porta 5000 é fixa de propósito, para não conflitar com outros apps. |
 | `npm run build` / `npm start` | Build de produção / servidor de produção (também na porta 5000). |
+| `npm run extract:vpk` | Relê o Dota instalado (somente leitura) e regrava `src/data/vpk/*.json`. Rode após cada patch. |
 | `npm run typecheck` | `tsc --noEmit`. **Rode depois de qualquer mudança.** Não há testes automatizados nem ESLint. |
 | `npm run snapshot` | Baixa OpenDota + dotaconstants e regrava `src/data/snapshot/*` (o fallback offline). |
 | `npm run scrape:liquipedia` | Atualiza a **reserva** da Liquipedia no repositório (`src/data/liquipedia/*.json`) e lista as diferenças com o OpenDota/dotaconstants. O app já se atualiza sozinho; use antes de um commit após um patch. |
@@ -162,6 +163,12 @@ Para cada etapa, em ordem, com `t` = instante em que a ação começa:
 `totalDamageDuration`, `backswingSavings` (comparado a não cortar).
 
 ## Prioridade das fontes de dados
+
+**Arquivos do jogo instalado (VPK) vencem** nos status base do herói (menos HP/mana base) e em mana, cooldown e cast
+point das habilidades ativas (quando diferem; selo **Jogo** no card). Ficam em `src/data/vpk/*.json`, gerados por
+`npm run extract:vpk` (`scripts/extract-vpk.ts`, somente leitura; `DOTA_DIR` se o jogo estiver em outra pasta).
+⚠️ Não atualizam sozinhos: **rode o comando depois de cada patch**, senão o valor antigo continua vencendo a Liquipedia.
+O VPK não trouxe backswing nem conversões de atributo nos textos lidos. A tabela abaixo vale para o resto.
 
 | Dado | 1ª fonte | 2ª fonte | Reserva |
 |---|---|---|---|
