@@ -21,7 +21,7 @@ App web que, para qualquer herói do Dota 2:
 | `npm run build` / `npm start` | Build de produção / servidor de produção (também na porta 5000). |
 | `npm run typecheck` | `tsc --noEmit`. **Rode depois de qualquer mudança.** Não há testes automatizados nem ESLint. |
 | `npm run snapshot` | Baixa OpenDota + dotaconstants e regrava `src/data/snapshot/*` (o fallback offline). |
-| `npm run scrape:liquipedia` | Raspa os tempos de animação da Liquipedia para `src/data/liquipedia/animations.json`. |
+| `npm run scrape:liquipedia` | Raspa a Liquipedia (status dos heróis, tempos de animação, constantes de atributo) para `src/data/liquipedia/*.json` e lista as diferenças com o OpenDota. |
 
 ## Fluxo de dados
 
@@ -31,7 +31,7 @@ dotaconstants abilities ─┼─► src/app/api/dota/route.ts  (GET /api/dota)
 dotaconstants hero_abil. ┘      │  cache em memória de 6h; se falhar → src/data/snapshot/*.json
                                 ▼
                          src/lib/normalize.ts  → buildPayload()
-                           • normalizeHero: campos do OpenDota + backswing de ataque (Liquipedia) + apelidos
+                           • normalizeHero: status base da Liquipedia (heroes.json), OpenDota como reserva + apelidos
                            • normalizeAbility: dano/mana/CD por nível, heurísticas de dano, projétil, atraso,
                              canalização; cast point (jogo) e backswing (Liquipedia)
                                 ▼  JSON (~775 KB)
@@ -73,7 +73,10 @@ src/
     comboPresets.ts       combos sugeridos ("★ Carregar combo sugerido")
     heroAliases.ts        apelidos de busca (sf, qop, wk...) + searchKey()
     snapshot/             fallback offline (gerado por npm run snapshot)
-    liquipedia/animations.json  tempos de animação (gerado por npm run scrape:liquipedia)
+    liquipedia/           gerado por npm run scrape:liquipedia (CC-BY-SA 3.0):
+      heroes.json         status base de cada herói ({{Hero infobox}}), com o patch (ctrlver)
+      abilities.json      cast point / backswing das habilidades ({{Spellcard}})
+      constants.json      conversões de atributo do patch ({{G|bonus health}} etc.), lidas por dotaMath.ts
   components/
     CalculatorApp.tsx     orquestra tudo, persiste a UI, carrega presets
     HeroList.tsx          grade de heróis, filtros por atributo/mapeados, busca com apelidos
@@ -85,7 +88,7 @@ src/
     ui.tsx                HeroPortrait, AbilityIcon, AttrIcon, DamageBadge, Toggle, NumberField
 scripts/
   build-snapshot.mjs      gera src/data/snapshot/*
-  scrape-liquipedia.mjs   gera src/data/liquipedia/animations.json
+  scrape-liquipedia.mjs   gera src/data/liquipedia/{heroes,abilities,constants}.json
 public/heroes/<shortName>.png   retratos locais (127); fallback automático na CDN da Steam
 ```
 
@@ -96,8 +99,11 @@ public/heroes/<shortName>.png   retratos locais (127); fallback automático na C
 
 ### Status por nível
 
-- Constantes em `DOTA_CONSTANTS`: 22 HP/STR, 0.1 regen/STR, 12 mana/INT, 0.05 regen/INT, 0.167 armadura/AGI,
-  1 AS/AGI, Universal = 0.45 × (STR+AGI+INT), AS entre 20 e 700. **Se um patch mudar, altere só aqui.**
+- Constantes em `DOTA_CONSTANTS` vêm de `src/data/liquipedia/constants.json` (patch 7.41/7.42: **20 HP/STR**, 0.1 regen/STR,
+  12 mana/INT, 0.05 regen/INT, 1/6 armadura/AGI, 1 AS/AGI, 1 dano por ponto do primário, Universal = 0.45 × (STR+AGI+INT)).
+  Os números escritos em `dotaMath.ts` são só reserva. **Patch novo → `npm run scrape:liquipedia`**, não edite à mão.
+  A especificação original dizia 22 HP/STR, mas o valor atual é 20.
+- AS entre 20 e 700 e nível máximo 30 continuam fixos em `DOTA_CONSTANTS`.
 - `ATRIB(L) = base + ganho × max(0, L − 1)`.
 - **Lv 0 = valores crus do dataset**: sem bônus de atributos em HP, mana, armadura, dano ou AS. Pela fórmula pura, Lv 0
   daria o mesmo que Lv 1, então essa diferença é intencional.
@@ -136,12 +142,18 @@ Para cada etapa, em ordem, com `t` = instante em que a ação começa:
 
 | Dado | 1ª fonte | 2ª fonte | Reserva |
 |---|---|---|---|
+| Status base do herói (atributos, ganhos, dano, armadura, regen, velocidade, alcance, BAT, AS base, primário) | Liquipedia `{{Hero infobox}}` | OpenDota `heroStats` | — |
+| HP/mana base | OpenDota (`base_health`/`base_mana`, iguais à Liquipedia: 200/75; Huskar 0 e Ogre 120 de mana) | — | 120 / 75 |
+| Conversões de atributo | Liquipedia `{{G|...}}` (`constants.json`) | — | números em `dotaMath.ts` |
 | Dano, mana, CD, alcance, AoE | dotaconstants (`attrib`, `dmg`, `mc`, `cd`) | — | heurísticas em `normalize.ts`/`abilityInfo.ts` |
 | Cast point | dotaconstants `abilitycastpoint` | Liquipedia `cast point` | 0,3 |
 | Backswing de magia | Liquipedia `cast backswing` | override manual em `abilitiesData.ts` | 0,5 → exibido como **N/A\*** |
-| Attack point | OpenDota `attack_point` | Liquipedia `atkpoint` | 0,4 |
+| Attack point | Liquipedia `atkpoint` | OpenDota `attack_point` | 0,4 |
 | Backswing de ataque | Liquipedia `atkbacks` | — | resto do ciclo de ataque → **N/A\*** |
 
+- `Hero.statsSource` (`"liquipedia" | "opendota"`) e `Hero.statsPatch` aparecem no selo "Status: Liquipedia 7.41f" do cabeçalho.
+- O modo ao vivo só atualiza o que vem do OpenDota/dotaconstants. Os dados da Liquipedia são estáticos: depois de um patch,
+  rode `npm run scrape:liquipedia` (4 requisições) e aumente o `PAYLOAD_SCHEMA` se mudar o formato.
 - `AbilityDef.animationSource`: `"liquipedia" | "manual" | "default"`. A UI mostra **N/A\*** quando é `default`.
 - **Liquipedia vence o override manual de backswing.** Para forçar o manual (ex.: Unstable Concoction usa os tempos do
   *Throw*), use `lockAnimation: true` no override.

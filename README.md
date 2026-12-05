@@ -53,7 +53,7 @@ npm start          # também na porta 5000
 | `npm run build` / `npm start` | Build e servidor de produção |
 | `npm run typecheck` | Checagem de tipos (TypeScript) |
 | `npm run snapshot` | Atualiza o fallback offline (`src/data/snapshot`) com os dados atuais do OpenDota/dotaconstants |
-| `npm run scrape:liquipedia` | Atualiza os tempos de animação (`src/data/liquipedia/animations.json`) a partir da Liquipedia |
+| `npm run scrape:liquipedia` | Atualiza a partir da Liquipedia os status dos heróis, os tempos de animação e as constantes de atributo (`src/data/liquipedia/`) |
 
 O app já busca os dados do patch atual sozinho, com cache de 6h no servidor e 12h no navegador. Os dois scripts de
 atualização só são necessários para renovar o fallback offline e os tempos de animação depois de um patch.
@@ -62,9 +62,11 @@ atualização só são necessários para renovar o fallback offline e os tempos 
 
 | Dado | Fonte |
 |---|---|
-| Heróis, atributos, ganhos, attack point | [OpenDota](https://www.opendota.com) `/api/heroStats` |
+| Lista de heróis, papéis, HP/mana base, apelidos | [OpenDota](https://www.opendota.com) `/api/heroStats` |
 | Habilidades: dano, mana, cooldown, cast point, alcance, AoE | [dotaconstants](https://github.com/odota/dotaconstants) |
-| Backswing de magias e de ataque | [Liquipedia](https://liquipedia.net/dota2) |
+| Status base dos heróis (atributos, ganhos, dano, armadura, regen, BAT, attack point/backswing) | [Liquipedia](https://liquipedia.net/dota2) (OpenDota como reserva) |
+| Conversões de atributo do patch (20 HP por força, 12 mana por inteligência, 1/6 de armadura por agilidade...) | [Liquipedia](https://liquipedia.net/dota2) |
+| Backswing de magias | [Liquipedia](https://liquipedia.net/dota2) |
 | Fórmulas e ajustes finos dos heróis mapeados (★) | `src/data/abilitiesData.ts` |
 
 Quando um backswing não existe em nenhuma fonte, a interface mostra **N/A\***. Nesse caso o cálculo usa 0,5s, e o valor
@@ -92,7 +94,7 @@ Next.js 16 (App Router) · React 19 · TypeScript 5.9 · Tailwind CSS 4
 ## Créditos e licenças
 
 - Dados de heróis e habilidades: [OpenDota](https://www.opendota.com) e [dotaconstants](https://github.com/odota/dotaconstants) (MIT).
-- Tempos de animação: [Liquipedia Dota 2 Wiki](https://liquipedia.net/dota2), sob a licença
+- Status dos heróis, constantes e tempos de animação: [Liquipedia Dota 2 Wiki](https://liquipedia.net/dota2), sob a licença
   [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - Dota 2, os nomes, as imagens e os retratos dos heróis são marcas e propriedade da **Valve Corporation**. Este é um
   projeto de fã, sem fins comerciais e sem afiliação com a Valve.

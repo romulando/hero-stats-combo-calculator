@@ -1,0 +1,19 @@
+{
+ "source": "https://liquipedia.net/dota2",
+ "license": "CC-BY-SA 3.0",
+ "fetchedAt": "2026-12-05T22:40:24.630Z",
+ "constants": {
+  "BASE_HEALTH": 200,
+  "BASE_MANA": 75,
+  "BASE_MAGIC_RESIST": 0.25,
+  "HP_PER_STR": 20,
+  "HP_REGEN_PER_STR": 0.1,
+  "MANA_PER_INT": 12,
+  "MANA_REGEN_PER_INT": 0.05,
+  "MAGIC_RESIST_PER_INT": 0.00125,
+  "ARMOR_PER_AGI": 0.16666666666667,
+  "ATTACK_SPEED_PER_AGI": 1,
+  "DAMAGE_PER_PRIMARY": 1,
+  "UNIVERSAL_DAMAGE_MULTIPLIER": 0.45
+ }
+}

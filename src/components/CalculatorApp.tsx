@@ -99,7 +99,7 @@ export function CalculatorApp() {
             <span className="flex items-center gap-1.5">
               <span className={`h-2 w-2 rounded-full ${data.source === "snapshot" ? "bg-amber-400" : "bg-agi"}`} />
               Dados:{" "}
-              {data.source === "live" ? "OpenDota ao vivo" : data.source === "cache" ? "cache local" : "snapshot offline"} ·{" "}
+              {data.source === "live" ? "OpenDota ao vivo + Liquipedia" : data.source === "cache" ? "cache local" : "snapshot offline"} ·{" "}
               {new Date(data.fetchedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
             </span>
             <button type="button" onClick={reload} className="rounded px-2 py-1 text-mist ring-1 ring-ink-600 hover:text-bone">

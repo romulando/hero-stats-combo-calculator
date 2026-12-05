@@ -9,17 +9,24 @@ import type {
   HeroLevelStats,
   TargetSettings,
 } from "@/types/dota";
+import lqConstants from "@/data/liquipedia/constants.json";
 
-/** Constantes de conversão de atributos (ajuste aqui caso o patch mude). */
+/**
+ * Conversões de atributo do patch atual, raspadas da Liquipedia ({{G|bonus health}} etc.) por
+ * `npm run scrape:liquipedia`. Os valores abaixo de LIQUIPEDIA são só a reserva, caso o arquivo não traga o campo.
+ */
+const LIQUIPEDIA = lqConstants.constants as Partial<Record<string, number>>;
 export const DOTA_CONSTANTS = {
-  HP_PER_STR: 22,
-  HP_REGEN_PER_STR: 0.1,
-  MANA_PER_INT: 12,
-  MANA_REGEN_PER_INT: 0.05,
-  ARMOR_PER_AGI: 0.167,
-  ATTACK_SPEED_PER_AGI: 1,
+  HP_PER_STR: LIQUIPEDIA.HP_PER_STR ?? 20,
+  HP_REGEN_PER_STR: LIQUIPEDIA.HP_REGEN_PER_STR ?? 0.1,
+  MANA_PER_INT: LIQUIPEDIA.MANA_PER_INT ?? 12,
+  MANA_REGEN_PER_INT: LIQUIPEDIA.MANA_REGEN_PER_INT ?? 0.05,
+  ARMOR_PER_AGI: LIQUIPEDIA.ARMOR_PER_AGI ?? 1 / 6,
+  ATTACK_SPEED_PER_AGI: LIQUIPEDIA.ATTACK_SPEED_PER_AGI ?? 1,
+  /** Dano por ponto do atributo primário (STR/AGI/INT). */
+  DAMAGE_PER_PRIMARY: LIQUIPEDIA.DAMAGE_PER_PRIMARY ?? 1,
   /** Multiplicador de dano de heróis Universais sobre (STR + AGI + INT). */
-  UNIVERSAL_DAMAGE_MULTIPLIER: 0.45,
+  UNIVERSAL_DAMAGE_MULTIPLIER: LIQUIPEDIA.UNIVERSAL_DAMAGE_MULTIPLIER ?? 0.45,
   DEFAULT_BASE_ATTACK_SPEED: 100,
   MIN_ATTACK_SPEED: 20,
   MAX_ATTACK_SPEED: 700,
@@ -50,11 +57,11 @@ export function attributesAtLevel(hero: Hero, level: number) {
 export function primaryAttributeDamage(hero: Hero, attrs: { str: number; agi: number; int: number }) {
   switch (hero.primary_attr) {
     case "str":
-      return attrs.str;
+      return DOTA_CONSTANTS.DAMAGE_PER_PRIMARY * attrs.str;
     case "agi":
-      return attrs.agi;
+      return DOTA_CONSTANTS.DAMAGE_PER_PRIMARY * attrs.agi;
     case "int":
-      return attrs.int;
+      return DOTA_CONSTANTS.DAMAGE_PER_PRIMARY * attrs.int;
     case "all":
       return DOTA_CONSTANTS.UNIVERSAL_DAMAGE_MULTIPLIER * (attrs.str + attrs.agi + attrs.int);
   }

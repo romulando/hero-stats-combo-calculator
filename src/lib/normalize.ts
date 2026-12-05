@@ -3,17 +3,20 @@
 import type { AbilityDef, DamageType, Hero, PrimaryAttr } from "@/types/dota";
 import { STEAM_CDN } from "./cdn";
 import { buildHeroAliases } from "@/data/heroAliases";
-// Tempos de animação raspados da Liquipedia (npm run scrape:liquipedia) — CC-BY-SA 3.0.
-import liquipedia from "@/data/liquipedia/animations.json";
+// Dados raspados da Liquipedia (npm run scrape:liquipedia) — CC-BY-SA 3.0.
+// heroes.json: status base dos heróis (prioridade sobre o OpenDota); abilities.json: tempos de animação.
+import lqHeroes from "@/data/liquipedia/heroes.json";
+import lqAbilities from "@/data/liquipedia/abilities.json";
 import { PAYLOAD_SCHEMA } from "./payloadSchema";
 
 export { STEAM_CDN };
 
-interface LiquipediaAnimations {
-  heroes: Record<string, { attackPoint?: number; attackBackswing?: number }>;
-  abilities: Record<string, { castPoint?: number; castBackswing?: number }>;
-}
-const LQ = liquipedia as LiquipediaAnimations;
+/** Status do {{Hero infobox}} da Liquipedia, já com os nomes de campo do app. */
+type LiquipediaHero = Partial<Record<string, number>> & { patch?: string; primary_attr?: string };
+const LQ = {
+  heroes: lqHeroes.heroes as unknown as Record<string, LiquipediaHero>,
+  abilities: lqAbilities.abilities as Record<string, { castPoint?: number; castBackswing?: number }>,
+};
 export const DEFAULT_CAST_POINT = 0.3;
 export const DEFAULT_BACKSWING = 0.5;
 
@@ -79,37 +82,43 @@ const ATTRS: PrimaryAttr[] = ["str", "agi", "int", "all"];
 
 export function normalizeHero(raw: RawHero): Hero {
   const shortName = raw.name.replace("npc_dota_hero_", "");
-  const baseAS = num(raw.base_attack_time, 100);
+  const lq = LQ.heroes[shortName];
+  /** Liquipedia primeiro; sem o campo, usa o OpenDota. */
+  const stat = (field: string, fallback = 0) => lq?.[field] ?? num(raw[field], fallback);
+  // No OpenDota, `base_attack_time` guarda o attack speed base (100), não o BAT.
+  const baseAS = lq?.base_attack_speed ?? num(raw.base_attack_time, 100);
+  const primary = lq?.primary_attr ?? raw.primary_attr;
   return {
     id: raw.id,
     name: raw.name,
     shortName,
     localized_name: raw.localized_name,
-    primary_attr: (ATTRS.includes(raw.primary_attr as PrimaryAttr) ? raw.primary_attr : "all") as PrimaryAttr,
+    primary_attr: (ATTRS.includes(primary as PrimaryAttr) ? primary : "all") as PrimaryAttr,
     attack_type: raw.attack_type === "Ranged" ? "Ranged" : "Melee",
     roles: raw.roles ?? [],
     base_health: num(raw.base_health, 120),
-    base_health_regen: num(raw.base_health_regen),
+    base_health_regen: stat("base_health_regen"),
     base_mana: num(raw.base_mana, 75),
-    base_mana_regen: num(raw.base_mana_regen),
-    base_armor: num(raw.base_armor),
+    base_mana_regen: stat("base_mana_regen"),
+    base_armor: stat("base_armor"),
     base_mr: num(raw.base_mr, 25),
-    base_attack_min: num(raw.base_attack_min),
-    base_attack_max: num(raw.base_attack_max),
-    base_str: num(raw.base_str),
-    base_agi: num(raw.base_agi),
-    base_int: num(raw.base_int),
-    str_gain: num(raw.str_gain),
-    agi_gain: num(raw.agi_gain),
-    int_gain: num(raw.int_gain),
-    attack_range: num(raw.attack_range),
-    projectile_speed: num(raw.projectile_speed),
-    attack_rate: num(raw.attack_rate, 1.7),
-    // No dataset, `base_attack_time` guarda o attack speed base (100), não o BAT.
+    base_attack_min: stat("base_attack_min"),
+    base_attack_max: stat("base_attack_max"),
+    base_str: stat("base_str"),
+    base_agi: stat("base_agi"),
+    base_int: stat("base_int"),
+    str_gain: stat("str_gain"),
+    agi_gain: stat("agi_gain"),
+    int_gain: stat("int_gain"),
+    attack_range: stat("attack_range"),
+    projectile_speed: stat("projectile_speed"),
+    attack_rate: stat("attack_rate", 1.7),
     base_attack_speed: baseAS >= 50 ? baseAS : 100,
-    attack_point: num(raw.attack_point, LQ.heroes[shortName]?.attackPoint ?? 0.4),
-    attack_backswing: LQ.heroes[shortName]?.attackBackswing,
-    move_speed: num(raw.move_speed),
+    attack_point: stat("attack_point", 0.4),
+    attack_backswing: lq?.attack_backswing,
+    move_speed: stat("move_speed"),
+    statsSource: lq ? "liquipedia" : "opendota",
+    statsPatch: lq?.patch,
     aliases: buildHeroAliases(shortName, raw.localized_name, Array.isArray(raw.aliases) ? (raw.aliases as string[]) : []),
   };
 }

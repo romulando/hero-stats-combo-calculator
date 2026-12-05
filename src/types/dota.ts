@@ -38,6 +38,10 @@ export interface Hero {
   /** Backswing do ataque (Liquipedia `atkbacks`); ausente se a fonte não trouxer. */
   attack_backswing?: number;
   move_speed: number;
+  /** De onde vieram os status base: Liquipedia (prioridade) ou OpenDota (reserva). */
+  statsSource: "liquipedia" | "opendota";
+  /** Patch dos dados da Liquipedia (ex.: "7.41f"). */
+  statsPatch?: string;
   /** Nomes alternativos para busca (ex.: "sf", "nevermore"). */
   aliases: string[];
 }
