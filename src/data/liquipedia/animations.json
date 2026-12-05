@@ -1,0 +1,2846 @@
+{
+ "source": "https://liquipedia.net/dota2",
+ "license": "CC-BY-SA 3.0",
+ "fetchedAt": "2026-12-05T22:13:22.303Z",
+ "heroes": {
+  "nevermore": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.54
+  },
+  "drow_ranger": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.3
+  },
+  "sven": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.3
+  },
+  "pugna": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "rattletrap": {
+   "attackPoint": 0.33,
+   "attackBackswing": 0.64
+  },
+  "earthshaker": {
+   "attackPoint": 0.467,
+   "attackBackswing": 0.863
+  },
+  "lina": {
+   "attackPoint": 0.65,
+   "attackBackswing": 0.6
+  },
+  "vengefulspirit": {
+   "attackPoint": 0.33,
+   "attackBackswing": 0.64
+  },
+  "tidehunter": {
+   "attackPoint": 0.6,
+   "attackBackswing": 0.56
+  },
+  "lion": {
+   "attackPoint": 0.43,
+   "attackBackswing": 0.74
+  },
+  "morphling": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "axe": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.5
+  },
+  "bloodseeker": {
+   "attackPoint": 0.43,
+   "attackBackswing": 0.74
+  },
+  "lich": {
+   "attackPoint": 0.46,
+   "attackBackswing": 0.54
+  },
+  "tiny": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.7
+  },
+  "razor": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.4
+  },
+  "viper": {
+   "attackPoint": 0.33,
+   "attackBackswing": 1
+  },
+  "slardar": {
+   "attackPoint": 0.36,
+   "attackBackswing": 0.64
+  },
+  "windrunner": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.3
+  },
+  "mirana": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.7
+  },
+  "venomancer": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "storm_spirit": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.3
+  },
+  "puck": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.8
+  },
+  "beastmaster": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "sand_king": {
+   "attackPoint": 0.53,
+   "attackBackswing": 0.47
+  },
+  "necrolyte": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.47
+  },
+  "dragon_knight": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "luna": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.54
+  },
+  "pudge": {
+   "attackPoint": 0.5,
+   "attackBackswing": 1.17
+  },
+  "queenofpain": {
+   "attackPoint": 0.56,
+   "attackBackswing": 0.41
+  },
+  "riki": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "antimage": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "warlock": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "bane": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "enigma": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.77
+  },
+  "shadow_shaman": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.5
+  },
+  "witch_doctor": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.5
+  },
+  "faceless_void": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.56
+  },
+  "skeleton_king": {
+   "attackPoint": 0.56,
+   "attackBackswing": 0.44
+  },
+  "zuus": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.55
+  },
+  "sniper": {
+   "attackPoint": 0.17,
+   "attackBackswing": 0.7
+  },
+  "templar_assassin": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.5
+  },
+  "phantom_assassin": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "crystal_maiden": {
+   "attackPoint": 0.45,
+   "attackBackswing": 0
+  },
+  "phantom_lancer": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "juggernaut": {
+   "attackPoint": 0.33,
+   "attackBackswing": 0.84
+  },
+  "tinker": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.65
+  },
+  "dazzle": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "kunkka": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.3
+  },
+  "death_prophet": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.51
+  },
+  "ancient_apparition": {
+   "attackPoint": 0.45,
+   "attackBackswing": 0.3
+  },
+  "weaver": {
+   "attackPoint": 0.55,
+   "attackBackswing": 0.36
+  },
+  "doom_bringer": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.7
+  },
+  "spectre": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "leshrac": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.6
+  },
+  "chen": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "furion": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.6
+  },
+  "night_stalker": {
+   "attackPoint": 0.55,
+   "attackBackswing": 0.55
+  },
+  "undying": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "lycan": {
+   "attackPoint": 0.55,
+   "attackBackswing": 0.25
+  },
+  "alchemist": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.65
+  },
+  "ursa": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "magnataur": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.84
+  },
+  "visage": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.54
+  },
+  "rubick": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.77
+  },
+  "medusa": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.6
+  },
+  "enchantress": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "shadow_demon": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.5
+  },
+  "meepo": {
+   "attackPoint": 0.38,
+   "attackBackswing": 0.6
+  },
+  "batrider": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.54
+  },
+  "silencer": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "bounty_hunter": {
+   "attackPoint": 0.59,
+   "attackBackswing": 0.59
+  },
+  "skywrath_mage": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.78
+  },
+  "brewmaster": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.65
+  },
+  "naga_siren": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "gyrocopter": {
+   "attackPoint": 0.2,
+   "attackBackswing": 0.1
+  },
+  "slark": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.3
+  },
+  "nyx_assassin": {
+   "attackPoint": 0.46,
+   "attackBackswing": 0.54
+  },
+  "huskar": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.5
+  },
+  "ogre_magi": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "bristleback": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "invoker": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.7
+  },
+  "omniknight": {
+   "attackPoint": 0.433,
+   "attackBackswing": 0.567
+  },
+  "spirit_breaker": {
+   "attackPoint": 0.6,
+   "attackBackswing": 0.3
+  },
+  "broodmother": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.5
+  },
+  "centaur": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "obsidian_destroyer": {
+   "attackPoint": 0.46,
+   "attackBackswing": 0.54
+  },
+  "chaos_knight": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "wisp": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.4
+  },
+  "clinkz": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.3
+  },
+  "jakiro": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.3
+  },
+  "shredder": {
+   "attackPoint": 0.36,
+   "attackBackswing": 0.64
+  },
+  "dark_seer": {
+   "attackPoint": 0.59,
+   "attackBackswing": 0.58
+  },
+  "keeper_of_the_light": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.85
+  },
+  "treant": {
+   "attackPoint": 0.6,
+   "attackBackswing": 0.4
+  },
+  "troll_warlord": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.3
+  },
+  "disruptor": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.5
+  },
+  "tusk": {
+   "attackPoint": 0.36,
+   "attackBackswing": 0.64
+  },
+  "life_stealer": {
+   "attackPoint": 0.39,
+   "attackBackswing": 0.44
+  },
+  "lone_druid": {
+   "attackPoint": 0.33,
+   "attackBackswing": 0.53
+  },
+  "ringmaster": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.93
+  },
+  "abaddon": {
+   "attackPoint": 0.56,
+   "attackBackswing": 0.41
+  },
+  "earth_spirit": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.65
+  },
+  "elder_titan": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.97
+  },
+  "marci": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.5
+  },
+  "ember_spirit": {
+   "attackPoint": 0.4,
+   "attackBackswing": 0.3
+  },
+  "mars": {
+   "attackPoint": 0.4,
+   "attackBackswing": 1.38
+  },
+  "void_spirit": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.78
+  },
+  "arc_warden": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "winter_wyvern": {
+   "attackPoint": 0.25,
+   "attackBackswing": 0.8
+  },
+  "monkey_king": {
+   "attackPoint": 0.45,
+   "attackBackswing": 0.2
+  },
+  "grimstroke": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.85
+  },
+  "muerta": {
+   "attackPoint": 0.35,
+   "attackBackswing": 1.1
+  },
+  "hoodwink": {
+   "attackPoint": 0.4,
+   "attackBackswing": 1.5
+  },
+  "snapfire": {
+   "attackPoint": 0.35,
+   "attackBackswing": 1.23
+  },
+  "oracle": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.7
+  },
+  "techies": {
+   "attackPoint": 0.5,
+   "attackBackswing": 0.5
+  },
+  "pangolier": {
+   "attackPoint": 0.33,
+   "attackBackswing": 0.77
+  },
+  "terrorblade": {
+   "attackPoint": 0.3,
+   "attackBackswing": 0.8
+  },
+  "phoenix": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.633
+  },
+  "dark_willow": {
+   "attackPoint": 0.3,
+   "attackBackswing": 1
+  },
+  "primal_beast": {
+   "attackPoint": 0.6,
+   "attackBackswing": 0.7
+  },
+  "dawnbreaker": {
+   "attackPoint": 0.46,
+   "attackBackswing": 1.02
+  },
+  "legion_commander": {
+   "attackPoint": 0.46,
+   "attackBackswing": 0.64
+  },
+  "abyssal_underlord": {
+   "attackPoint": 0.45,
+   "attackBackswing": 0.7
+  },
+  "kez": {
+   "attackPoint": 0.35,
+   "attackBackswing": 1.12
+  },
+  "largo": {
+   "attackPoint": 0.35,
+   "attackBackswing": 0.95
+  }
+ },
+ "abilities": {
+  "1503": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "nevermore_shadowraze": {
+   "castPoint": 0.55,
+   "castBackswing": 0
+  },
+  "nevermore_shadowraze1": {
+   "castPoint": 0.55,
+   "castBackswing": 0
+  },
+  "nevermore_shadowraze2": {
+   "castPoint": 0.55,
+   "castBackswing": 0
+  },
+  "nevermore_shadowraze3": {
+   "castPoint": 0.55,
+   "castBackswing": 0
+  },
+  "nevermore_frenzy": {
+   "castPoint": 0,
+   "castBackswing": 0.2
+  },
+  "nevermore_requiem": {
+   "castPoint": 1.67,
+   "castBackswing": 0.9
+  },
+  "drow_ranger_wave_of_silence": {
+   "castPoint": 0.25,
+   "castBackswing": 0.6
+  },
+  "drow_ranger_multishot": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "drow_ranger_glacier": {
+   "castPoint": 0.1,
+   "castBackswing": 0.7
+  },
+  "sven_storm_bolt": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "sven_warcry": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "sven_gods_strength": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "pugna_nether_blast": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "pugna_decrepify": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "pugna_nether_ward": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "pugna_life_drain": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "rattletrap_armor_power": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "rattletrap_battery_assault": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "rattletrap_power_cogs": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "rattletrap_rocket_flare": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "rattletrap_overclocking": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "rattletrap_jetpack": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "rattletrap_hookshot": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "earthshaker_fissure": {
+   "castPoint": 0.69,
+   "castBackswing": 0
+  },
+  "earthshaker_enchant_totem": {
+   "castPoint": 0.5,
+   "castBackswing": 0.48
+  },
+  "earthshaker_echo_slam": {
+   "castPoint": 0,
+   "castBackswing": 1.33
+  },
+  "lina_dragon_slave": {
+   "castPoint": 0.35,
+   "castBackswing": 0.38
+  },
+  "lina_light_strike_array": {
+   "castPoint": 0.45,
+   "castBackswing": 0.67
+  },
+  "lina_flame_cloak": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "lina_laguna_blade": {
+   "castPoint": 0.3,
+   "castBackswing": 0.4
+  },
+  "vengefulspirit_magic_missile": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "vengefulspirit_wave_of_terror": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "vengefulspirit_nether_swap": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "tidehunter_gush": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "tidehunter_anchor_smash": {
+   "castPoint": 0.4,
+   "castBackswing": 0.3
+  },
+  "tidehunter_dead_in_the_water": {
+   "castPoint": 0.3,
+   "castBackswing": 1
+  },
+  "tidehunter_ravage": {
+   "castPoint": 0.3,
+   "castBackswing": 0.57
+  },
+  "lion_impale": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "lion_voodoo": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "lion_mana_drain": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "lion_finger_of_death": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "morphling_waveform": {
+   "castPoint": 0.25,
+   "castBackswing": 0
+  },
+  "morphling_adaptive_strike_agi": {
+   "castPoint": 0.25,
+   "castBackswing": 0.67
+  },
+  "morphling_morph": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "morphling_morph_agi": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "morphling_morph_str": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "morphling_replicate": {
+   "castPoint": 0.25,
+   "castBackswing": 0.1
+  },
+  "morphling_morph_replicate": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "axe_berserkers_call": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "axe_battle_hunger": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "axe_culling_blade": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "bloodseeker_bloodrage": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "bloodseeker_blood_bath": {
+   "castPoint": 0.3,
+   "castBackswing": 0.57
+  },
+  "bloodseeker_rupture": {
+   "castPoint": 0.4,
+   "castBackswing": 0.53
+  },
+  "lich_dark_ritual": {
+   "castPoint": 0.4,
+   "castBackswing": 0.93
+  },
+  "lich_frost_nova": {
+   "castPoint": 0.3,
+   "castBackswing": 0.4
+  },
+  "lich_frost_shield": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "lich_sinister_gaze": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "lich_ice_spire": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "lich_chain_frost": {
+   "castPoint": 0.3,
+   "castBackswing": 1.03
+  },
+  "tiny_avalanche": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "tiny_toss": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "tiny_tree_grab": {
+   "castPoint": 0.2,
+   "castBackswing": 1.24
+  },
+  "tiny_toss_tree": {
+   "castPoint": 0.2,
+   "castBackswing": 1.13
+  },
+  "tiny_tree_channel": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "razor_plasma_field": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "razor_static_link": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "razor_eye_of_the_storm": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "viper_nethertoxin": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "viper_nose_dive": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "viper_viper_strike": {
+   "castPoint": 0.2,
+   "castBackswing": 0.53
+  },
+  "slardar_sprint": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "slardar_slithereen_crush": {
+   "castPoint": 0.25,
+   "castBackswing": 0.7
+  },
+  "slardar_amplify_damage": {
+   "castPoint": 0.3,
+   "castBackswing": 0.67
+  },
+  "windrunner_shackleshot": {
+   "castPoint": 0.15,
+   "castBackswing": 0.45
+  },
+  "windrunner_powershot": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "windrunner_windrun": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "windrunner_gale_force": {
+   "castPoint": 0.2,
+   "castBackswing": 0.47
+  },
+  "windrunner_focusfire": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "mirana_starfall": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "mirana_arrow": {
+   "castPoint": 0.5,
+   "castBackswing": 0
+  },
+  "mirana_leap": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "mirana_invis": {
+   "castPoint": 0.5,
+   "castBackswing": 0
+  },
+  "venomancer_venomous_gale": {
+   "castPoint": 0,
+   "castBackswing": 0.57
+  },
+  "venomancer_snakebite": {
+   "castPoint": 0.2,
+   "castBackswing": 0.73
+  },
+  "venomancer_plague_ward": {
+   "castPoint": 0,
+   "castBackswing": 0.63
+  },
+  "venomancer_noxious_plague": {
+   "castPoint": 0.15,
+   "castBackswing": 0.72
+  },
+  "storm_spirit_static_remnant": {
+   "castPoint": 0,
+   "castBackswing": 1.1
+  },
+  "storm_spirit_electric_vortex": {
+   "castPoint": 0.3,
+   "castBackswing": 0.77
+  },
+  "storm_spirit_ball_lightning": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "puck_illusory_orb": {
+   "castPoint": 0.1,
+   "castBackswing": 0.27
+  },
+  "puck_ethereal_jaunt": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "puck_waning_rift": {
+   "castPoint": 0.1,
+   "castBackswing": 0.27
+  },
+  "puck_phase_shift": {
+   "castPoint": 0.01,
+   "castBackswing": 0
+  },
+  "puck_dream_coil": {
+   "castPoint": 0.1,
+   "castBackswing": 0.27
+  },
+  "beastmaster_wild_axes": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "special_bonus_unique_beastmaster_5": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "special_bonus_unique_beastmaster_6": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "special_bonus_unique_beastmaster_2": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "beastmaster_call_of_the_wild_boar": {
+   "castPoint": 0.3,
+   "castBackswing": 0.67
+  },
+  "beastmaster_call_of_the_wild_hawk": {
+   "castPoint": 0.3,
+   "castBackswing": 0.67
+  },
+  "beastmaster_summon_thunderhide": {
+   "castPoint": 0.3,
+   "castBackswing": 0.77
+  },
+  "beastmaster_primal_roar": {
+   "castPoint": 0.5,
+   "castBackswing": 0.63
+  },
+  "sandking_burrowstrike": {
+   "castPoint": 0
+  },
+  "sandking_sand_storm": {
+   "castPoint": 0,
+   "castBackswing": 0.5
+  },
+  "sandking_scorpion_strike": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "sandking_epicenter": {
+   "castPoint": 2,
+   "castBackswing": 0
+  },
+  "necrolyte_death_pulse": {
+   "castPoint": 0,
+   "castBackswing": 0.77
+  },
+  "necrolyte_sadist": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "necrolyte_death_seeker": {
+   "castPoint": 0.2,
+   "castBackswing": 0.6
+  },
+  "necrolyte_reapers_scythe": {
+   "castPoint": 0.45,
+   "castBackswing": 1.5
+  },
+  "dragon_knight_breathe_fire": {
+   "castPoint": 0.2,
+   "castBackswing": 0.67
+  },
+  "dragon_knight_dragon_tail": {
+   "castPoint": 0,
+   "castBackswing": 0.5
+  },
+  "dragon_knight_fireball": {
+   "castPoint": 0.2,
+   "castBackswing": 0.53
+  },
+  "dragon_knight_elder_dragon_form": {
+   "castPoint": 0,
+   "castBackswing": 0.5
+  },
+  "luna_lucent_beam": {
+   "castPoint": 0.4,
+   "castBackswing": 0.47
+  },
+  "luna_lunar_orbit": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "luna_eclipse": {
+   "castPoint": 0.5,
+   "castBackswing": 0.37
+  },
+  "pudge_meat_hook": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "pudge_rot": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "pudge_flesh_heap": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "pudge_dismember": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "queenofpain_shadow_strike": {
+   "castPoint": 0.3,
+   "castBackswing": 0.77
+  },
+  "queenofpain_blink": {
+   "castPoint": 0.33,
+   "castBackswing": 0.07
+  },
+  "queenofpain_scream_of_pain": {
+   "castPoint": 0,
+   "castBackswing": 0.63
+  },
+  "queenofpain_sonic_wave": {
+   "castPoint": 0.452,
+   "castBackswing": 0.9
+  },
+  "riki_smoke_screen": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "riki_blink_strike": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "riki_tricks_of_the_trade": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "antimage_blink": {
+   "castPoint": 0.4,
+   "castBackswing": 0.53
+  },
+  "antimage_counterspell": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "antimage_mana_void": {
+   "castPoint": 0.3,
+   "castBackswing": 0.63
+  },
+  "warlock_fatal_bonds": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "warlock_shadow_word": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "warlock_upheaval": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "warlock_rain_of_chaos": {
+   "castPoint": 0.5,
+   "castBackswing": 0.7
+  },
+  "bane_enfeeble": {
+   "castPoint": 0.2,
+   "castBackswing": 0.57
+  },
+  "bane_brain_sap": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "bane_nightmare": {
+   "castPoint": 0.4,
+   "castBackswing": 0.57
+  },
+  "bane_nightmare_end": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "bane_fiends_grip": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "enigma_malefice": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "enigma_demonic_conversion": {
+   "castPoint": 0.3,
+   "castBackswing": 0.7
+  },
+  "enigma_midnight_pulse": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "enigma_black_hole": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "shadow_shaman_ether_shock": {
+   "castPoint": 0.3,
+   "castBackswing": 1.23
+  },
+  "shadow_shaman_voodoo": {
+   "castPoint": 0,
+   "castBackswing": 1.13
+  },
+  "shadow_shaman_shackles": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "shadow_shaman_urnaconda": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "shadow_shaman_mass_serpent_ward": {
+   "castPoint": 0.3,
+   "castBackswing": 0.97
+  },
+  "witch_doctor_paralyzing_cask": {
+   "castPoint": 0.2,
+   "castBackswing": 0.52
+  },
+  "witch_doctor_voodoo_restoration": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "witch_doctor_maledict": {
+   "castPoint": 0.35,
+   "castBackswing": 0
+  },
+  "witch_doctor_voodoo_switcheroo": {
+   "castPoint": 0.1,
+   "castBackswing": 0.73
+  },
+  "witch_doctor_death_ward": {
+   "castPoint": 0.35,
+   "castBackswing": 0
+  },
+  "faceless_void_time_walk": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "faceless_void_time_walk_reverse": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "faceless_void_time_dilation": {
+   "castPoint": 0.1,
+   "castBackswing": 0.4
+  },
+  "faceless_void_chronosphere": {
+   "castPoint": 0.35,
+   "castBackswing": 0.35
+  },
+  "skeleton_king_hellfire_blast": {
+   "castPoint": 0.35,
+   "castBackswing": 0.5
+  },
+  "skeleton_king_bone_guard": {
+   "castPoint": 0.1,
+   "castBackswing": 0.6
+  },
+  "zuus_arc_lightning": {
+   "castPoint": 0.2,
+   "castBackswing": 0.63
+  },
+  "zuus_lightning_bolt": {
+   "castPoint": 0.25,
+   "castBackswing": 0.72
+  },
+  "zuus_heavenly_jump": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "zuus_cloud": {
+   "castPoint": 0.2,
+   "castBackswing": 0.64
+  },
+  "zuus_thundergods_wrath": {
+   "castPoint": 0.4,
+   "castBackswing": 0.43
+  },
+  "sniper_shrapnel": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "sniper_take_aim": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "sniper_concussive_grenade": {
+   "castPoint": 0.1,
+   "castBackswing": 0.8
+  },
+  "sniper_assassinate": {
+   "castPoint": 2,
+   "castBackswing": 1.6
+  },
+  "templar_assassin_refraction": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "templar_assassin_meld": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "templar_assassin_trap_teleport": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "templar_assassin_psionic_trap": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "templar_assassin_trap": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "phantom_assassin_blur": {
+   "castPoint": 0.3,
+   "castBackswing": 0.77
+  },
+  "phantom_assassin_stifling_dagger": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "phantom_assassin_phantom_strike": {
+   "castPoint": 0.25,
+   "castBackswing": 0.8
+  },
+  "phantom_assassin_fan_of_knives": {
+   "castPoint": 0.15,
+   "castBackswing": 0.9
+  },
+  "crystal_maiden_crystal_nova": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "crystal_maiden_frostbite": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "crystal_maiden_crystal_clone": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "crystal_maiden_freezing_field": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "crystal_maiden_freezing_field_stop": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "phantom_lancer_spirit_lance": {
+   "castPoint": 0.3,
+   "castBackswing": 0.73
+  },
+  "phantom_lancer_doppelwalk": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "phantom_lancer_phantom_edge": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "juggernaut_blade_fury": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "juggernaut_healing_ward": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "juggernaut_omni_slash": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "tinker_laser": {
+   "castPoint": 0.4,
+   "castBackswing": 1
+  },
+  "tinker_march_of_the_machines": {
+   "castPoint": 0.53,
+   "castBackswing": 0.63
+  },
+  "modifier_tinker_deploy_turrets": {
+   "castPoint": 0.1,
+   "castBackswing": 0.77
+  },
+  "tinker_warp_grenade": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "tinker_keen_teleport": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "tinker_rearm": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "dazzle_poison_touch": {
+   "castPoint": 0.3,
+   "castBackswing": 0.57
+  },
+  "dazzle_shallow_grave": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "dazzle_shadow_wave": {
+   "castPoint": 0.3,
+   "castBackswing": 0.57
+  },
+  "dazzle_nothl_projection": {
+   "castPoint": 0.2,
+   "castBackswing": 0.76
+  },
+  "dazzle_nothl_projection_end": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "kunkka_torrent": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "kunkka_x_marks_the_spot": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "kunkka_return": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "kunkka_tidal_wave": {
+   "castPoint": 0.2,
+   "castBackswing": 1
+  },
+  "kunkka_ghostship": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "death_prophet_carrion_swarm": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "death_prophet_silence": {
+   "castPoint": 0.2,
+   "castBackswing": 0.9
+  },
+  "death_prophet_spirit_siphon": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "death_prophet_exorcism": {
+   "castPoint": 0.5,
+   "castBackswing": 0.77
+  },
+  "ancient_apparition_cold_feet": {
+   "castPoint": 0.01,
+   "castBackswing": 0
+  },
+  "ancient_apparition_ice_vortex": {
+   "castPoint": 0.01,
+   "castBackswing": 0
+  },
+  "ancient_apparition_ice_blast": {
+   "castPoint": 0.01,
+   "castBackswing": 1.07
+  },
+  "ancient_apparition_ice_blast_release": {
+   "castPoint": 0.01,
+   "castBackswing": 1.1
+  },
+  "weaver_the_swarm": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "weaver_shukuchi": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "weaver_time_lapse": {
+   "castPoint": 0.3,
+   "castBackswing": 0.53
+  },
+  "doom_bringer_devour": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "doom_bringer_scorched_earth": {
+   "castPoint": 0,
+   "castBackswing": 0.5
+  },
+  "doom_bringer_infernal_blade": {
+   "castPoint": 0.5,
+   "castBackswing": 0.7
+  },
+  "doom_bringer_doom": {
+   "castPoint": 0.5,
+   "castBackswing": 0.4
+  },
+  "spectre_spectral_dagger": {
+   "castPoint": 0.3,
+   "castBackswing": 0.37
+  },
+  "spectre_haunt_single": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "spectre_haunt": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "spectre_reality": {
+   "castPoint": 0,
+   "castBackswing": 0.7
+  },
+  "leshrac_split_earth": {
+   "castPoint": 0.7,
+   "castBackswing": 0.67
+  },
+  "leshrac_diabolic_edict": {
+   "castPoint": 0.5,
+   "castBackswing": 0.87
+  },
+  "leshrac_lightning_storm": {
+   "castPoint": 0.3,
+   "castBackswing": 1.04
+  },
+  "leshrac_greater_lightning_storm": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "leshrac_pulse_nova": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "chen_anoint": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "chen_martyrdom": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "chen_penitence": {
+   "castPoint": 0.3,
+   "castBackswing": 0.77
+  },
+  "chen_holy_persuasion": {
+   "castPoint": 0.3,
+   "castBackswing": 0.87
+  },
+  "chen_hand_of_god": {
+   "castPoint": 0.3,
+   "castBackswing": 0.93
+  },
+  "furion_sprout": {
+   "castPoint": 0.35,
+   "castBackswing": 0.44
+  },
+  "furion_teleportation": {
+   "castPoint": 3,
+   "castBackswing": 0
+  },
+  "furion_force_of_nature": {
+   "castPoint": 0.5,
+   "castBackswing": 1.23
+  },
+  "furion_wrath_of_nature": {
+   "castPoint": 0.5,
+   "castBackswing": 0.97
+  },
+  "night_stalker_hunter_in_the_night": {
+   "castBackswing": 1.07
+  },
+  "night_stalker_void": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "night_stalker_crippling_fear": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "night_stalker_darkness": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "undying_decay": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "undying_soul_rip": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "undying_tombstone": {
+   "castPoint": 0.6,
+   "castBackswing": 0
+  },
+  "undying_flesh_golem": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "lycan_summon_wolves": {
+   "castPoint": 0.3,
+   "castBackswing": 0.73
+  },
+  "lycan_howl": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "lycan_shapeshift": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "lycan_wolf_bite": {
+   "castPoint": 0.3,
+   "castBackswing": 0.73
+  },
+  "alchemist_acid_spray": {
+   "castPoint": 0.1,
+   "castBackswing": 0.8
+  },
+  "alchemist_unstable_concoction": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "alchemist_unstable_concoction_throw": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "alchemist_berserk_potion": {
+   "castPoint": 0.2,
+   "castBackswing": 0.63
+  },
+  "alchemist_chemical_rage": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "ursa_earthshock": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "ursa_overpower": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "ursa_enrage": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "magnataur_shockwave": {
+   "castPoint": 0.3,
+   "castBackswing": 1.2
+  },
+  "magnataur_empower": {
+   "castPoint": 0.3,
+   "castBackswing": 1.07
+  },
+  "magnataur_skewer": {
+   "castPoint": 0.3,
+   "castBackswing": 0.3
+  },
+  "magnataur_horn_toss": {
+   "castPoint": 0.2,
+   "castBackswing": 0.79
+  },
+  "magnataur_reverse_polarity": {
+   "castPoint": 0.3,
+   "castBackswing": 1.3
+  },
+  "visage_silent_as_the_grave": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "visage_stone_form_self_cast": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "visage_grave_chill": {
+   "castPoint": 0.2,
+   "castBackswing": 0.57
+  },
+  "visage_soul_assumption": {
+   "castPoint": 0.2,
+   "castBackswing": 0.57
+  },
+  "visage_summon_familiars": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "rubick_telekinesis": {
+   "castPoint": 0.1,
+   "castBackswing": 0.97
+  },
+  "rubick_telekinesis_land": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "rubick_telekinesis_land_self": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "rubick_fade_bolt": {
+   "castPoint": 0.1,
+   "castBackswing": 0.93
+  },
+  "rubick_spell_steal": {
+   "castPoint": 0.1,
+   "castBackswing": 0.93
+  },
+  "medusa_split_shot": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "medusa_mystic_snake": {
+   "castPoint": 0.2,
+   "castBackswing": 0.7
+  },
+  "medusa_gorgon_grasp": {
+   "castPoint": 0.2,
+   "castBackswing": 0.87
+  },
+  "medusa_stone_gaze": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "enchantress_enchant": {
+   "castPoint": 0.3,
+   "castBackswing": 0.67
+  },
+  "enchantress_natures_attendants": {
+   "castPoint": 0.3,
+   "castBackswing": 0.93
+  },
+  "enchantress_bunny_hop": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "enchantress_little_friends": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "shadow_demon_disruption": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "shadow_demon_disseminate": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "shadow_demon_shadow_poison": {
+   "castPoint": 0.25,
+   "castBackswing": 0
+  },
+  "shadow_demon_shadow_poison_release": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "shadow_demon_demonic_cleanse": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "shadow_demon_demonic_purge": {
+   "castPoint": 0.3,
+   "castBackswing": 0.6
+  },
+  "meepo_earthbind": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "meepo_poof": {
+   "castPoint": 1.5,
+   "castBackswing": 0
+  },
+  "meepo_petrify": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "meepo_megameepo_fling": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "batrider_sticky_napalmq": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "batrider_flamebreak": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "batrider_firefly": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "batrider_flaming_lasso": {
+   "castPoint": 0.3,
+   "castBackswing": 0.3
+  },
+  "silencer_curse_of_the_silent": {
+   "castPoint": 0.3,
+   "castBackswing": 0.37
+  },
+  "silencer_last_word": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "silencer_global_silence": {
+   "castPoint": 0.3,
+   "castBackswing": 0.37
+  },
+  "bounty_hunter_shuriken_toss": {
+   "castPoint": 0.3,
+   "castBackswing": 0.43
+  },
+  "bounty_hunter_wind_walk": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "bounty_hunter_wind_walk_ally": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "bounty_hunter_track": {
+   "castPoint": 0.3,
+   "castBackswing": 0.43
+  },
+  "skywrath_mage_arcane_bolt": {
+   "castPoint": 0.1,
+   "castBackswing": 0.9
+  },
+  "skywrath_mage_concussive_shot": {
+   "castPoint": 0,
+   "castBackswing": 1.03
+  },
+  "skywrath_mage_ancient_seal": {
+   "castPoint": 0.1,
+   "castBackswing": 0.97
+  },
+  "skywrath_mage_mystic_flare": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "brewmaster_thunder_clap": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "brewmaster_cinder_brew": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "brewmaster_drunken_brawler": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "brewmaster_primal_split": {
+   "castPoint": 0.55,
+   "castBackswing": 0
+  },
+  "brewmaster_primal_split_cancel": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "naga_siren_mirror_image": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "naga_siren_ensnare": {
+   "castPoint": 0.3,
+   "castBackswing": 0.47
+  },
+  "naga_siren_reel_in": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "naga_siren_song_of_the_siren": {
+   "castPoint": 1,
+   "castBackswing": 0.3
+  },
+  "naga_siren_song_of_the_siren_cancel": {
+   "castPoint": 0,
+   "castBackswing": 0.97
+  },
+  "gyrocopter_rocket_barrage": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "gyrocopter_homing_missile": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "gyrocopter_flak_cannon": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "gyrocopter_call_down": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "slark_dark_pact": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "slark_pounce": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "slark_depth_shroud": {
+   "castPoint": 0.1,
+   "castBackswing": 0.8
+  },
+  "slark_shadow_dance": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "nyx_assassin_impale": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "nyx_assassin_jolt": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "nyx_assassin_spiked_carapace": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "nyx_assassin_burrow": {
+   "castPoint": 1.5,
+   "castBackswing": 0
+  },
+  "nyx_assassin_unburrow": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "nyx_assassin_vendetta": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "huskar_inner_fire": {
+   "castPoint": 0.35,
+   "castBackswing": 1.09
+  },
+  "huskar_life_break": {
+   "castPoint": 0.3,
+   "castBackswing": 0.5
+  },
+  "ogre_magi_fireblast": {
+   "castPoint": 0.45,
+   "castBackswing": 0.53
+  },
+  "ogre_magi_ignite": {
+   "castPoint": 0.35,
+   "castBackswing": 0.6
+  },
+  "ogre_magi_bloodlust": {
+   "castPoint": 0.45,
+   "castBackswing": 0.67
+  },
+  "ogre_magi_unrefined_fireblast": {
+   "castPoint": 0.45,
+   "castBackswing": 0.53
+  },
+  "ogre_magi_smash": {
+   "castPoint": 0.2,
+   "castBackswing": 0.6
+  },
+  "bristleback_viscous_nasal_goo": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "bristleback_quill_spray": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "bristleback_hairball": {
+   "castPoint": 0.1,
+   "castBackswing": 0.6
+  },
+  "invoker_invoke": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "invoker_quas": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "invoker_wex": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "invoker_exort": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "invoker_cold_snap": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_ghost_walk": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "invoker_ice_wall": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_emp": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_tornado": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_alacrity": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_sun_strike": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_forge_spirit": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_chaos_meteor": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "invoker_deafening_blast": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "omniknight_purification": {
+   "castPoint": 0.2,
+   "castBackswing": 1.4
+  },
+  "omniknight_martyr": {
+   "castPoint": 0.3,
+   "castBackswing": 1.33
+  },
+  "omniknight_guardian_angel": {
+   "castPoint": 0.4,
+   "castBackswing": 1.07
+  },
+  "spirit_breaker_charge_of_darkness": {
+   "castPoint": 0.1,
+   "castBackswing": 0.5
+  },
+  "spirit_breaker_bulldoze": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "spirit_breaker_planar_pocket": {
+   "castPoint": 0,
+   "castBackswing": 0.5
+  },
+  "spirit_breaker_nether_strike": {
+   "castPoint": 1,
+   "castBackswing": 0
+  },
+  "broodmother_insatiable_hunger": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "broodmother_spin_web": {
+   "castPoint": 0.4,
+   "castBackswing": 0.4
+  },
+  "broodmother_sticky_snare": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "broodmother_spawn_spiderlings": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "centaur_hoof_stomp": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "centaur_double_edge": {
+   "castPoint": 0.25,
+   "castBackswing": 0.55
+  },
+  "centaur_work_horse": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "centaur_mount": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "centaur_stampede": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "obsidian_destroyer_astral_imprisonment": {
+   "castPoint": 0.3,
+   "castBackswing": 0.4
+  },
+  "obsidian_destroyer_objurgation": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "obsidian_destroyer_sanity_eclipse": {
+   "castPoint": 0.25,
+   "castBackswing": 0.4
+  },
+  "chaos_knight_armageddons_flank_end": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "chaos_knight_chaos_bolt": {
+   "castPoint": 0.4,
+   "castBackswing": 0.4
+  },
+  "chaos_knight_reality_rift": {
+   "castPoint": 0.2,
+   "castBackswing": 0.6
+  },
+  "chaos_knight_phantasm": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "wisp_tether": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "wisp_tether_break": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "wisp_spirits": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "wisp_spirits_in": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "wisp_spirits_out": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "wisp_overcharge": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "wisp_relocate": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "clinkz_strafe": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "clinkz_death_pact": {
+   "castPoint": 0.2,
+   "castBackswing": 0.47
+  },
+  "clinkz_burning_barrage": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "clinkz_burning_army": {
+   "castPoint": 0,
+   "castBackswing": 0.67
+  },
+  "clinkz_wind_walk": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "jakiro_dual_breath": {
+   "castPoint": 0.35,
+   "castBackswing": 1.17
+  },
+  "jakiro_ice_path": {
+   "castPoint": 0.65,
+   "castBackswing": 0.8
+  },
+  "jakiro_macropyre": {
+   "castPoint": 0.4,
+   "castBackswing": 0.97
+  },
+  "shredder_whirling_death": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "shredder_timber_chain": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "shredder_flamethrower": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "shredder_chakram": {
+   "castPoint": 0.15,
+   "castBackswing": 0
+  },
+  "shredder_return_chakram": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "dark_seer_vacuum": {
+   "castPoint": 0.4,
+   "castBackswing": 0.4
+  },
+  "dark_seer_ion_shell": {
+   "castPoint": 0.2,
+   "castBackswing": 0.9
+  },
+  "dark_seer_surge": {
+   "castPoint": 0.4,
+   "castBackswing": 0.57
+  },
+  "dark_seer_wall_of_replica": {
+   "castPoint": 0.2,
+   "castBackswing": 0.73
+  },
+  "keeper_of_the_light_illuminate": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "keeper_of_the_light_spirit_form_illuminate": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "keeper_of_the_light_illuminate_end": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "keeper_of_the_light_spirit_form_illuminate_end": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "keeper_of_the_light_blinding_light": {
+   "castPoint": 0.3,
+   "castBackswing": 1.07
+  },
+  "keeper_of_the_light_chakra_magic": {
+   "castPoint": 0.3,
+   "castBackswing": 1
+  },
+  "keeper_of_the_light_radiant_bind": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "keeper_of_the_light_will_o_wisp": {
+   "castPoint": 0.1,
+   "castBackswing": 1.06
+  },
+  "keeper_of_the_light_spirit_form": {
+   "castPoint": 0,
+   "castBackswing": 1.43
+  },
+  "treant_natures_grasp": {
+   "castPoint": 0.2,
+   "castBackswing": 0.7
+  },
+  "treant_living_armor": {
+   "castPoint": 0.3,
+   "castBackswing": 0.66
+  },
+  "treant_eyes_in_the_forest": {
+   "castPoint": 0.2,
+   "castBackswing": 0.83
+  },
+  "treant_overgrowth": {
+   "castPoint": 0.5,
+   "castBackswing": 1.17
+  },
+  "troll_warlord_switch_stance": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "troll_warlord_whirling_axes_ranged": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "troll_warlord_whirling_axes_melee": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "troll_warlord_battle_trance": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "disruptor_thunder_strike": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "disruptor_glimpse": {
+   "castPoint": 0.05,
+   "castBackswing": 0.83
+  },
+  "disruptor_kinetic_field": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "disruptor_kinetic_fence": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "disruptor_static_storm": {
+   "castPoint": 0.05,
+   "castBackswing": 0
+  },
+  "tusk_ice_shards": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "tusk_snowball": {
+   "castPoint": 0.1,
+   "castBackswing": 0.5
+  },
+  "tusk_launch_snowball": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "tusk_tag_team": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "tusk_drinking_buddies": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "tusk_walrus_kick": {
+   "castPoint": 0.2,
+   "castBackswing": 1.3
+  },
+  "life_stealer_rage": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "life_stealer_open_wounds": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "life_stealer_infest": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "life_stealer_consume": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "lone_druid_spirit_bear": {
+   "castPoint": 0.5,
+   "castBackswing": 0.63
+  },
+  "lone_druid_entangle": {
+   "castPoint": 0.3,
+   "castBackswing": 0.24
+  },
+  "lone_druid_savage_roar": {
+   "castPoint": 0.1,
+   "castBackswing": 0.57
+  },
+  "lone_druid_true_form": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "ringmaster_funhouse_mirror": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "ringmaster_whoopee_cushion": {
+   "castPoint": 0,
+   "castBackswing": 1.1
+  },
+  "ringmaster_strongman_tonic": {
+   "castPoint": 0,
+   "castBackswing": 0.76
+  },
+  "ringmaster_summon_unicycle": {
+   "castPoint": 0.5,
+   "castBackswing": 0.2
+  },
+  "ringmaster_tame_the_beasts": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "ringmaster_tame_the_beasts_crack": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "ringmaster_the_box": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "ringmaster_impalement": {
+   "castPoint": 0.3,
+   "castBackswing": 1.01
+  },
+  "ringmaster_spotlight": {
+   "castPoint": 0.5,
+   "castBackswing": 0.6
+  },
+  "ringmaster_wheel": {
+   "castPoint": 0.2,
+   "castBackswing": 0.77
+  },
+  "abaddon_death_coil": {
+   "castPoint": 0.25,
+   "castBackswing": 0.4
+  },
+  "abaddon_aphotic_shield": {
+   "castPoint": 0.3,
+   "castBackswing": 0.33
+  },
+  "abaddon_borrowed_time": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "earth_spirit_stone_caller": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "earth_spirit_boulder_smash": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "earth_spirit_rolling_boulder": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "earth_spirit_geomagnetic_grip": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "earth_spirit_petrify": {
+   "castPoint": 0.2,
+   "castBackswing": 0.57
+  },
+  "earth_spirit_magnetize": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "elder_titan_echo_stomp": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "elder_titan_ancestral_spirit": {
+   "castPoint": 0.4,
+   "castBackswing": 0
+  },
+  "elder_titan_return_spirit": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "elder_titan_move_spirit": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "elder_titan_earth_splitter": {
+   "castPoint": 0.4,
+   "castBackswing": 0.73
+  },
+  "marci_special_delivery": {
+   "castPoint": 1,
+   "castBackswing": 0.4
+  },
+  "marci_grapple": {
+   "castPoint": 0.2,
+   "castBackswing": 1.04
+  },
+  "marci_companion_run": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "marci_unleash": {
+   "castPoint": 0.2,
+   "castBackswing": 0.34
+  },
+  "ember_spirit_searing_chains": {
+   "castPoint": 0,
+   "castBackswing": 0.5
+  },
+  "ember_spirit_sleight_of_fist": {
+   "castPoint": 0,
+   "castBackswing": 0.7
+  },
+  "ember_spirit_flame_guard": {
+   "castPoint": 0,
+   "castBackswing": 0.6
+  },
+  "ember_spirit_activate_fire_remnant": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "ember_spirit_fire_remnant": {
+   "castPoint": 0,
+   "castBackswing": 0.6
+  },
+  "mars_spear": {
+   "castPoint": 0.25,
+   "castBackswing": 0.15
+  },
+  "mars_gods_rebuke": {
+   "castPoint": 0.2,
+   "castBackswing": 1.07
+  },
+  "mars_arena_of_blood": {
+   "castPoint": 0.2,
+   "castBackswing": 0.97
+  },
+  "void_spirit_aether_remnant": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "void_spirit_dissimilate": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "void_spirit_resonant_pulse": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "void_spirit_astral_step": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "arc_warden_flux": {
+   "castPoint": 0.3,
+   "castBackswing": 0.77
+  },
+  "arc_warden_magnetic_field": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "arc_warden_spark_wraith": {
+   "castPoint": 0.3,
+   "castBackswing": 0.77
+  },
+  "arc_warden_tempest_double": {
+   "castPoint": 0.15,
+   "castBackswing": 0.5
+  },
+  "winter_wyvern_arctic_burn": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "winter_wyvern_splinter_blast": {
+   "castPoint": 0.3,
+   "castBackswing": 1.17
+  },
+  "winter_wyvern_cold_embrace": {
+   "castPoint": 0.3,
+   "castBackswing": 0.63
+  },
+  "winter_wyvern_winters_curse": {
+   "castPoint": 0.3,
+   "castBackswing": 1.37
+  },
+  "monkey_king_mischief": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "monkey_king_untransform": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "monkey_king_boundless_strike": {
+   "castPoint": 0.4,
+   "castBackswing": 0.38
+  },
+  "monkey_king_tree_dance": {
+   "castPoint": 0.2,
+   "castBackswing": 0.13
+  },
+  "monkey_king_primal_spring": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "monkey_king_primal_spring_early": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "monkey_king_wukongs_command": {
+   "castPoint": 1,
+   "castBackswing": 0
+  },
+  "monkey_king_transfiguration": {
+   "castPoint": 0.3,
+   "castBackswing": 0.05
+  },
+  "grimstroke_dark_artistry": {
+   "castPoint": 0.6,
+   "castBackswing": 0.5
+  },
+  "grimstroke_ink_creature": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "grimstroke_spirit_walk": {
+   "castPoint": 0.15,
+   "castBackswing": 0.73
+  },
+  "grimstroke_dark_portrait": {
+   "castPoint": 0,
+   "castBackswing": 0.54
+  },
+  "grimstroke_soul_chain": {
+   "castPoint": 0.15,
+   "castBackswing": 0.5
+  },
+  "muerta_dead_shot": {
+   "castPoint": 0.15,
+   "castBackswing": 0.9
+  },
+  "muerta_the_calling": {
+   "castPoint": 0.1,
+   "castBackswing": 1.23
+  },
+  "muerta_gunslinger": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "muerta_spectral_slug": {
+   "castPoint": 0.2,
+   "castBackswing": 0.77
+  },
+  "muerta_pierce_the_veil": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "hoodwink_acorn_shot": {
+   "castPoint": 0.2,
+   "castBackswing": 1.37
+  },
+  "hoodwink_bushwhack": {
+   "castPoint": 0.2,
+   "castBackswing": 1.07
+  },
+  "hoodwink_scurry": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "hoodwink_decoy": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "hoodwink_hunters_boomerang": {
+   "castPoint": 0.2,
+   "castBackswing": 1.03
+  },
+  "hoodwink_sharpshooter": {
+   "castPoint": 0
+  },
+  "hoodwink_sharpshooter_release": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "snapfire_scatterblast": {
+   "castPoint": 0.4,
+   "castBackswing": 0.83
+  },
+  "snapfire_firesnap_cookie": {
+   "castPoint": 0.2,
+   "castBackswing": 0.57
+  },
+  "snapfire_lil_shredder": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "snapfire_gobble_up": {
+   "castPoint": 0.3,
+   "castBackswing": 1.27
+  },
+  "snapfire_spit_creep": {
+   "castPoint": 0.3,
+   "castBackswing": 1.03
+  },
+  "oracle_fortunes_end": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "oracle_fates_edict": {
+   "castPoint": 0.3,
+   "castBackswing": 1.1
+  },
+  "oracle_purifying_flames": {
+   "castPoint": 0.1,
+   "castBackswing": 1.15
+  },
+  "oracle_rain_of_destiny": {
+   "castPoint": 0.2,
+   "castBackswing": 1.07
+  },
+  "oracle_false_promise": {
+   "castPoint": 0.3,
+   "castBackswing": 0.97
+  },
+  "techies_focused_detonate": {
+   "castPoint": 0,
+   "castBackswing": 0.53
+  },
+  "techies_sticky_bomb": {
+   "castPoint": 0.1,
+   "castBackswing": 0.7
+  },
+  "techies_reactive_tazer": {
+   "castPoint": 0.1,
+   "castBackswing": 0.5
+  },
+  "techies_reactive_tazer_stop": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "techies_suicide": {
+   "castPoint": 1,
+   "castBackswing": 0.9
+  },
+  "techies_minefield_sign": {
+   "castPoint": 1.25,
+   "castBackswing": 0.4
+  },
+  "techies_land_mines": {
+   "castPoint": 0,
+   "castBackswing": 0.47
+  },
+  "pangolier_swashbuckle": {
+   "castPoint": 0.15,
+   "castBackswing": 0
+  },
+  "pangolier_shield_crash": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "pangolier_rollup": {
+   "castPoint": 0.1,
+   "castBackswing": 1.03
+  },
+  "pangolier_rollup_stop": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "pangolier_gyroshell": {
+   "castPoint": 1.2,
+   "castBackswing": 0
+  },
+  "pangolier_gyroshell_stop": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "terrorblade_reflection": {
+   "castPoint": 0.3,
+   "castBackswing": 0.87
+  },
+  "terrorblade_conjure_image": {
+   "castPoint": 0.15,
+   "castBackswing": 0.77
+  },
+  "terrorblade_metamorphosis": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "terrorblade_demon_zeal": {
+   "castPoint": 0.2,
+   "castBackswing": 0.5
+  },
+  "terrorblade_terror_wave": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "terrorblade_sunder": {
+   "castPoint": 0.35,
+   "castBackswing": 0.83
+  },
+  "phoenix_icarus_dive": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "phoenix_icarus_dive_stop": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "phoenix_fire_spirits": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "phoenix_launch_fire_spirit": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "phoenix_sun_ray": {
+   "castPoint": 0.01,
+   "castBackswing": 0.5
+  },
+  "phoenix_sun_ray_stop": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "phoenix_sun_ray_toggle_move": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "phoenix_supernova": {
+   "castPoint": 0.01,
+   "castBackswing": 0.5
+  },
+  "dark_willow_bramble_maze": {
+   "castPoint": 0.3,
+   "castBackswing": 0.8
+  },
+  "dark_willow_shadow_realm": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "dark_willow_cursed_crown": {
+   "castPoint": 0.2,
+   "castBackswing": 0.4
+  },
+  "dark_willow_bedlam": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "dark_willow_terrorize": {
+   "castPoint": 1,
+   "castBackswing": 2.57
+  },
+  "primal_beast_onslaught": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "primal_beast_onslaught_release": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "primal_beast_trample": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "primal_beast_rock_throw": {
+   "castPoint": 0.25,
+   "castBackswing": 0.75
+  },
+  "primal_beast_pulverize": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "dawnbreaker_fire_wreath": {
+   "castPoint": 0.1,
+   "castBackswing": 0.2
+  },
+  "dawnbreaker_celestial_hammer": {
+   "castPoint": 0.2,
+   "castBackswing": 0.77
+  },
+  "dawnbreaker_converge": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "dawnbreaker_solar_guardian": {
+   "castPoint": 0.1,
+   "castBackswing": 0
+  },
+  "legion_commander_overwhelming_odds": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "legion_commander_press_the_attack": {
+   "castPoint": 0.2,
+   "castBackswing": 0.93
+  },
+  "legion_commander_duel": {
+   "castPoint": 0.3,
+   "castBackswing": 1
+  },
+  "abyssal_underlord_firestorm": {
+   "castPoint": 0.5,
+   "castBackswing": 0.6
+  },
+  "abyssal_underlord_pit_of_malice": {
+   "castPoint": 0.25,
+   "castBackswing": 0.63
+  },
+  "abyssal_underlord_dark_portal": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "kez_echo_slash": {
+   "castPoint": 0.2,
+   "castBackswing": 0
+  },
+  "kez_falcon_rush": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "kez_grappling_claw": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "kez_shodo_sai": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "kez_shodo_sai_parry_cancel": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "kez_raptor_dance": {
+   "castPoint": 1,
+   "castBackswing": 0
+  },
+  "kez_ravens_veil": {
+   "castPoint": 0.3,
+   "castBackswing": 0
+  },
+  "largo_catchy_lick": {
+   "castPoint": 0.2,
+   "castBackswing": 1
+  },
+  "largo_frogstomp": {
+   "castPoint": 0.2,
+   "castBackswing": 0.8
+  },
+  "largo_croak_of_genius": {
+   "castPoint": 0.2,
+   "castBackswing": 0.93
+  },
+  "largo_amphibian_rhapsody": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "largo_song_fight_song": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "largo_song_double_time": {
+   "castPoint": 0,
+   "castBackswing": 0
+  },
+  "largo_song_good_vibrations": {
+   "castPoint": 0,
+   "castBackswing": 0
+  }
+ }
+}

@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-cinzel), "Trajan Pro", serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #07090d;
+  --color-ink-900: #0c0f15;
+  --color-ink-850: #10141b;
+  --color-ink-800: #151a23;
+  --color-ink-700: #1e2530;
+  --color-ink-600: #2a3240;
+  --color-ink-500: #3a4354;
+  --color-bone: #e8e2d4;
+  --color-mist: #9097a6;
+  --color-fog: #5f6676;
+
+  --color-dota-red: #c8402b;
+  --color-dota-gold: #d6a84e;
+
+  --color-str: #e5533d;
+  --color-agi: #3fbf6b;
+  --color-int: #3aa0f0;
+  --color-uni: #b98cf0;
+
+  --color-magical: #4d9bff;
+  --color-physical: #ef4a4a;
+  --color-pure: #e9b949;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-bone);
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 500px at 15% -10%, rgb(200 64 43 / 0.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(58 160 240 / 0.08), transparent 60%);
+  background-attachment: fixed;
+  font-feature-settings: "tnum" 1;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgb(21 26 35 / 0.92), rgb(12 15 21 / 0.92));
+  border: 1px solid var(--color-ink-700);
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.03),
+    0 10px 30px -15px rgb(0 0 0 / 0.8);
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--color-dota-gold);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+input[type="range"].level-slider {
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-dota-red) 0%,
+    var(--color-dota-gold) var(--fill, 0%),
+    var(--color-ink-700) var(--fill, 0%)
+  );
+}
+input[type="range"].level-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-bone);
+  border: 3px solid var(--color-dota-red);
+  cursor: pointer;
+}
+input[type="range"].level-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-bone);
+  border: 3px solid var(--color-dota-red);
+  cursor: pointer;
+}
+
+.num-input {
+  background: var(--color-ink-900);
+  border: 1px solid var(--color-ink-600);
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-bone);
+}
+.num-input:focus {
+  outline: none;
+  border-color: var(--color-dota-gold);
+}
+
+.dashed-backswing {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(232 226 212 / 0.45) 0 4px,
+    transparent 4px 8px
+  );
+}

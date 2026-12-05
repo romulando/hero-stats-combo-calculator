@@ -1,0 +1,223 @@
+# CLAUDE.md — Hero Stats & Combo Calculator (Dota 2)
+
+Guia para quem for editar este projeto (pessoas ou o Claude). Leia antes de mudar cálculos, dados ou layout.
+
+## Visão geral
+
+App web que, para qualquer herói do Dota 2:
+
+1. mostra **atributos e status por nível** (Base/Lv 0 e Lv 1–30): STR/AGI/INT, HP, mana, regen, armadura, dano de ataque, BAT, attack speed, tempo por ataque e ataques/s;
+2. **simula combos** de habilidades e ataques: dano bruto e efetivo por tipagem (mágico, físico, puro), mana, cast point, backswing (com opção de cortar), viagem de projéteis, DoTs, canalizações, magias com carga (preparo ou distância), stuns e uma linha do tempo.
+
+- **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript 5.9 (strict) e Tailwind CSS 4 (via `@tailwindcss/postcss`, sem `tailwind.config`).
+- **Spec original:** `especifica_o_do_app_dota_2_hero_combo_calculator.md`.
+- **Idioma:** toda a interface, os comentários e as mensagens estão em **português (pt-BR)**. Mantenha assim.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento em **http://localhost:5000**. A porta 5000 é fixa de propósito, para não conflitar com outros apps. |
+| `npm run build` / `npm start` | Build de produção / servidor de produção (também na porta 5000). |
+| `npm run typecheck` | `tsc --noEmit`. **Rode depois de qualquer mudança.** Não há testes automatizados nem ESLint. |
+| `npm run snapshot` | Baixa OpenDota + dotaconstants e regrava `src/data/snapshot/*` (o fallback offline). |
+| `npm run scrape:liquipedia` | Raspa os tempos de animação da Liquipedia para `src/data/liquipedia/animations.json`. |
+
+## Fluxo de dados
+
+```
+OpenDota /api/heroStats ─┐
+dotaconstants abilities ─┼─► src/app/api/dota/route.ts  (GET /api/dota)
+dotaconstants hero_abil. ┘      │  cache em memória de 6h; se falhar → src/data/snapshot/*.json
+                                ▼
+                         src/lib/normalize.ts  → buildPayload()
+                           • normalizeHero: campos do OpenDota + backswing de ataque (Liquipedia) + apelidos
+                           • normalizeAbility: dano/mana/CD por nível, heurísticas de dano, projétil, atraso,
+                             canalização; cast point (jogo) e backswing (Liquipedia)
+                                ▼  JSON (~775 KB)
+                         src/lib/useDotaData.ts  (cliente)
+                           • localStorage "dota-calc:data:v2", TTL 12h
+                           • applyOverrides() de src/data/abilitiesData.ts (ajustes finos e fórmulas)
+                                ▼
+                         src/components/CalculatorApp.tsx → painéis e construtor de combo
+                           • estado da UI (herói, nível, combos por herói, alvo) em localStorage "dota-calc:ui:v1"
+                           • ?hero=<shortName> na URL abre direto naquele herói
+```
+
+> ⚠️ **Mudou o formato do payload** (novos campos em `Hero`/`AbilityDef` vindos do servidor)? Troque a chave
+> `STORAGE_KEY` em `src/lib/useDotaData.ts` (ex.: `v2` → `v3`) e apague a chave antiga em `readCache()`.
+> Senão, o navegador dos usuários continua usando o payload antigo por até 12h.
+
+## Mapa de arquivos
+
+```
+src/
+  app/
+    api/dota/route.ts     API que entrega heróis + habilidades normalizados (live → snapshot)
+    layout.tsx            fontes (Cinzel + Barlow), metadata
+    page.tsx              renderiza <CalculatorApp/>
+    globals.css           Tailwind 4 + tokens do tema (@theme), classes .panel, .level-slider, .num-input
+  types/dota.ts           TODOS os tipos: Hero, HeroLevelStats, AbilityDef, AbilityStep, ComboResult...
+  lib/
+    dotaMath.ts           fórmulas puras: status por nível, armadura, simulateCombo() — o coração do app
+    normalize.ts          dados crus → tipos do app (SÓ servidor; importa o JSON da Liquipedia)
+    useDotaData.ts        hook de carregamento + cache local + applyOverrides
+    combo.ts              fábricas de etapas (createAbilityStep, createBasicAttackStep, suggestedAbilityLevel)
+    abilityInfo.ts        alcance de conjuração, alcance real da linha (Earth Spike 650 → 925), AoE/largura
+    format.ts             formatação pt-BR, cores e rótulos por tipagem/atributo
+    cdn.ts                STEAM_CDN (separado para o cliente não importar normalize.ts)
+  data/
+    abilitiesData.ts      ABILITY_OVERRIDES (ajustes finos/fórmulas), MAPPED_HEROES, applyOverrides()
+    comboPresets.ts       combos sugeridos ("★ Carregar combo sugerido")
+    heroAliases.ts        apelidos de busca (sf, qop, wk...) + searchKey()
+    snapshot/             fallback offline (gerado por npm run snapshot)
+    liquipedia/animations.json  tempos de animação (gerado por npm run scrape:liquipedia)
+  components/
+    CalculatorApp.tsx     orquestra tudo, persiste a UI, carrega presets
+    HeroList.tsx          grade de heróis, filtros por atributo/mapeados, busca com apelidos
+    HeroStatsPanel.tsx    HeroHeader, LevelSelector (−/+ e slider), AttributeCards, StatsGrid, ProgressionTable
+    ComboBuilder.tsx      layout do construtor: esquerda (alvo → ataque básico → habilidades), direita (sequência → resumo)
+    AbilityPalette.tsx    cards de habilidade, BasicAttackCard, LevelPips (quadradinhos + −/+), StepButton
+    ComboSequence.tsx     etapas do combo (arrastar pela alça ⋮⋮, ⚙ ajustes, ChargeControl)
+    ComboSummary.tsx      cards de dano/mana/tempos (@container) e ComboTimeline
+    ui.tsx                HeroPortrait, AbilityIcon, AttrIcon, DamageBadge, Toggle, NumberField
+scripts/
+  build-snapshot.mjs      gera src/data/snapshot/*
+  scrape-liquipedia.mjs   gera src/data/liquipedia/animations.json
+public/heroes/<shortName>.png   retratos locais (127); fallback automático na CDN da Steam
+```
+
+`shortName` = nome interno sem o prefixo `npc_dota_hero_` (ex.: `nevermore` = Shadow Fiend, `zuus` = Zeus,
+`furion` = Nature's Prophet). É a chave usada em todo o app: retratos, combos, presets, apelidos e Liquipedia.
+
+## Regras de cálculo (`src/lib/dotaMath.ts`)
+
+### Status por nível
+
+- Constantes em `DOTA_CONSTANTS`: 22 HP/STR, 0.1 regen/STR, 12 mana/INT, 0.05 regen/INT, 0.167 armadura/AGI,
+  1 AS/AGI, Universal = 0.45 × (STR+AGI+INT), AS entre 20 e 700. **Se um patch mudar, altere só aqui.**
+- `ATRIB(L) = base + ganho × max(0, L − 1)`.
+- **Lv 0 = valores crus do dataset**: sem bônus de atributos em HP, mana, armadura, dano ou AS. Pela fórmula pura, Lv 0
+  daria o mesmo que Lv 1, então essa diferença é intencional.
+- `attackTime = BAT / (AS/100)`. Attack point e backswing de ataque também são divididos por `AS/100`.
+- No dataset, `base_attack_time` = **attack speed base (100)**, não o BAT. O BAT é `attack_rate`.
+  `normalizeHero` já converte isso.
+
+### Simulação do combo — `simulateCombo(steps, opts)`
+
+Para cada etapa, em ordem, com `t` = instante em que a ação começa:
+
+1. **Dano** (`stepDamage`): ataque básico = dano médio; senão, dano manual (⚙) → `ability.compute(ctx)` →
+   `damageByLevel[nível]`.
+2. **Carga** (`ability.charge`): `time` soma o preparo antes do cast point; `distance` substitui a distância do alvo
+   na viagem do projétil. O valor fica em `step.params.charge` e é limitado por `chargeValue()`.
+3. **Tempo da ação** (`stepTiming`):
+   - magia: `carga + castPoint + canalização + (cortar ? 0 : backswing)`.
+     A canalização só conta com `isChanneled`; usa a duração calculada.
+   - ataque → ataque: `attackTime` (cortar o backswing não acelera ataques seguidos);
+   - ataque → magia: `attackPoint` (com corte) ou `attackPoint + attackBackswing` (sem corte);
+   - último ataque do combo: só `attackPoint`.
+   - Cast point e backswing são lidos **da habilidade atual** (`ability.castPoint/castBackswing`), não da etapa salva.
+     Assim, dados atualizados valem também para combos antigos.
+4. **Impacto** = fim do cast point + `damageDelay` + `distância / projectileSpeed`.
+   **Fim do dano** = impacto + `damageDuration` (DoT).
+5. **Acúmulo** (`ability.stack`, ex.: Shadowraze): soma um bônus por acerto anterior dentro da janela.
+6. **Efetivo**: mágico × (1 − resistência), com debuffs ativos combinados de forma multiplicativa (`combineMagicResist`,
+   ex.: Ancient Seal); físico × `armorMultiplier(armadura)`; puro sem redução.
+7. Mana somada; avisos de **cooldown** (mesma habilidade dentro do CD) e de **nível mínimo** (skill 1/3/5/7, ult 6/12/18).
+8. `disable` (stun/root/etc.) retornado por `compute` é somado em `disableTotals`.
+
+**Métricas finais:** `executionTime` (fim da última ação), `totalDamageDuration` (maior fim de dano), DPS = dano ÷
+`totalDamageDuration`, `backswingSavings` (comparado a não cortar).
+
+## Prioridade das fontes de dados
+
+| Dado | 1ª fonte | 2ª fonte | Reserva |
+|---|---|---|---|
+| Dano, mana, CD, alcance, AoE | dotaconstants (`attrib`, `dmg`, `mc`, `cd`) | — | heurísticas em `normalize.ts`/`abilityInfo.ts` |
+| Cast point | dotaconstants `abilitycastpoint` | Liquipedia `cast point` | 0,3 |
+| Backswing de magia | Liquipedia `cast backswing` | override manual em `abilitiesData.ts` | 0,5 → exibido como **N/A\*** |
+| Attack point | OpenDota `attack_point` | Liquipedia `atkpoint` | 0,4 |
+| Backswing de ataque | Liquipedia `atkbacks` | — | resto do ciclo de ataque → **N/A\*** |
+
+- `AbilityDef.animationSource`: `"liquipedia" | "manual" | "default"`. A UI mostra **N/A\*** quando é `default`.
+- **Liquipedia vence o override manual de backswing.** Para forçar o manual (ex.: Unstable Concoction usa os tempos do
+  *Throw*), use `lockAnimation: true` no override.
+
+## Receitas para tarefas comuns
+
+### Mapear uma habilidade (fórmula, DoT, parâmetros)
+
+Em `ABILITY_OVERRIDES` (`src/data/abilitiesData.ts`), use a chave interna da habilidade (veja em
+`src/data/snapshot/hero_abilities.json`). Pode ser um objeto ou uma função `(base) => ({...})`, quando precisar ler os
+atributos crus (`base.attribs`).
+
+```ts
+crystal_maiden_frostbite: {
+  castBackswing: 0.5,                       // só vale se a Liquipedia não tiver o dado
+  compute: (c) => {
+    const dps = c.attr("damage_per_second"); // valor no nível da skill da etapa
+    const dur = c.attr("duration");
+    return { damage: dps * dur, detail: `${dps} DPS × ${dur}s`, damageDuration: dur };
+  },
+},
+```
+
+- `c.attr(key, nível?)`: atributo cru por nível. `c.attr("__damage")` = dano base detectado.
+- `c.stats`: status do herói no nível (ex.: `c.stats.int`, `c.stats.attackAvg`).
+- `c.params`: parâmetros editáveis declarados em `params: [{ key, label, default, min, max, step }]`. Aparecem no ⚙ da etapa.
+- Retorno: `damage`, `detail` (texto mostrado), `damageDuration`, `disable: { label: "Stun", duration }`.
+- `...noDamage` marca a habilidade como utilidade (sem dano).
+- Outros campos úteis: `damageDelay`, `projectileSpeed`, `isChanneled`, `stack`,
+  `magicResistReductionByLevel` + `debuffDurationByLevel`, `note`.
+- Para ver os atributos disponíveis: `node -e "console.log(require('./src/data/snapshot/abilities.json').lina_dragon_slave.attrib)"`.
+
+### Magia com carga (preparo/canalização ou distância)
+
+```ts
+mirana_arrow: (b) => ({
+  charge: { kind: "distance", label: "Distância percorrida", min: 0, max: 3000, step: 50, default: 1500 },
+  compute: (c) => { const f = ratio(c.params.charge, 1500); /* … */ return { damage, disable: { label: "Stun", duration } }; },
+}),
+```
+
+- `kind: "time"` soma o tempo antes do cast point; `kind: "distance"` vira a distância de viagem da etapa.
+- Em magias canalizadas no dataset (Powershot, Illuminate, Fortune's End), defina `isChanneled: false` e
+  `damageDuration: undefined`. Senão, o tempo é contado duas vezes.
+- Helpers no arquivo: `ratio(valor, máx)`, `lerp(min, máx, f)`, `pct(f)`.
+
+### Outras
+
+- **Herói "★ Mapeado":** adicione o `shortName` em `MAPPED_HEROES`.
+- **Combo sugerido:** `COMBO_PRESETS[shortName] = ["chave_habilidade", ATTACK, ...]` em `comboPresets.ts`.
+- **Apelido de busca:** `EXTRA_HERO_ALIASES[shortName]` em `heroAliases.ts`. Os apelidos do OpenDota e as siglas já
+  entram sozinhos.
+- **Atualizar dados de patch:** `npm run snapshot` (fallback) e `npm run scrape:liquipedia` (animações).
+  O modo ao vivo já pega o patch novo sozinho; o snapshot só é usado se a internet falhar.
+- **Liquipedia:** a API exige User-Agent identificado e no máximo 1 requisição a cada 2s. O script faz 3 requisições
+  (lotes de 50 páginas). Não transforme isso em requisições por herói. Títulos diferentes do nome do OpenDota ficam em
+  `TITLE_ALIASES` no script (ex.: `"Ring Master": "Ringmaster"`).
+
+## Convenções e armadilhas
+
+- **Verifique sempre com `npx tsc --noEmit`.** Para validar cálculos, escreva um script `tsx` temporário que importa o
+  snapshot + `buildPayload` + `applyOverrides` + `simulateCombo` e imprime os números. Apague-o depois.
+- **Tema:** tokens em `globals.css` (`@theme`). Cores das tipagens: mágico `--color-magical`, físico
+  `--color-physical`, puro `--color-pure`. Use `panel`, `panel-title`, `num-input`, `level-slider`.
+- **Imagens:** `<img>` normal (sem `next/image`). `HeroPortrait`/`AbilityIcon` **derivam o `src` das props**; não
+  guarde o `src` em `useState`, porque a foto não trocava ao mudar de herói.
+- **`normalize.ts` é só do servidor** (importa o JSON da Liquipedia). No cliente, importe o CDN de `lib/cdn.ts`.
+- **Arrastar etapas:** só a alça ⋮⋮ habilita o `draggable` (`armedId`). Sem isso, sliders dentro da etapa arrastam a linha.
+- **Resumo do combo** usa container queries (`@container`, `@xl:`, `@3xl:`), porque fica numa coluna estreita.
+- **`AGENTS.md`** é gerado e regravado pelo `next dev`. Pode commitar, não precisa editar.
+- **Next 16:** se aparecer API desconhecida, consulte `node_modules/next/dist/docs/` antes de assumir o comportamento
+  das versões antigas.
+
+## Limitações conhecidas
+
+- Buffs (God's Strength, Alacrity, Grow...) não alteram o dano dos ataques seguintes do combo.
+- DoTs de heróis **não mapeados** são tratados como dano único (ex.: Acid Spray).
+- 49 habilidades ativas não têm backswing em nenhuma fonte (N/A\*), quase todas autocast/toggle.
+- As heurísticas de dano/AoE/alcance para heróis não mapeados podem errar em habilidades incomuns; o ⚙ da etapa
+  permite corrigir manualmente.
+- Sem testes automatizados: a validação é feita com `tsc` + scripts de checagem + conferência visual.

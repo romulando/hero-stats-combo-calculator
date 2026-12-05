@@ -1,0 +1,96 @@
+"use client";
+// Carrega /api/dota uma única vez, guarda em localStorage e aplica os ajustes finos.
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { AbilityDef, Hero } from "@/types/dota";
+import type { DotaDataPayload } from "@/lib/normalize";
+import { applyOverrides } from "@/data/abilitiesData";
+
+// v2: payload com tempos da Liquipedia e apelidos de heróis (invalida o cache antigo).
+const STORAGE_KEY = "dota-calc:data:v2";
+const TTL_MS = 12 * 60 * 60 * 1000;
+
+interface Stored {
+  savedAt: number;
+  payload: DotaDataPayload;
+}
+
+function readCache(): DotaDataPayload | null {
+  try {
+    localStorage.removeItem("dota-calc:data:v1"); // libera o espaço do formato antigo
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const stored = JSON.parse(raw) as Stored;
+    if (Date.now() - stored.savedAt > TTL_MS) return null;
+    return stored.payload;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(payload: DotaDataPayload) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), payload } satisfies Stored));
+  } catch {
+    // Cota do localStorage cheia: segue só com o cache em memória.
+  }
+}
+
+export interface DotaData {
+  heroes: Hero[];
+  abilities: Map<string, AbilityDef>;
+  heroAbilities: Record<string, string[]>;
+  source: DotaDataPayload["source"] | "cache";
+  fetchedAt: string;
+}
+
+export function useDotaData() {
+  const [payload, setPayload] = useState<DotaDataPayload | null>(null);
+  const [fromCache, setFromCache] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async (force = false) => {
+    setLoading(true);
+    setError(null);
+    if (!force) {
+      const cached = readCache();
+      if (cached) {
+        setPayload(cached);
+        setFromCache(true);
+        setLoading(false);
+        return;
+      }
+    }
+    try {
+      const res = await fetch("/api/dota");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as DotaDataPayload;
+      setPayload(data);
+      setFromCache(false);
+      writeCache(data);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const data = useMemo<DotaData | null>(() => {
+    if (!payload) return null;
+    const abilities = new Map<string, AbilityDef>();
+    for (const [key, ab] of Object.entries(payload.abilities)) abilities.set(key, applyOverrides(ab as AbilityDef));
+    return {
+      heroes: payload.heroes,
+      abilities,
+      heroAbilities: payload.heroAbilities,
+      source: fromCache ? "cache" : payload.source,
+      fetchedAt: payload.fetchedAt,
+    };
+  }, [payload, fromCache]);
+
+  return { data, loading, error, reload: () => load(true) };
+}
