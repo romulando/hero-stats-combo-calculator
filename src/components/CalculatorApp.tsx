@@ -6,7 +6,7 @@ import { computeHeroStats, DEFAULT_TARGET } from "@/lib/dotaMath";
 import { createAbilityStep, createBasicAttackStep, suggestedAbilityLevel } from "@/lib/combo";
 import { ATTACK, COMBO_PRESETS } from "@/data/comboPresets";
 import { HeroList } from "./HeroList";
-import { AttributeCards, HeroHeader, LevelSelector, ProgressionTable, SoulsControl, StatsGrid } from "./HeroStatsPanel";
+import { AttributeCards, HeroHeader, LevelSelector, ProgressionTable, StatsGrid } from "./HeroStatsPanel";
 import { ComboBuilder } from "./ComboBuilder";
 
 const UI_KEY = "dota-calc:ui:v1";
@@ -157,14 +157,6 @@ export function CalculatorApp() {
           <main className="min-w-0 space-y-4">
             <HeroHeader hero={hero} />
             <LevelSelector level={ui.level} onChange={(l) => setUi((p) => ({ ...p, level: l }))} />
-            {maxSouls > 0 && (
-              <SoulsControl
-                souls={souls}
-                max={maxSouls}
-                damagePerSoul={damagePerSoul}
-                onChange={(v) => setUi((p) => ({ ...p, souls: v }))}
-              />
-            )}
             <AttributeCards hero={hero} stats={stats} />
             <StatsGrid hero={hero} stats={stats} />
             <ProgressionTable hero={hero} level={ui.level} onSelect={(l) => setUi((p) => ({ ...p, level: l }))} />
@@ -191,6 +183,11 @@ export function CalculatorApp() {
               setCancelBackswing={(v) => setUi((p) => ({ ...p, cancelBackswing: v }))}
               target={ui.target}
               setTarget={(t) => setUi((p) => ({ ...p, target: t }))}
+              souls={
+                maxSouls > 0
+                  ? { souls, max: maxSouls, damagePerSoul, onChange: (v) => setUi((p) => ({ ...p, souls: v })) }
+                  : undefined
+              }
             />
           </main>
         </div>

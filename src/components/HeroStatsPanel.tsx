@@ -102,47 +102,6 @@ export function LevelSelector({ level, onChange }: { level: number; onChange: (l
   );
 }
 
-export function SoulsControl({
-  souls,
-  max,
-  damagePerSoul,
-  onChange,
-}: {
-  souls: number;
-  max: number;
-  damagePerSoul: number;
-  onChange: (souls: number) => void;
-}) {
-  const fill = `${(souls / max) * 100}%`;
-  return (
-    <div className="panel p-4">
-      <h2 className="panel-title">Almas (Necromastery)</h2>
-      <div className="mt-2 flex items-center gap-3">
-        <StepButton size="md" label="Diminuir 1 alma" disabled={souls <= 0} onClick={() => onChange(souls - 1)}>
-          −
-        </StepButton>
-        <input
-          type="range"
-          min={0}
-          max={max}
-          value={souls}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className="level-slider flex-1"
-          style={{ "--fill": fill } as React.CSSProperties}
-          aria-label="Almas do Necromastery"
-        />
-        <StepButton size="md" label="Aumentar 1 alma" disabled={souls >= max} onClick={() => onChange(souls + 1)}>
-          +
-        </StepButton>
-        <div className="w-28 text-right">
-          <span className="font-display text-2xl font-bold text-dota-gold">{souls}</span>
-          <span className="ml-2 text-xs text-mist">+{fmt(souls * damagePerSoul)} dano</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function AttributeCards({ hero, stats }: { hero: Hero; stats: HeroLevelStats }) {
   const items = [
     { key: "str" as const, label: "Força", value: stats.str, gain: hero.str_gain },

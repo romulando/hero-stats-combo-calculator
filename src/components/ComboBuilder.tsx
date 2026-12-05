@@ -4,7 +4,7 @@ import type { AbilityDef, AbilityStep, Hero, HeroLevelStats, TargetSettings } fr
 import { armorMultiplier, simulateCombo } from "@/lib/dotaMath";
 import { cloneStep, createAbilityStep, createBasicAttackStep, suggestedAbilityLevel } from "@/lib/combo";
 import { fmt } from "@/lib/format";
-import { AbilityPalette, BasicAttackCard } from "./AbilityPalette";
+import { AbilityPalette, BasicAttackCard, type SoulsState } from "./AbilityPalette";
 import { ComboSequence } from "./ComboSequence";
 import { ComboSummary, ComboTimeline } from "./ComboSummary";
 import { NumberField, Toggle } from "./ui";
@@ -20,6 +20,8 @@ interface Props {
   setCancelBackswing: (v: boolean) => void;
   target: TargetSettings;
   setTarget: (t: TargetSettings) => void;
+  /** Só para o Shadow Fiend. */
+  souls?: SoulsState;
 }
 
 export function ComboBuilder({
@@ -33,6 +35,7 @@ export function ComboBuilder({
   setCancelBackswing,
   target,
   setTarget,
+  souls,
 }: Props) {
   const [levels, setLevels] = useState<Record<string, number>>({});
   const [showHidden, setShowHidden] = useState(false);
@@ -43,7 +46,12 @@ export function ComboBuilder({
   }, [heroAbilities, stats.level]);
 
   const visibleAbilities = useMemo(() => {
-    const list = showHidden ? heroAbilities : heroAbilities.filter((a) => !a.isHidden || a.damageSource !== "none" || hero.shortName === "invoker");
+    // Necromastery é "Hidden" nos dados, mas precisa aparecer por causa do contador de almas.
+    const list = showHidden
+      ? heroAbilities
+      : heroAbilities.filter(
+          (a) => !a.isHidden || a.damageSource !== "none" || hero.shortName === "invoker" || a.key === "nevermore_necromastery",
+        );
     // Habilidades com dano primeiro, passivas por último.
     return [...list].sort((a, b) => Number(a.isPassive) - Number(b.isPassive));
   }, [heroAbilities, showHidden, hero.shortName]);
@@ -124,6 +132,7 @@ export function ComboBuilder({
             </div>
             <AbilityPalette
               abilities={visibleAbilities}
+              souls={souls}
               levels={levels}
               onLevelChange={(key, l) => setLevels((p) => ({ ...p, [key]: l }))}
               onAdd={(ab) => setSteps((prev) => [...prev, createAbilityStep(ab, levels[ab.key] ?? 1)])}

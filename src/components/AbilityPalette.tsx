@@ -5,16 +5,26 @@ import { fmt, fmtAttackTime, fmtSec } from "@/lib/format";
 import { aoeInfo, castRangeInfo } from "@/lib/abilityInfo";
 import { AbilityIcon, DamageBadge } from "./ui";
 
+/** Contador de almas do Necromastery (Shadow Fiend), mostrado no card da habilidade. */
+export interface SoulsState {
+  souls: number;
+  max: number;
+  damagePerSoul: number;
+  onChange: (souls: number) => void;
+}
+
 export function AbilityPalette({
   abilities,
   levels,
   onLevelChange,
   onAdd,
+  souls,
 }: {
   abilities: AbilityDef[];
   levels: Record<string, number>;
   onLevelChange: (key: string, level: number) => void;
   onAdd: (ability: AbilityDef) => void;
+  souls?: SoulsState;
 }) {
   return (
     <div className="space-y-2">
@@ -73,7 +83,11 @@ export function AbilityPalette({
                   {cd > 0 && <span>CD {fmt(cd, cd % 1 ? 1 : 0)}s</span>}
                 </div>
                 <div className="mt-1.5">
-                  <LevelPips max={ab.maxLevel} value={lvl} onChange={(l) => onLevelChange(ab.key, l)} />
+                  {souls && ab.key === "nevermore_necromastery" ? (
+                    <SoulsControl {...souls} />
+                  ) : (
+                    <LevelPips max={ab.maxLevel} value={lvl} onChange={(l) => onLevelChange(ab.key, l)} />
+                  )}
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 border-t border-ink-700/70 pt-1.5 text-[10.5px] text-fog">
                   <span
@@ -181,6 +195,35 @@ export function LevelPips({ max, value, onChange }: { max: number; value: number
         +
       </StepButton>
       <span className="ml-1 text-[11px] font-semibold text-dota-gold">{value}</span>
+    </div>
+  );
+}
+
+function SoulsControl({ souls, max, damagePerSoul, onChange }: SoulsState) {
+  return (
+    <div>
+      <div className="flex items-center gap-1.5">
+        <StepButton label="Diminuir 1 alma" disabled={souls <= 0} onClick={() => onChange(souls - 1)}>
+          −
+        </StepButton>
+        <input
+          type="range"
+          min={0}
+          max={max}
+          value={souls}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="level-slider min-w-0 flex-1"
+          style={{ "--fill": `${(souls / max) * 100}%` } as React.CSSProperties}
+          aria-label="Almas do Necromastery"
+        />
+        <StepButton label="Aumentar 1 alma" disabled={souls >= max} onClick={() => onChange(souls + 1)}>
+          +
+        </StepButton>
+      </div>
+      <div className="mt-1 text-[11px] text-mist">
+        <span className="font-semibold text-dota-gold">{souls}</span>/{max} almas · +{fmt(souls * damagePerSoul)} de dano
+        de ataque
+      </div>
     </div>
   );
 }
