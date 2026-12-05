@@ -24,7 +24,7 @@ Interface em português (pt-BR), com tema escuro inspirado no Dota.
 ## Instalação
 
 ```bash
-git clone https://github.com/<seu-usuario>/hero-stats-combo-calculator.git
+git clone https://github.com/romulando/hero-stats-combo-calculator.git
 cd hero-stats-combo-calculator
 npm install
 npm run dev
