@@ -10,18 +10,35 @@ import type { LiquipediaAbility, LiquipediaData, LiquipediaHero } from "./liquip
 // Dados do jogo instalado (npm run extract:vpk): valem mais que Liquipedia/OpenDota nos campos que trazem.
 import vpkHeroes from "@/data/vpk/heroes.json";
 import vpkAbilities from "@/data/vpk/abilities.json";
+// Qual valor do jogo é o dano de cada habilidade (conferido um a um contra os dados anteriores).
+import vpkDamageKeys from "@/data/vpkDamageKeys.json";
 
 export { STEAM_CDN };
 
 const VPK_HEROES = vpkHeroes.heroes as Record<string, Record<string, number>>;
-const VPK_ABILITIES = vpkAbilities.abilities as Record<
-  string,
-  { manaCostByLevel?: number[]; cooldownByLevel?: number[]; castPoint?: number }
->;
-const differs = (a: number[], b: number[]) =>
-  Array.from({ length: Math.max(a.length, b.length) }, (_, i) => i).some(
-    (i) => Math.abs((a[i] ?? a[a.length - 1]) - (b[i] ?? b[b.length - 1])) > 0.011,
-  );
+interface GameAbility {
+  values?: Record<string, number[]>;
+  manaCostByLevel?: number[];
+  cooldownByLevel?: number[];
+  castPoint?: number;
+  castRangeByLevel?: number[];
+  damageType?: string;
+}
+const VPK_ABILITIES = vpkAbilities.abilities as unknown as Record<string, GameAbility>;
+const DAMAGE_KEYS = vpkDamageKeys as Record<string, { damage?: string; perSecond?: string; duration?: string }>;
+
+/** Dano total pelo jogo: o valor direto, ou por segundo × duração. */
+function gameDamage(key: string, game: GameAbility | undefined): number[] | undefined {
+  const map = DAMAGE_KEYS[key];
+  const get = (name: string | undefined) => (name ? game?.values?.[name] : undefined);
+  const direct = get(map?.damage);
+  if (direct) return direct;
+  const dps = get(map?.perSecond);
+  const dur = get(map?.duration);
+  if (!dps || !dur) return undefined;
+  const at = (a: number[], i: number) => a[Math.min(i, a.length - 1)];
+  return Array.from({ length: Math.max(dps.length, dur.length) }, (_, i) => Math.round(at(dps, i) * at(dur, i)));
+}
 
 export const DEFAULT_CAST_POINT = 0.3;
 export const DEFAULT_BACKSWING = 0.5;
@@ -223,80 +240,86 @@ export function normalizeAbility(key: string, raw: RawAbility, lq?: LiquipediaAb
     if (values.length) attribs[a.key] = values;
   }
 
-  // Liquipedia primeiro; dotaconstants como reserva. `fromLiquipedia` lista o que veio de lá (mostrado na UI).
+  // Jogo (VPK) primeiro, depois Liquipedia, depois dotaconstants.
+  // `fromGame` e `fromLiquipedia` listam o que veio de cada um (mostrado na UI).
+  const game = VPK_ABILITIES[key];
+  const fromGame: string[] = [];
   const fromLiquipedia: string[] = [];
   // Nº de níveis pelos dados do jogo: a Liquipedia às vezes acrescenta o valor com Aghanim (ex.: 100/105/110/115/115).
   const rawMax = Math.max(1, ...[parseValues(raw.dmg), parseValues(raw.mc), parseValues(raw.cd), ...Object.values(attribs)].map((a) => a.length));
   const clip = (v: number[] | undefined) => (v && rawMax > 1 && v.length > rawMax ? v.slice(0, rawMax) : v);
-  const prefer = <T,>(label: string, lqValue: T | undefined, fallback: T): T => {
+  const prefer = <T,>(label: string, gameValue: T | undefined, lqValue: T | undefined, fallback: T): T => {
+    const inGame = Array.isArray(gameValue) ? gameValue.length > 0 : gameValue !== undefined;
+    if (inGame) {
+      fromGame.push(label);
+      return gameValue as T;
+    }
     const ok = Array.isArray(lqValue) ? lqValue.length > 0 : lqValue !== undefined;
     if (ok) fromLiquipedia.push(label);
     return ok ? (lqValue as T) : fallback;
   };
-  const manaCostByLevel = prefer("mana", clip(lq?.manaCostByLevel), parseValues(raw.mc));
-  const cooldownByLevel = prefer("cooldown", clip(lq?.cooldownByLevel), parseValues(raw.cd));
-  if (lq?.castRangeByLevel?.some((r) => r > 0)) {
-    attribs.abilitycastrange = clip(lq.castRangeByLevel)!;
-    fromLiquipedia.push("alcance");
+  // Nº de níveis: antes de misturar os valores do jogo, para listas extras (talentos) não criarem níveis.
+  const baseAttribLengths = Object.values(attribs).map((a) => a.length);
+  // Valores do jogo por cima dos atributos que o app já conhece (as fórmulas usam `c.attr`).
+  for (const name of Object.keys(attribs)) {
+    const value = clip(game?.values?.[name.toLowerCase()]);
+    if (value?.length) attribs[name] = value;
   }
+  const manaCostByLevel = prefer("mana", clip(game?.manaCostByLevel), clip(lq?.manaCostByLevel), parseValues(raw.mc));
+  const cooldownByLevel = prefer("cooldown", clip(game?.cooldownByLevel), clip(lq?.cooldownByLevel), parseValues(raw.cd));
+  const lqRange = lq?.castRangeByLevel?.some((r) => r > 0) ? clip(lq.castRangeByLevel) : undefined;
+  const castRange = prefer("alcance", clip(game?.castRangeByLevel), lqRange, undefined);
+  if (castRange) attribs.abilitycastrange = castRange;
+  const gameDmg = clip(gameDamage(key, game));
   const lqDamageRaw = liquipediaDamage(lq?.traits);
   const lqDamage = lqDamageRaw && { ...lqDamageRaw, damageByLevel: clip(lqDamageRaw.damageByLevel)! };
-  const { damageByLevel, damageDuration } = lqDamage ?? inferDamage(raw, attribs);
-  if (lqDamage) fromLiquipedia.push("dano");
+  const fallbackDamage = lqDamage ?? inferDamage(raw, attribs);
+  // O jogo só troca o número; a duração do dano continua a mesma (usada na linha do tempo).
+  const damageByLevel = gameDmg ?? fallbackDamage.damageByLevel;
+  const damageDuration = fallbackDamage.damageDuration;
+  if (gameDmg) fromGame.push("dano");
+  else if (lqDamage) fromLiquipedia.push("dano");
   const hasDamage = damageByLevel.some((d) => d > 0);
   const isChanneled = behaviors.includes("Channeled");
   const channelTime = attribs.abilitychanneltime?.[0] ?? (isChanneled ? attribs.duration?.[0] : undefined);
 
-  const lengths = [damageByLevel, manaCostByLevel, cooldownByLevel, ...Object.values(attribs)]
-    .map((a) => a.length)
-    .filter((l) => l > 1);
+  const lengths = [damageByLevel.length, manaCostByLevel.length, cooldownByLevel.length, ...baseAttribLengths].filter(
+    (l) => l > 1,
+  );
   const maxLevel = Math.min(9, Math.max(1, ...lengths));
 
   // Cast point e backswing: Liquipedia → dotaconstants (só cast point) → padrão estimado.
-  const castPoint = prefer("cast point", lq?.castPoint, attribs.abilitycastpoint?.[0]);
+  const castPoint = prefer("cast point", game?.castPoint, lq?.castPoint, attribs.abilitycastpoint?.[0]);
   const lqBackswing = lq?.castBackswing;
-
-  // Jogo (VPK): corrige mana, cooldown e cast point das habilidades ativas quando diferem.
-  const game = behaviors.includes("Passive") || behaviors.includes("Hidden") ? undefined : VPK_ABILITIES[key];
-  const fromGame: string[] = [];
-  const useGame = (label: string, gameValue: number[] | undefined, current: number[]) => {
-    const value = clip(gameValue);
-    if (!value?.length || !current.length || !differs(value, current)) return current;
-    fromGame.push(label);
-    const i = fromLiquipedia.indexOf(label);
-    if (i >= 0) fromLiquipedia.splice(i, 1);
-    return value;
-  };
-  const finalMana = useGame("mana", game?.manaCostByLevel, manaCostByLevel);
-  const finalCooldown = useGame("cooldown", game?.cooldownByLevel, cooldownByLevel);
-  const finalCastPoint = useGame(
-    "cast point",
-    game?.castPoint !== undefined ? [game.castPoint] : undefined,
-    [castPoint ?? DEFAULT_CAST_POINT],
-  )[0];
-  const lqDamageType = lq?.damageType && (hasDamage || raw.dmg_type) ? lq.damageType : undefined;
+  const usesType = hasDamage || !!raw.dmg_type;
+  const knownType = prefer<DamageType | undefined>(
+    "tipo de dano",
+    usesType ? (game?.damageType as DamageType | undefined) : undefined,
+    usesType ? lq?.damageType : undefined,
+    raw.dmg_type ? DAMAGE_TYPES[raw.dmg_type] : undefined,
+  );
 
   return {
     key,
     name: raw.dname ?? key,
     img: raw.img ? `${STEAM_CDN}${raw.img}` : "",
     description: (raw.desc ?? "").slice(0, 420),
-    damageType: lqDamageType ?? (raw.dmg_type ? (DAMAGE_TYPES[raw.dmg_type] ?? null) : hasDamage ? "magical" : null),
+    damageType: knownType ?? (!raw.dmg_type && hasDamage ? "magical" : null),
     behaviors,
     isPassive: behaviors.includes("Passive"),
     isHidden: behaviors.includes("Hidden"),
     maxLevel,
     damageByLevel,
-    manaCostByLevel: finalMana,
-    cooldownByLevel: finalCooldown,
-    castPoint: finalCastPoint,
+    manaCostByLevel,
+    cooldownByLevel,
+    castPoint: castPoint ?? DEFAULT_CAST_POINT,
     castBackswing: lqBackswing ?? DEFAULT_BACKSWING,
     damageDelay: inferDelay(attribs),
     damageDuration: isChanneled ? channelTime : damageDuration,
     isChanneled: isChanneled || undefined,
     projectileSpeed: inferProjectileSpeed(attribs),
     attribs,
-    damageSource: !hasDamage ? "none" : lqDamage ? "liquipedia" : "auto",
+    damageSource: !hasDamage ? "none" : gameDmg ? "jogo" : lqDamage ? "liquipedia" : "auto",
     lqTraits: lq?.traits,
     fromLiquipedia,
     fromGame,

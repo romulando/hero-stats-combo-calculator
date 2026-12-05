@@ -1,0 +1,848 @@
+{
+ "abaddon_aphotic_shield": {
+  "damage": "damage_absorb"
+ },
+ "abaddon_death_coil": {
+  "damage": "damage_heal"
+ },
+ "abyssal_underlord_firestorm": {
+  "damage": "wave_damage"
+ },
+ "abyssal_underlord_pit_of_malice": {
+  "damage": "pit_damage"
+ },
+ "alchemist_acid_spray": {
+  "perSecond": "damage",
+  "duration": "duration"
+ },
+ "ancient_apparition_chilling_touch": {
+  "damage": "damage"
+ },
+ "ancient_apparition_cold_feet": {
+  "perSecond": "damage_per_second",
+  "duration": "abilityduration"
+ },
+ "ancient_apparition_ice_vortex": {
+  "perSecond": "damage_per_second",
+  "duration": "vortex_duration"
+ },
+ "arc_warden_flux": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "arc_warden_spark_wraith": {
+  "damage": "spark_damage_base"
+ },
+ "axe_battle_hunger": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "axe_culling_blade": {
+  "damage": "damage"
+ },
+ "bane_brain_sap": {
+  "damage": "brain_sap_damage"
+ },
+ "bane_enfeeble": {
+  "perSecond": "enfeeble_tick_damage",
+  "duration": "duration"
+ },
+ "bane_fiends_grip": {
+  "damage": "fiend_grip_damage"
+ },
+ "batrider_firefly": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "batrider_flamebreak": {
+  "perSecond": "damage_per_second",
+  "duration": "damage_duration"
+ },
+ "batrider_flaming_lasso": {
+  "damage": "damage"
+ },
+ "batrider_sticky_napalm": {
+  "damage": "damage"
+ },
+ "beastmaster_primal_roar": {
+  "damage": "damage"
+ },
+ "beastmaster_summon_raptor": {
+  "damage": "dive_damage"
+ },
+ "beastmaster_summon_razorback": {
+  "damage": "boar_base_damage"
+ },
+ "beastmaster_summon_thunderhide": {
+  "damage": "thunderhide_base_damage"
+ },
+ "beastmaster_wild_axes": {
+  "damage": "axe_damage"
+ },
+ "bloodseeker_blood_bath": {
+  "damage": "damage"
+ },
+ "bloodseeker_rupture": {
+  "damage": "damage_cap_amount"
+ },
+ "bounty_hunter_shuriken_toss": {
+  "damage": "bonus_damage"
+ },
+ "brewmaster_cinder_brew": {
+  "damage": "total_ignite_damage"
+ },
+ "brewmaster_thunder_clap": {
+  "damage": "damage"
+ },
+ "bristleback_quill_spray": {
+  "damage": "quill_base_damage"
+ },
+ "broodmother_spawn_spiderlings": {
+  "damage": "damage"
+ },
+ "centaur_double_edge": {
+  "damage": "edge_damage"
+ },
+ "centaur_hoof_stomp": {
+  "damage": "stomp_damage"
+ },
+ "centaur_stampede": {
+  "damage": "strength_damage"
+ },
+ "chen_penitence": {
+  "damage": "damage"
+ },
+ "crystal_maiden_crystal_nova": {
+  "damage": "nova_damage"
+ },
+ "crystal_maiden_freezing_field": {
+  "damage": "damage"
+ },
+ "crystal_maiden_frostbite": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "dark_seer_ion_shell": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "dark_seer_vacuum": {
+  "damage": "damage"
+ },
+ "dark_seer_wall_of_replica": {
+  "damage": "wall_damage"
+ },
+ "dark_willow_shadow_realm": {
+  "damage": "damage"
+ },
+ "dawnbreaker_celestial_hammer": {
+  "damage": "hammer_damage"
+ },
+ "dawnbreaker_fire_wreath": {
+  "damage": "swipe_damage"
+ },
+ "dawnbreaker_solar_guardian": {
+  "damage": "base_damage"
+ },
+ "dazzle_poison_touch": {
+  "damage": "damage"
+ },
+ "dazzle_shadow_wave": {
+  "damage": "damage"
+ },
+ "death_prophet_carrion_swarm": {
+  "damage": "damage"
+ },
+ "death_prophet_exorcism": {
+  "damage": "average_damage"
+ },
+ "death_prophet_spirit_siphon": {
+  "perSecond": "damage",
+  "duration": "haunt_duration"
+ },
+ "disruptor_thunder_strike": {
+  "damage": "strike_damage"
+ },
+ "doom_bringer_doom": {
+  "perSecond": "damage",
+  "duration": "duration"
+ },
+ "doom_bringer_infernal_blade": {
+  "damage": "burn_damage"
+ },
+ "doom_bringer_scorched_earth": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "dragon_knight_breathe_fire": {
+  "damage": "damage"
+ },
+ "dragon_knight_dragon_tail": {
+  "damage": "damage"
+ },
+ "dragon_knight_elder_dragon_form": {
+  "perSecond": "corrosive_damage_per_second",
+  "duration": "duration"
+ },
+ "drow_ranger_frost_arrows": {
+  "damage": "damage"
+ },
+ "earth_spirit_boulder_smash": {
+  "damage": "rock_damage"
+ },
+ "earth_spirit_geomagnetic_grip": {
+  "damage": "rock_damage"
+ },
+ "earth_spirit_magnetize": {
+  "perSecond": "damage_per_second",
+  "duration": "damage_duration"
+ },
+ "earth_spirit_rolling_boulder": {
+  "damage": "damage"
+ },
+ "earthshaker_echo_slam": {
+  "damage": "echo_slam_echo_damage"
+ },
+ "earthshaker_fissure": {
+  "damage": "fissure_damage"
+ },
+ "elder_titan_ancestral_spirit": {
+  "damage": "pass_damage"
+ },
+ "elder_titan_echo_stomp": {
+  "damage": "stomp_damage"
+ },
+ "ember_spirit_activate_fire_remnant": {
+  "damage": "damage"
+ },
+ "ember_spirit_fire_remnant": {
+  "damage": "damage"
+ },
+ "ember_spirit_flame_guard": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "ember_spirit_searing_chains": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "enchantress_enchant": {
+  "damage": "enchant_damage"
+ },
+ "enigma_black_hole": {
+  "damage": "damage"
+ },
+ "enigma_demonic_conversion": {
+  "damage": "eidelon_base_damage"
+ },
+ "enigma_malefice": {
+  "damage": "damage"
+ },
+ "enigma_midnight_pulse": {
+  "perSecond": "base_damage",
+  "duration": "duration"
+ },
+ "furion_force_of_nature": {
+  "damage": "treant_damage"
+ },
+ "furion_sprout": {
+  "damage": "sprout_damage"
+ },
+ "furion_wrath_of_nature": {
+  "damage": "damage"
+ },
+ "grimstroke_dark_artistry": {
+  "damage": "damage"
+ },
+ "grimstroke_ink_creature": {
+  "damage": "pop_damage"
+ },
+ "gyrocopter_call_down": {
+  "damage": "damage"
+ },
+ "gyrocopter_homing_missile": {
+  "damage": "hit_damage"
+ },
+ "gyrocopter_rocket_barrage": {
+  "damage": "rocket_damage"
+ },
+ "hoodwink_acorn_shot": {
+  "damage": "acorn_shot_damage"
+ },
+ "hoodwink_bushwhack": {
+  "damage": "total_damage"
+ },
+ "huskar_burning_spear": {
+  "perSecond": "burn_damage",
+  "duration": "duration"
+ },
+ "huskar_inner_fire": {
+  "damage": "damage"
+ },
+ "jakiro_dual_breath": {
+  "damage": "burn_damage"
+ },
+ "jakiro_ice_path": {
+  "damage": "damage"
+ },
+ "jakiro_liquid_fire": {
+  "damage": "damage"
+ },
+ "jakiro_liquid_ice": {
+  "damage": "damage"
+ },
+ "jakiro_macropyre": {
+  "damage": "damage"
+ },
+ "juggernaut_blade_fury": {
+  "perSecond": "blade_fury_damage",
+  "duration": "duration"
+ },
+ "keeper_of_the_light_blinding_light": {
+  "damage": "damage"
+ },
+ "keeper_of_the_light_illuminate": {
+  "damage": "total_damage"
+ },
+ "kez_echo_slash": {
+  "damage": "katana_echo_damage"
+ },
+ "kez_raptor_dance": {
+  "damage": "base_damage"
+ },
+ "kunkka_ghostship": {
+  "damage": "abilitydamage"
+ },
+ "kunkka_tidebringer": {
+  "damage": "cleave_damage"
+ },
+ "kunkka_torrent": {
+  "damage": "torrent_damage"
+ },
+ "largo_catchy_lick": {
+  "damage": "damage"
+ },
+ "legion_commander_duel": {
+  "damage": "reward_damage"
+ },
+ "legion_commander_overwhelming_odds": {
+  "damage": "damage"
+ },
+ "leshrac_diabolic_edict": {
+  "damage": "damage"
+ },
+ "leshrac_lightning_storm": {
+  "damage": "damage"
+ },
+ "leshrac_pulse_nova": {
+  "damage": "damage"
+ },
+ "leshrac_split_earth": {
+  "damage": "abilitydamage"
+ },
+ "lich_chain_frost": {
+  "damage": "damage"
+ },
+ "lich_frost_nova": {
+  "damage": "damage"
+ },
+ "lich_frost_shield": {
+  "damage": "damage"
+ },
+ "life_stealer_infest": {
+  "damage": "damage"
+ },
+ "lina_dragon_slave": {
+  "damage": "dragon_slave_damage"
+ },
+ "lina_laguna_blade": {
+  "damage": "damage"
+ },
+ "lina_light_strike_array": {
+  "damage": "light_strike_array_damage"
+ },
+ "lion_finger_of_death": {
+  "damage": "damage"
+ },
+ "lion_impale": {
+  "damage": "damage"
+ },
+ "lone_druid_entangle": {
+  "damage": "damage"
+ },
+ "lone_druid_spirit_bear": {
+  "damage": "backlash_damage"
+ },
+ "luna_lucent_beam": {
+  "damage": "beam_damage"
+ },
+ "luna_lunar_orbit": {
+  "damage": "rotating_glaives_collision_damage"
+ },
+ "lycan_summon_wolves": {
+  "damage": "wolf_damage"
+ },
+ "magnataur_reverse_polarity": {
+  "damage": "polarity_damage"
+ },
+ "magnataur_shockwave": {
+  "damage": "shock_damage"
+ },
+ "magnataur_skewer": {
+  "damage": "skewer_damage"
+ },
+ "marci_companion_run": {
+  "damage": "impact_damage"
+ },
+ "marci_grapple": {
+  "damage": "impact_damage"
+ },
+ "marci_unleash": {
+  "damage": "pulse_damage"
+ },
+ "mars_arena_of_blood": {
+  "damage": "spear_damage"
+ },
+ "mars_spear": {
+  "damage": "damage"
+ },
+ "medusa_gorgon_grasp": {
+  "damage": "damage"
+ },
+ "medusa_mystic_snake": {
+  "damage": "snake_damage"
+ },
+ "meepo_poof": {
+  "damage": "poof_damage"
+ },
+ "mirana_arrow": {
+  "damage": "abilitydamage"
+ },
+ "mirana_starfall": {
+  "damage": "damage"
+ },
+ "monkey_king_boundless_strike": {
+  "damage": "strike_flat_damage"
+ },
+ "monkey_king_primal_spring": {
+  "damage": "impact_damage"
+ },
+ "morphling_adaptive_strike_agi": {
+  "damage": "damage_base"
+ },
+ "morphling_waveform": {
+  "damage": "abilitydamage"
+ },
+ "muerta_dead_shot": {
+  "damage": "damage"
+ },
+ "muerta_spectral_slug": {
+  "damage": "damage"
+ },
+ "muerta_the_calling": {
+  "damage": "damage"
+ },
+ "necrolyte_death_pulse": {
+  "damage": "abilitydamage"
+ },
+ "nevermore_requiem": {
+  "damage": "abilitydamage"
+ },
+ "nevermore_shadowraze1": {
+  "damage": "shadowraze_damage"
+ },
+ "nevermore_shadowraze2": {
+  "damage": "shadowraze_damage"
+ },
+ "nevermore_shadowraze3": {
+  "damage": "shadowraze_damage"
+ },
+ "night_stalker_void": {
+  "damage": "damage"
+ },
+ "nyx_assassin_impale": {
+  "damage": "impale_damage"
+ },
+ "obsidian_destroyer_astral_imprisonment": {
+  "damage": "damage"
+ },
+ "obsidian_destroyer_objurgation": {
+  "damage": "all_damage"
+ },
+ "obsidian_destroyer_sanity_eclipse": {
+  "damage": "base_damage"
+ },
+ "ogre_magi_fireblast": {
+  "damage": "fireblast_damage"
+ },
+ "ogre_magi_ignite": {
+  "perSecond": "burn_damage",
+  "duration": "duration"
+ },
+ "omniknight_hammer_of_purity": {
+  "damage": "base_damage"
+ },
+ "oracle_fortunes_end": {
+  "damage": "damage"
+ },
+ "oracle_purifying_flames": {
+  "damage": "damage"
+ },
+ "oracle_rain_of_destiny": {
+  "perSecond": "damage",
+  "duration": "duration"
+ },
+ "pangolier_gyroshell": {
+  "damage": "abilitydamage"
+ },
+ "pangolier_shield_crash": {
+  "damage": "damage"
+ },
+ "pangolier_swashbuckle": {
+  "damage": "damage"
+ },
+ "phantom_assassin_stifling_dagger": {
+  "damage": "base_damage"
+ },
+ "phantom_lancer_spirit_lance": {
+  "damage": "lance_damage"
+ },
+ "phoenix_fire_spirits": {
+  "perSecond": "damage_per_second",
+  "duration": "duration"
+ },
+ "phoenix_icarus_dive": {
+  "perSecond": "damage_per_second",
+  "duration": "burn_duration"
+ },
+ "phoenix_sun_ray": {
+  "damage": "base_damage"
+ },
+ "primal_beast_onslaught": {
+  "damage": "knockback_damage"
+ },
+ "primal_beast_pulverize": {
+  "damage": "damage"
+ },
+ "primal_beast_trample": {
+  "damage": "base_damage"
+ },
+ "primal_beast_uproar": {
+  "damage": "damage_limit"
+ },
+ "puck_dream_coil": {
+  "damage": "coil_initial_damage"
+ },
+ "puck_illusory_orb": {
+  "damage": "damage"
+ },
+ "puck_waning_rift": {
+  "damage": "damage"
+ },
+ "pudge_dismember": {
+  "damage": "dismember_damage"
+ },
+ "pudge_meat_hook": {
+  "damage": "damage"
+ },
+ "pudge_rot": {
+  "damage": "rot_damage"
+ },
+ "pugna_nether_blast": {
+  "damage": "blast_damage"
+ },
+ "pugna_nether_ward": {
+  "damage": "base_damage"
+ },
+ "queenofpain_scream_of_pain": {
+  "damage": "damage"
+ },
+ "queenofpain_shadow_strike": {
+  "damage": "strike_damage"
+ },
+ "queenofpain_sonic_wave": {
+  "damage": "damage"
+ },
+ "rattletrap_battery_assault": {
+  "damage": "damage"
+ },
+ "rattletrap_hookshot": {
+  "damage": "damage"
+ },
+ "rattletrap_power_cogs": {
+  "damage": "damage"
+ },
+ "rattletrap_rocket_flare": {
+  "damage": "damage"
+ },
+ "razor_eye_of_the_storm": {
+  "damage": "damage"
+ },
+ "ringmaster_impalement": {
+  "damage": "damage_impact"
+ },
+ "ringmaster_wheel": {
+  "damage": "aura_damage"
+ },
+ "rubick_fade_bolt": {
+  "damage": "damage"
+ },
+ "sandking_burrowstrike": {
+  "damage": "abilitydamage"
+ },
+ "sandking_epicenter": {
+  "damage": "epicenter_damage"
+ },
+ "sandking_sand_storm": {
+  "perSecond": "sand_storm_damage",
+  "duration": "abilityduration"
+ },
+ "shadow_demon_demonic_cleanse": {
+  "damage": "purge_damage"
+ },
+ "shadow_demon_demonic_purge": {
+  "damage": "purge_damage"
+ },
+ "shadow_demon_shadow_poison": {
+  "damage": "stack_damage"
+ },
+ "shadow_shaman_ether_shock": {
+  "damage": "damage"
+ },
+ "shadow_shaman_shackles": {
+  "damage": "total_damage"
+ },
+ "shadow_shaman_urnaconda": {
+  "damage": "impact_damage"
+ },
+ "shredder_chakram": {
+  "damage": "pass_damage"
+ },
+ "shredder_timber_chain": {
+  "damage": "damage"
+ },
+ "shredder_whirling_death": {
+  "damage": "whirling_damage"
+ },
+ "silencer_curse_of_the_silent": {
+  "damage": "damage"
+ },
+ "silencer_last_word": {
+  "damage": "damage"
+ },
+ "skeleton_king_bone_guard": {
+  "damage": "talent_skeleton_damage"
+ },
+ "skeleton_king_hellfire_blast": {
+  "damage": "damage"
+ },
+ "skywrath_mage_arcane_bolt": {
+  "damage": "bolt_damage"
+ },
+ "skywrath_mage_concussive_shot": {
+  "damage": "damage"
+ },
+ "skywrath_mage_mystic_flare": {
+  "damage": "damage"
+ },
+ "slardar_slithereen_crush": {
+  "damage": "crush_damage"
+ },
+ "slark_dark_pact": {
+  "damage": "total_damage"
+ },
+ "snapfire_firesnap_cookie": {
+  "damage": "impact_damage"
+ },
+ "snapfire_lil_shredder": {
+  "damage": "damage"
+ },
+ "snapfire_mortimer_kisses": {
+  "damage": "burn_damage"
+ },
+ "snapfire_scatterblast": {
+  "damage": "damage"
+ },
+ "sniper_assassinate": {
+  "damage": "damage"
+ },
+ "sniper_concussive_grenade": {
+  "damage": "damage"
+ },
+ "sniper_shrapnel": {
+  "damage": "shrapnel_damage"
+ },
+ "spectre_spectral_dagger": {
+  "damage": "damage"
+ },
+ "spirit_breaker_nether_strike": {
+  "damage": "damage"
+ },
+ "storm_spirit_ball_lightning": {
+  "damage": "abilitydamage"
+ },
+ "storm_spirit_static_remnant": {
+  "damage": "static_remnant_damage"
+ },
+ "sven_gods_strength": {
+  "damage": "gods_strength_damage"
+ },
+ "sven_storm_bolt": {
+  "damage": "abilitydamage"
+ },
+ "techies_land_mines": {
+  "damage": "damage"
+ },
+ "techies_reactive_tazer": {
+  "damage": "damage"
+ },
+ "techies_sticky_bomb": {
+  "damage": "damage"
+ },
+ "techies_suicide": {
+  "damage": "damage"
+ },
+ "templar_assassin_psionic_trap": {
+  "damage": "extra_damage"
+ },
+ "terrorblade_terror_wave": {
+  "damage": "damage"
+ },
+ "tidehunter_gush": {
+  "damage": "gush_damage"
+ },
+ "tidehunter_kraken_shell": {
+  "damage": "damage_cleanse"
+ },
+ "tidehunter_ravage": {
+  "damage": "abilitydamage"
+ },
+ "tinker_deploy_turrets": {
+  "damage": "drop_damage"
+ },
+ "tinker_laser": {
+  "damage": "laser_damage"
+ },
+ "tinker_march_of_the_machines": {
+  "damage": "damage"
+ },
+ "tiny_avalanche": {
+  "damage": "avalanche_damage"
+ },
+ "tiny_toss": {
+  "damage": "toss_damage"
+ },
+ "treant_leech_seed": {
+  "damage": "leech_damage"
+ },
+ "treant_overgrowth": {
+  "damage": "damage"
+ },
+ "troll_warlord_whirling_axes_melee": {
+  "damage": "damage"
+ },
+ "troll_warlord_whirling_axes_ranged": {
+  "damage": "axe_damage"
+ },
+ "tusk_snowball": {
+  "damage": "snowball_damage"
+ },
+ "undying_bite": {
+  "damage": "damage"
+ },
+ "undying_decay": {
+  "damage": "decay_damage"
+ },
+ "ursa_earthshock": {
+  "damage": "abilitydamage"
+ },
+ "vengefulspirit_magic_missile": {
+  "damage": "magic_missile_damage"
+ },
+ "vengefulspirit_nether_swap": {
+  "damage": "damage"
+ },
+ "vengefulspirit_wave_of_terror": {
+  "damage": "damage"
+ },
+ "venomancer_noxious_plague": {
+  "damage": "impact_damage"
+ },
+ "venomancer_plague_ward": {
+  "damage": "ward_base_damage"
+ },
+ "venomancer_snakebite": {
+  "perSecond": "tick_damage",
+  "duration": "duration"
+ },
+ "venomancer_venomous_gale": {
+  "damage": "strike_damage"
+ },
+ "viper_poison_attack": {
+  "damage": "damage"
+ },
+ "viper_viper_strike": {
+  "damage": "damage"
+ },
+ "visage_soul_assumption": {
+  "damage": "soul_base_damage"
+ },
+ "visage_stone_form_self_cast": {
+  "damage": "stun_damage"
+ },
+ "visage_summon_familiars_stone_form": {
+  "damage": "stun_damage"
+ },
+ "void_spirit_aether_remnant": {
+  "damage": "impact_damage"
+ },
+ "void_spirit_astral_step": {
+  "damage": "pop_damage"
+ },
+ "void_spirit_dissimilate": {
+  "damage": "abilitydamage"
+ },
+ "void_spirit_resonant_pulse": {
+  "damage": "damage"
+ },
+ "warlock_shadow_word": {
+  "perSecond": "damage",
+  "duration": "duration"
+ },
+ "warlock_upheaval": {
+  "damage": "damage_per_second"
+ },
+ "weaver_shukuchi": {
+  "damage": "damage"
+ },
+ "weaver_the_swarm": {
+  "damage": "damage"
+ },
+ "windrunner_powershot": {
+  "damage": "powershot_damage"
+ },
+ "winter_wyvern_splinter_blast": {
+  "damage": "damage"
+ },
+ "wisp_spirits": {
+  "damage": "hero_damage"
+ },
+ "witch_doctor_death_ward": {
+  "damage": "damage"
+ },
+ "witch_doctor_paralyzing_cask": {
+  "damage": "base_damage"
+ },
+ "zuus_arc_lightning": {
+  "damage": "arc_damage"
+ },
+ "zuus_heavenly_jump": {
+  "damage": "damage"
+ },
+ "zuus_lightning_bolt": {
+  "damage": "damage"
+ },
+ "zuus_thundergods_wrath": {
+  "damage": "damage"
+ }
+}

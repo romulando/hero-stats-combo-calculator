@@ -82,7 +82,7 @@ const findKey = (o: KV, key: string): KV | undefined => {
 /* ------------------------------ extração ------------------------------ */
 // Campo do app → chave no jogo. Só os campos já comparados com o app.
 const HERO_FIELDS: Record<string, string> = {
-  base_health: "StatusHealth", base_mana: "StatusMana",
+  base_health: "StatusHealth", base_mana: "StatusMana", projectile_speed: "ProjectileSpeed",
   base_str: "AttributeBaseStrength", str_gain: "AttributeStrengthGain",
   base_agi: "AttributeBaseAgility", agi_gain: "AttributeAgilityGain",
   base_int: "AttributeBaseIntelligence", int_gain: "AttributeIntelligenceGain",
@@ -92,18 +92,34 @@ const HERO_FIELDS: Record<string, string> = {
   base_health_regen: "StatusHealthRegen", base_mana_regen: "StatusManaRegen",
 };
 
-/** "75 85 95" → [75, 85, 95]; vazio se não for número ou se for tudo zero. */
+/** "75 85 95" → [75, 85, 95]; vazio se não houver número. Aceita "chave" "1 2" ou "chave" { "value" "1 2" }. */
 function numbers(v: string | KV | undefined): number[] {
   const raw = typeof v === "object" ? v.value : v;
   if (typeof raw !== "string" || !raw.trim()) return [];
   const list = raw.trim().split(/\s+/).map(Number);
-  return list.every(Number.isFinite) && list.some((n) => n > 0) ? list : [];
+  return list.every(Number.isFinite) ? list : [];
+}
+const positive = (list: number[]) => (list.some((n) => n > 0) ? list : []);
+
+const DAMAGE_TYPES: Record<string, string> = {
+  DAMAGE_TYPE_MAGICAL: "magical", DAMAGE_TYPE_PHYSICAL: "physical", DAMAGE_TYPE_PURE: "pure",
+};
+/** Campos no topo da habilidade que também são valores (nomes em minúsculas, como no dotaconstants). */
+const TOP_VALUES = ["AbilityDamage", "AbilityDuration", "AbilityChannelTime", "AbilityCastRange", "AbilityCastPoint"];
+
+interface GameAbility {
+  values?: Record<string, number[]>;
+  manaCostByLevel?: number[];
+  cooldownByLevel?: number[];
+  castPoint?: number;
+  castRangeByLevel?: number[];
+  damageType?: string;
 }
 
 const heroDir = "scripts/npc/heroes/";
 const defaults = asKV(asKV(parseKV(read(`${heroDir}npc_dota_hero_base.txt`)).DOTAHeroes).npc_dota_hero_base);
 const heroes: Record<string, Record<string, number>> = {};
-const abilities: Record<string, { manaCostByLevel?: number[]; cooldownByLevel?: number[]; castPoint?: number }> = {};
+const abilities: Record<string, GameAbility> = {};
 
 for (const file of [...files.keys()].filter((f) => /^scripts\/npc\/heroes\/npc_dota_hero_\w+\.txt$/.test(f))) {
   const unit = path.basename(file, ".txt");
@@ -123,13 +139,25 @@ for (const file of [...files.keys()].filter((f) => /^scripts\/npc\/heroes\/npc_d
     const d = asKV(def);
     const values = asKV(d.AbilityValues);
     const get = (k: string) => numbers(d[k] ?? values[k]);
-    const mana = get("AbilityManaCost");
-    const cooldown = get("AbilityCooldown");
+
+    const all: Record<string, number[]> = {};
+    for (const [k, v] of Object.entries(values)) if (numbers(v).length) all[k.toLowerCase()] = numbers(v);
+    for (const k of TOP_VALUES) if (get(k).length) all[k.toLowerCase()] = get(k);
+
+    // Mana, cooldown e alcance zerados costumam significar "outro mecanismo" (cargas etc.): ficam com a reserva.
+    const mana = positive(get("AbilityManaCost"));
+    const cooldown = positive(get("AbilityCooldown"));
+    // Valores enormes (999999) significam "global/sem limite" e não servem como alcance.
+    const castRange = positive(get("AbilityCastRange")).filter((r) => r < 20000);
     const castPoint = get("AbilityCastPoint")[0];
-    const entry = {
+    const damageType = typeof d.AbilityUnitDamageType === "string" ? DAMAGE_TYPES[d.AbilityUnitDamageType] : undefined;
+    const entry: GameAbility = {
+      ...(Object.keys(all).length && { values: all }),
       ...(mana.length && { manaCostByLevel: mana }),
       ...(cooldown.length && { cooldownByLevel: cooldown }),
       ...(castPoint !== undefined && { castPoint }),
+      ...(castRange.length && { castRangeByLevel: castRange }),
+      ...(damageType && { damageType }),
     };
     if (Object.keys(entry).length) abilities[key] = entry;
   }

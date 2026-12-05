@@ -158,12 +158,12 @@ export interface AbilityDef {
   /** Valores crus por nível (para fórmulas). */
   attribs: Record<string, number[]>;
   /** Origem do valor de dano: mapeado à mão, Liquipedia, inferido do dotaconstants ou sem dano. */
-  damageSource: "mapped" | "liquipedia" | "auto" | "none";
+  damageSource: "mapped" | "jogo" | "liquipedia" | "auto" | "none";
   /** Atributos da Liquipedia ({{Spellcard}} traitN/valueN), ex.: { "Damage": [65,125,185,245] }. */
   lqTraits?: Record<string, number[]>;
   /** Campos que vieram da Liquipedia (mana, cooldown, dano, cast point, alcance). */
   fromLiquipedia?: string[];
-  /** Campos corrigidos pelos arquivos do jogo (VPK). */
+  /** Campos que vieram dos arquivos do jogo (VPK). */
   fromGame?: string[];
   /** Indica se cast point / backswing são estimados (não vêm dos dados). */
   backswingEstimated: boolean;

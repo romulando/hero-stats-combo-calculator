@@ -443,14 +443,18 @@ export function applyOverrides(base: AbilityDef): AbilityDef {
   const castBackswing = useManualBackswing ? patch.castBackswing! : base.castBackswing;
   const animationSource: AbilityDef["animationSource"] = useManualBackswing ? "manual" : base.animationSource;
 
+  // O jogo manda: ajuste manual de cast point e tipo de dano só vale quando o VPK não tem o campo.
+  const gameHas = (label: string) => base.fromGame?.includes(label);
+
   return {
     ...base,
     ...patch,
+    ...(gameHas("cast point") && { castPoint: base.castPoint }),
     attribs,
     castBackswing,
     animationSource,
     backswingEstimated: animationSource !== "liquipedia",
-    damageType: patch.damageType ?? base.damageType ?? (patch.compute ? "magical" : null),
+    damageType: (gameHas("tipo de dano") ? base.damageType : patch.damageType) ?? base.damageType ?? (patch.compute ? "magical" : null),
     damageSource:
       patch.damageSource ?? (hasMappedDamage ? "mapped" : base.damageSource === "auto" ? "mapped" : base.damageSource),
     note: patch.note ?? base.note,

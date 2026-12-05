@@ -66,7 +66,7 @@ export function AbilityPalette({
                   {!!ab.fromGame?.length && (
                     <span
                       className="shrink-0 rounded bg-dota-gold/15 px-1 text-[9px] font-semibold uppercase tracking-wider text-dota-gold"
-                      title={`Corrigido pelos arquivos do jogo: ${ab.fromGame.join(", ")}.`}
+                      title={`Dos arquivos do jogo: ${ab.fromGame.join(", ")}.`}
                     >
                       Jogo
                     </span>

@@ -164,11 +164,23 @@ Para cada etapa, em ordem, com `t` = instante em que a ação começa:
 
 ## Prioridade das fontes de dados
 
-**Arquivos do jogo instalado (VPK) vencem** nos status base do herói (incluindo HP e mana base) e em mana, cooldown e cast
-point das habilidades ativas (quando diferem; selo **Jogo** no card). Ficam em `src/data/vpk/*.json`, gerados por
-`npm run extract:vpk` (`scripts/extract-vpk.ts`, somente leitura; `DOTA_DIR` se o jogo estiver em outra pasta).
-⚠️ Não atualizam sozinhos: **rode o comando depois de cada patch**, senão o valor antigo continua vencendo a Liquipedia.
-O VPK não trouxe backswing nem conversões de atributo nos textos lidos. A tabela abaixo vale para o resto.
+**Regra: o jogo manda; o que ele não tiver vem da Liquipedia** (e por último OpenDota/dotaconstants).
+
+| Do jogo (`src/data/vpk/*.json`) | Continua na Liquipedia |
+|---|---|
+| Status base do herói (incluindo HP/mana e velocidade do projétil) | Backswing de ataque e de magia |
+| Mana, cooldown, cast point, alcance e tipo de dano das habilidades | Conversões de atributo (20 HP/STR etc.) |
+| Atributos das habilidades que o app já conhece (`c.attr`) | Dano das habilidades sem mapeamento |
+| Dano das habilidades listadas em `src/data/vpkDamageKeys.json` | Lista de habilidades, nomes e ícones (OpenDota/dotaconstants) |
+
+- Gerar: `npm run extract:vpk` (`scripts/extract-vpk.ts`, somente leitura; `DOTA_DIR` se o jogo estiver em outra pasta).
+  ⚠️ Não atualiza sozinho: **rode depois de cada patch**, senão o valor antigo continua vencendo a Liquipedia.
+- `vpkDamageKeys.json` diz qual campo do jogo é o dano (`damage`) ou o dano no tempo (`perSecond` × `duration`).
+  Habilidade nova: acrescente à mão. Pendentes de conferência no jogo: `ancient_apparition_ice_blast`,
+  `witch_doctor_maledict`, `snapfire_spit_creep`, `omniknight_purification`, `tusk_ice_shards`.
+- `AbilityDef.fromGame` lista os campos vindos do jogo (selo **Jogo**). Ajuste manual de cast point/tipo em
+  `abilitiesData.ts` só vale quando o jogo não tem o campo.
+- O VPK não trouxe backswing nem conversões de atributo nos textos lidos. A tabela abaixo mostra as reservas.
 
 | Dado | 1ª fonte | 2ª fonte | Reserva |
 |---|---|---|---|
