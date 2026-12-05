@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { Hero, HeroLevelStats } from "@/types/dota";
-import { computeProgression, DOTA_CONSTANTS } from "@/lib/dotaMath";
+import { computeProgression, DOTA_CONSTANTS, wholeAttribute } from "@/lib/dotaMath";
 import { ATTR_COLOR, ATTR_LABEL, fmt } from "@/lib/format";
 import { MAPPED_HEROES } from "@/data/abilitiesData";
 import { AttrIcon, HeroPortrait } from "./ui";
@@ -126,7 +126,7 @@ export function AttributeCards({ hero, stats }: { hero: Hero; stats: HeroLevelSt
             </div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-3xl font-bold tabular-nums" style={{ color: ATTR_COLOR[it.key] }}>
-                {fmt(it.value, 0)}
+                {fmt(wholeAttribute(it.value))}
               </span>
               <span className="text-sm font-semibold text-bone/80">+{fmt(it.gain, 1)}/nv</span>
             </div>
@@ -199,9 +199,9 @@ export function StatsGrid({ hero, stats }: { hero: Hero; stats: HeroLevelStats }
 }
 
 const COLUMNS: { key: keyof HeroLevelStats; label: string; digits: number }[] = [
-  { key: "str", label: "STR", digits: 1 },
-  { key: "agi", label: "AGI", digits: 1 },
-  { key: "int", label: "INT", digits: 1 },
+  { key: "str", label: "STR", digits: 0 },
+  { key: "agi", label: "AGI", digits: 0 },
+  { key: "int", label: "INT", digits: 0 },
   { key: "hp", label: "HP", digits: 0 },
   { key: "hpRegen", label: "Regen HP", digits: 2 },
   { key: "mana", label: "Mana", digits: 0 },
@@ -249,7 +249,7 @@ export function ProgressionTable({ hero, level, onSelect }: { hero: Hero; level:
                   <td className="px-3 py-1.5 text-left font-semibold text-bone">{r.level === 0 ? "Base" : r.level}</td>
                   {COLUMNS.map((c) => (
                     <td key={c.key} className="px-2 py-1.5">
-                      {fmt(r[c.key] as number, c.digits)}
+                      {fmt(["str", "agi", "int"].includes(c.key) ? wholeAttribute(r[c.key] as number) : (r[c.key] as number), c.digits)}
                     </td>
                   ))}
                 </tr>

@@ -64,18 +64,23 @@ export const levelMultiplier = (level: number) => Math.max(0, level - 1);
 /**
  * Atributos no nível L.
  * STR(L) = base_str + str_gain × max(0, L − 1)  (idem AGI / INT)
- * Só a parte inteira vale, como no jogo: SF Lv 2 tem 19 + 2,7 = 21,7 STR → 21 → 620 de HP.
+ * Retorna o valor com decimal; para HP, mana e exibição use wholeAttribute().
  */
 export function attributesAtLevel(hero: Hero, level: number) {
   const m = levelMultiplier(level);
-  // A folga evita que um total exato caia um ponto por erro de ponto flutuante (45,9999… → 46).
-  const whole = (base: number, gain: number) => Math.floor(base + gain * m + 1e-6);
   return {
-    str: whole(hero.base_str, hero.str_gain),
-    agi: whole(hero.base_agi, hero.agi_gain),
-    int: whole(hero.base_int, hero.int_gain),
+    str: hero.base_str + hero.str_gain * m,
+    agi: hero.base_agi + hero.agi_gain * m,
+    int: hero.base_int + hero.int_gain * m,
   };
 }
+
+/**
+ * Parte inteira do atributo: é o que o jogo mostra e o que conta para HP (SF Lv 2: 21,7 STR → 21 → 620 HP).
+ * Armadura e attack speed usam o valor com decimal (SF: 1,24s no Lv 2).
+ * A folga evita que um total exato caia um ponto por erro de ponto flutuante (45,9999… → 46).
+ */
+export const wholeAttribute = (value: number) => Math.floor(value + 1e-6);
 
 /** Dano de ataque somado pelo atributo primário. */
 export function primaryAttributeDamage(hero: Hero, attrs: { str: number; agi: number; int: number }) {
@@ -113,9 +118,9 @@ export function computeHeroStats(hero: Hero, level: number, bonusAttackSpeed = 0
   const raw = L === 0;
   const C = DOTA_CONSTANTS;
 
-  const hp = hero.base_health + (raw ? 0 : C.HP_PER_STR * attrs.str);
+  const hp = hero.base_health + (raw ? 0 : C.HP_PER_STR * wholeAttribute(attrs.str));
   const hpRegen = hero.base_health_regen + (raw ? 0 : C.HP_REGEN_PER_STR * attrs.str);
-  const mana = hero.base_mana + (raw ? 0 : C.MANA_PER_INT * attrs.int);
+  const mana = hero.base_mana + (raw ? 0 : C.MANA_PER_INT * wholeAttribute(attrs.int));
   const manaRegen = hero.base_mana_regen + (raw ? 0 : C.MANA_REGEN_PER_INT * attrs.int);
   const armor = hero.base_armor + (raw ? 0 : C.ARMOR_PER_AGI * attrs.agi);
 
