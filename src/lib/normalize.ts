@@ -12,19 +12,15 @@ import vpkHeroes from "@/data/vpk/heroes.json";
 import vpkAbilities from "@/data/vpk/abilities.json";
 // Qual valor do jogo é o dano de cada habilidade (conferido um a um contra os dados anteriores).
 import vpkDamageKeys from "@/data/vpkDamageKeys.json";
+import type { GameAbility, VpkData } from "./vpk";
 
 export { STEAM_CDN };
 
-const VPK_HEROES = vpkHeroes.heroes as Record<string, Record<string, number>>;
-interface GameAbility {
-  values?: Record<string, number[]>;
-  manaCostByLevel?: number[];
-  cooldownByLevel?: number[];
-  castPoint?: number;
-  castRangeByLevel?: number[];
-  damageType?: string;
-}
-const VPK_ABILITIES = vpkAbilities.abilities as unknown as Record<string, GameAbility>;
+/** Reserva do repositório; a rota passa a leitura mais recente do jogo. */
+const RESERVE_GAME = { heroes: vpkHeroes.heroes, abilities: vpkAbilities.abilities } as unknown as Pick<
+  VpkData,
+  "heroes" | "abilities"
+>;
 const DAMAGE_KEYS = vpkDamageKeys as Record<string, { damage?: string; perSecond?: string; duration?: string }>;
 
 /** Dano total pelo jogo: o valor direto, ou por segundo × duração. */
@@ -73,6 +69,13 @@ export interface RawAbility {
 /** Ability serializável (sem funções) que trafega na API. */
 export type SerializableAbility = Omit<AbilityDef, "compute">;
 
+export interface GameInfo {
+  origin: "lido" | "reserva";
+  gameFilesDate: string;
+  readAt: string;
+  error?: string;
+}
+
 export interface DotaDataPayload {
   /** Versão do formato (PAYLOAD_SCHEMA): caches com outra versão são descartados. */
   schema: number;
@@ -86,6 +89,8 @@ export interface DotaDataPayload {
   constants: Record<string, number>;
   /** Quando os dados da Liquipedia foram buscados. */
   liquipediaFetchedAt: string;
+  /** Leitura do Dota instalado (acrescentado pela rota). */
+  game?: GameInfo;
 }
 
 /* ------------------------------ helpers ------------------------------- */
@@ -107,10 +112,10 @@ const ATTRS: PrimaryAttr[] = ["str", "agi", "int", "all"];
 
 /* ------------------------------- heróis ------------------------------- */
 
-export function normalizeHero(raw: RawHero, lq?: LiquipediaHero): Hero {
+export function normalizeHero(raw: RawHero, lq?: LiquipediaHero, gameStats?: Record<string, number>): Hero {
   const shortName = raw.name.replace("npc_dota_hero_", "");
   const lqNum = (field: string) => (typeof lq?.[field] === "number" ? (lq[field] as number) : undefined);
-  const game = VPK_HEROES[shortName];
+  const game = gameStats ?? RESERVE_GAME.heroes[shortName];
   /** Jogo (VPK) primeiro, depois Liquipedia; sem o campo, usa o OpenDota. */
   const stat = (field: string, fallback = 0) => game?.[field] ?? lqNum(field) ?? num(raw[field], fallback);
   // No OpenDota, `base_attack_time` guarda o attack speed base (100), não o BAT.
@@ -232,7 +237,13 @@ function inferDelay(attribs: Record<string, number[]>) {
   return v && v > 0 && v < 10 ? v : undefined;
 }
 
-export function normalizeAbility(key: string, raw: RawAbility, lq?: LiquipediaAbility): SerializableAbility {
+export function normalizeAbility(
+  key: string,
+  raw: RawAbility,
+  lq?: LiquipediaAbility,
+  /** `null`: ignora os dados do jogo (usado no relatório da Liquipedia). */
+  gameData: GameAbility | null = RESERVE_GAME.abilities[key] ?? null,
+): SerializableAbility {
   const behaviors = Array.isArray(raw.behavior) ? raw.behavior : raw.behavior ? [raw.behavior] : [];
   const attribs: Record<string, number[]> = {};
   for (const a of raw.attrib ?? []) {
@@ -242,7 +253,7 @@ export function normalizeAbility(key: string, raw: RawAbility, lq?: LiquipediaAb
 
   // Jogo (VPK) primeiro, depois Liquipedia, depois dotaconstants.
   // `fromGame` e `fromLiquipedia` listam o que veio de cada um (mostrado na UI).
-  const game = VPK_ABILITIES[key];
+  const game = gameData ?? undefined;
   const fromGame: string[] = [];
   const fromLiquipedia: string[] = [];
   // Nº de níveis pelos dados do jogo: a Liquipedia às vezes acrescenta o valor com Aghanim (ex.: 100/105/110/115/115).
@@ -335,9 +346,13 @@ export function buildPayload(
   rawHeroAbilities: Record<string, string[] | { abilities?: string[] }>,
   source: DotaDataPayload["source"],
   lq: LiquipediaData,
+  game: Pick<VpkData, "heroes" | "abilities"> = RESERVE_GAME,
 ): DotaDataPayload {
   const heroes = rawHeroes
-    .map((raw) => normalizeHero(raw, lq.heroes[raw.name.replace("npc_dota_hero_", "")]))
+    .map((raw) => {
+      const shortName = raw.name.replace("npc_dota_hero_", "");
+      return normalizeHero(raw, lq.heroes[shortName], game.heroes[shortName]);
+    })
     .sort((a, b) => a.localized_name.localeCompare(b.localized_name));
 
   const abilities: Record<string, SerializableAbility> = {};
@@ -348,7 +363,7 @@ export function buildPayload(
       (a) => a && a !== "generic_hidden" && rawAbilities[a],
     );
     heroAbilities[hero.shortName] = list;
-    for (const key of list) abilities[key] ??= normalizeAbility(key, rawAbilities[key], lq.abilities[key]);
+    for (const key of list) abilities[key] ??= normalizeAbility(key, rawAbilities[key], lq.abilities[key], game.abilities[key] ?? null);
   }
 
   return {

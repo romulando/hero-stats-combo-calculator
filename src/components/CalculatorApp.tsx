@@ -25,7 +25,7 @@ interface UiState {
 const DEFAULT_UI: UiState = { hero: DEFAULT_HERO, level: 12, souls: 0, cancelBackswing: true, target: DEFAULT_TARGET, combos: {} };
 
 export function CalculatorApp() {
-  const { data, loading, error, reload } = useDotaData();
+  const { data, loading, error, reload, readGame } = useDotaData();
   const [ui, setUi] = useState<UiState>(DEFAULT_UI);
   const [restored, setRestored] = useState(false);
 
@@ -108,6 +108,21 @@ export function CalculatorApp() {
         {data && (
           <div className="flex items-center gap-3 text-xs text-fog">
             <span className="flex items-center gap-1.5">
+              {data.game && (
+                <>
+                  <span
+                    className={data.game.error || data.game.origin === "reserva" ? "text-amber-400" : "text-dota-gold"}
+                    title={data.game.error ?? `Arquivos do Dota de ${new Date(data.game.gameFilesDate).toLocaleString("pt-BR")}`}
+                  >
+                    {data.game.error
+                      ? "Jogo não lido, usando dados salvos"
+                      : data.game.origin === "reserva"
+                        ? "Jogo: dados salvos"
+                        : `Jogo · ${new Date(data.game.readAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}`}
+                  </span>
+                  <span className="text-ink-500">|</span>
+                </>
+              )}
               <span className={`h-2 w-2 rounded-full ${data.source === "snapshot" ? "bg-amber-400" : "bg-agi"}`} />
               <span title="Liquipedia: fonte principal (status, habilidades, constantes); atualiza sozinha a cada 24h">
                 Liquipedia · {new Date(data.liquipediaFetchedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
@@ -120,8 +135,17 @@ export function CalculatorApp() {
             </span>
             <button
               type="button"
+              onClick={readGame}
+              title="Procura o Dota instalado e lê os dados de novo (somente leitura)"
+              className="rounded px-2 py-1 text-dota-gold ring-1 ring-dota-gold/40 hover:bg-dota-gold/15 disabled:opacity-50"
+              disabled={loading}
+            >
+              Ler dados do jogo
+            </button>
+            <button
+              type="button"
               onClick={reload}
-              title="Busca de novo OpenDota e Liquipedia (a Liquipedia no máximo 1x a cada 10 min)"
+              title="Busca de novo jogo, OpenDota e Liquipedia (a Liquipedia no máximo 1x a cada 10 min)"
               className="rounded px-2 py-1 text-mist ring-1 ring-ink-600 hover:text-bone disabled:opacity-50"
               disabled={loading}
             >

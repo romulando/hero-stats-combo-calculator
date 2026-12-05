@@ -2,7 +2,7 @@
 // Carrega /api/dota uma única vez, guarda em localStorage e aplica os ajustes finos.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AbilityDef, Hero } from "@/types/dota";
-import type { DotaDataPayload } from "@/lib/normalize";
+import type { DotaDataPayload, GameInfo } from "@/lib/normalize";
 import { applyOverrides } from "@/data/abilitiesData";
 import { PAYLOAD_SCHEMA } from "@/lib/payloadSchema";
 import { applyDotaConstants } from "@/lib/dotaMath";
@@ -46,6 +46,7 @@ export interface DotaData {
   source: DotaDataPayload["source"] | "cache";
   fetchedAt: string;
   liquipediaFetchedAt: string;
+  game?: GameInfo;
 }
 
 export function useDotaData() {
@@ -54,10 +55,11 @@ export function useDotaData() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async (force = false) => {
+  const load = useCallback(async (mode: "normal" | "tudo" | "jogo" = "normal") => {
     setLoading(true);
     setError(null);
     // Com cache local: mostra na hora e revalida em segundo plano (pega atualizações da Liquipedia sem esperar 12h).
+    const force = mode !== "normal";
     const cached = force ? null : readCache();
     if (cached) {
       setPayload(cached);
@@ -65,11 +67,16 @@ export function useDotaData() {
       setLoading(false);
     }
     try {
-      const res = await fetch(force ? "/api/dota?refresh=1" : "/api/dota", { cache: "no-store" });
+      const url = mode === "tudo" ? "/api/dota?refresh=1" : mode === "jogo" ? "/api/dota?game=1" : "/api/dota";
+      const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as DotaDataPayload;
       const changed =
-        !cached || cached.liquipediaFetchedAt !== data.liquipediaFetchedAt || cached.source !== data.source || force;
+        !cached ||
+        cached.liquipediaFetchedAt !== data.liquipediaFetchedAt ||
+        cached.game?.readAt !== data.game?.readAt ||
+        cached.source !== data.source ||
+        force;
       if (changed) {
         setPayload(data);
         setFromCache(false);
@@ -98,8 +105,9 @@ export function useDotaData() {
       source: fromCache ? "cache" : payload.source,
       fetchedAt: payload.fetchedAt,
       liquipediaFetchedAt: payload.liquipediaFetchedAt,
+      game: payload.game,
     };
   }, [payload, fromCache]);
 
-  return { data, loading, error, reload: () => load(true) };
+  return { data, loading, error, reload: () => load("tudo"), readGame: () => load("jogo") };
 }

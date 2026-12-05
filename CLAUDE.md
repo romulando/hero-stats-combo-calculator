@@ -173,8 +173,12 @@ Para cada etapa, em ordem, com `t` = instante em que a ação começa:
 | Atributos das habilidades que o app já conhece (`c.attr`) | Dano das habilidades sem mapeamento |
 | Dano das habilidades listadas em `src/data/vpkDamageKeys.json` | Lista de habilidades, nomes e ícones (OpenDota/dotaconstants) |
 
-- Gerar: `npm run extract:vpk` (`scripts/extract-vpk.ts`, somente leitura; `DOTA_DIR` se o jogo estiver em outra pasta).
-  ⚠️ Não atualiza sozinho: **rode depois de cada patch**, senão o valor antigo continua vencendo a Liquipedia.
+- **Leitura automática no `npm run dev` e `npm start`** (`predev`/`prestart`) e pelo botão **Ler dados do jogo**
+  (`/api/dota?game=1`). Grava em `.cache/vpk.json`; sem o jogo ou com falha, vale a última leitura e depois a
+  reserva `src/data/vpk/`. Com o servidor já aberto, um patch do Dota só entra pelo botão.
+- `src/lib/vpk.ts` **procura a pasta do Dota a cada leitura** (`DOTA_DIR`, registro do Windows,
+  `libraryfolders.vdf`, pastas comuns): nunca fixe o caminho, o jogo pode ser reinstalado em outro lugar.
+- `npm run extract:vpk` atualiza também a reserva do repositório. Somente leitura nos arquivos do jogo.
 - `vpkDamageKeys.json` diz qual campo do jogo é o dano (`damage`) ou o dano no tempo (`perSecond` × `duration`).
   Habilidade nova: acrescente à mão. Pendentes de conferência no jogo: `ancient_apparition_ice_blast`,
   `witch_doctor_maledict`, `snapfire_spit_creep`, `omniknight_purification`, `tusk_ice_shards`.

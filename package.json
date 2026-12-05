@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "tsx scripts/extract-vpk.ts --cache",
     "dev": "next dev -p 5000",
     "build": "next build",
+    "prestart": "tsx scripts/extract-vpk.ts --cache",
     "start": "next start -p 5000",
     "typecheck": "tsc --noEmit",
     "snapshot": "node scripts/build-snapshot.mjs",

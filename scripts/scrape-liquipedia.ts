@@ -49,8 +49,8 @@ async function main() {
     const lq = data.abilities[key];
     if (!lq) continue;
     withLq++;
-    const before = normalizeAbility(key, raw);
-    const after = normalizeAbility(key, raw, lq);
+    const before = normalizeAbility(key, raw, undefined, null);
+    const after = normalizeAbility(key, raw, lq, null);
     const name = raw.dname ?? key;
     if (before.damageByLevel.length && !same(before.damageByLevel, after.damageByLevel))
       abilityDiffs.dano.push(`${name}: ${before.damageByLevel.join("/")} → ${after.damageByLevel.join("/")}`);
