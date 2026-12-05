@@ -126,7 +126,7 @@ export const attackTimeFor = (bat: number, attackSpeed: number) => bat / (attack
  * - Nível 0: valores crus do dataset (sem bônus de atributos nem ganhos de nível).
  * - Nível 1..30: fórmulas da seção 3 da especificação.
  */
-export function computeHeroStats(hero: Hero, level: number, bonusAttackSpeed = 0): HeroLevelStats {
+export function computeHeroStats(hero: Hero, level: number, bonusAttackSpeed = 0, bonusDamage = 0): HeroLevelStats {
   const L = clamp(Math.round(level), 0, DOTA_CONSTANTS.MAX_LEVEL);
   const attrs = attributesAtLevel(hero, L);
   const raw = L === 0;
@@ -139,8 +139,10 @@ export function computeHeroStats(hero: Hero, level: number, bonusAttackSpeed = 0
   const armor = hero.base_armor + (raw ? 0 : C.ARMOR_PER_AGI * attrs.agi);
 
   const attackBonusFromAttr = raw ? 0 : primaryAttributeDamage(hero, attrs);
-  const attackMin = hero.base_attack_min + attackBonusFromAttr;
-  const attackMax = hero.base_attack_max + attackBonusFromAttr;
+  // bonusDamage: dano extra fora dos atributos (ex.: almas do SF); não vale no Lv 0 (valores crus).
+  const extraDamage = raw ? 0 : bonusDamage;
+  const attackMin = hero.base_attack_min + attackBonusFromAttr + extraDamage;
+  const attackMax = hero.base_attack_max + attackBonusFromAttr + extraDamage;
 
   const baseAS = hero.base_attack_speed || C.DEFAULT_BASE_ATTACK_SPEED;
   const attackSpeed = clamp(

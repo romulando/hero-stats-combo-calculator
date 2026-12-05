@@ -121,6 +121,9 @@ public/heroes/<shortName>.png   retratos locais (127); fallback automático na C
 - **Attribute Bonus** (`attributeBonusAtLevel`): +2 em STR/AGI/INT nos níveis 15, 16, 17, 19, 20, 21 e 22 (máx. +14),
   como numa build com os pontos nas habilidades primeiro. Pegar o bônus antes não é simulado. Invoker fica sem, porque
   os níveis dele são outros (dado não levantado).
+- **Almas do Shadow Fiend** (`SoulsControl`, `ui.souls`, padrão 0): somam `almas × dano por alma` no dano de ataque
+  (`bonusDamage` de `computeHeroStats`). Máximo e dano por alma vêm de `nevermore_necromastery` (Liquipedia, reserva
+  dotaconstants). Não entram na tabela de progressão nem no Lv 0.
 - **Lv 0 = valores crus do dataset**: sem bônus de atributos em HP, mana, armadura, dano ou AS. Pela fórmula pura, Lv 0
   daria o mesmo que Lv 1, então essa diferença é intencional.
 - `attackTime = BAT / (AS/100)`. Attack point e backswing de ataque também são divididos por `AS/100`.

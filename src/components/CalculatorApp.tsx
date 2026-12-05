@@ -6,7 +6,7 @@ import { computeHeroStats, DEFAULT_TARGET } from "@/lib/dotaMath";
 import { createAbilityStep, createBasicAttackStep, suggestedAbilityLevel } from "@/lib/combo";
 import { ATTACK, COMBO_PRESETS } from "@/data/comboPresets";
 import { HeroList } from "./HeroList";
-import { AttributeCards, HeroHeader, LevelSelector, ProgressionTable, StatsGrid } from "./HeroStatsPanel";
+import { AttributeCards, HeroHeader, LevelSelector, ProgressionTable, SoulsControl, StatsGrid } from "./HeroStatsPanel";
 import { ComboBuilder } from "./ComboBuilder";
 
 const UI_KEY = "dota-calc:ui:v1";
@@ -15,12 +15,14 @@ const DEFAULT_HERO = "lina";
 interface UiState {
   hero: string;
   level: number;
+  /** Almas do Necromastery (só Shadow Fiend). */
+  souls: number;
   cancelBackswing: boolean;
   target: TargetSettings;
   combos: Record<string, AbilityStep[]>;
 }
 
-const DEFAULT_UI: UiState = { hero: DEFAULT_HERO, level: 12, cancelBackswing: true, target: DEFAULT_TARGET, combos: {} };
+const DEFAULT_UI: UiState = { hero: DEFAULT_HERO, level: 12, souls: 0, cancelBackswing: true, target: DEFAULT_TARGET, combos: {} };
 
 export function CalculatorApp() {
   const { data, loading, error, reload } = useDotaData();
@@ -51,7 +53,16 @@ export function CalculatorApp() {
   }, [ui, restored]);
 
   const hero = useMemo(() => data?.heroes.find((h) => h.shortName === ui.hero) ?? data?.heroes[0] ?? null, [data, ui.hero]);
-  const stats = useMemo(() => (hero ? computeHeroStats(hero, ui.level) : null), [hero, ui.level]);
+  // Necromastery: Liquipedia primeiro, dotaconstants como reserva.
+  const necro = hero?.shortName === "nevermore" ? data?.abilities.get("nevermore_necromastery") : undefined;
+  const maxSouls = necro?.lqTraits?.["Max Stacks"]?.[0] ?? necro?.attribs.necromastery_max_souls?.[0] ?? 0;
+  const damagePerSoul =
+    necro?.lqTraits?.["Attack Damage Bonus per Stack"]?.[0] ?? necro?.attribs.necromastery_damage_per_soul?.[0] ?? 0;
+  const souls = Math.min(ui.souls, maxSouls);
+  const stats = useMemo(
+    () => (hero ? computeHeroStats(hero, ui.level, 0, souls * damagePerSoul) : null),
+    [hero, ui.level, souls, damagePerSoul],
+  );
   const heroAbilities = useMemo(
     () =>
       hero && data
@@ -146,6 +157,14 @@ export function CalculatorApp() {
           <main className="min-w-0 space-y-4">
             <HeroHeader hero={hero} />
             <LevelSelector level={ui.level} onChange={(l) => setUi((p) => ({ ...p, level: l }))} />
+            {maxSouls > 0 && (
+              <SoulsControl
+                souls={souls}
+                max={maxSouls}
+                damagePerSoul={damagePerSoul}
+                onChange={(v) => setUi((p) => ({ ...p, souls: v }))}
+              />
+            )}
             <AttributeCards hero={hero} stats={stats} />
             <StatsGrid hero={hero} stats={stats} />
             <ProgressionTable hero={hero} level={ui.level} onSelect={(l) => setUi((p) => ({ ...p, level: l }))} />
