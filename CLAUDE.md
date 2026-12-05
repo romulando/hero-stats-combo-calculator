@@ -124,6 +124,10 @@ public/heroes/<shortName>.png   retratos locais (127); fallback automático na C
 - **Almas do Shadow Fiend** (card do Necromastery em Habilidades, `ui.souls`, padrão 0): somam `almas × dano por alma` no dano de ataque
   (`bonusDamage` de `computeHeroStats`). Máximo e dano por alma vêm de `nevermore_necromastery` (Liquipedia, reserva
   dotaconstants). Não entram na tabela de progressão nem no Lv 0.
+- **Shadowraze soma `almas × damage_per_soul`** (`AbilityDef.damagePerSoul`, valor 2 do dotaconstants; dano manual ⚙
+  ignora). Conferido no jogo instalado: `pak01_dir.vpk` → `scripts/npc/heroes/npc_dota_hero_nevermore.txt`.
+- **Pendente:** no VPK, `necromastery_damage_per_soul` é 1 com `hero_levelup +0.8` e `levelup_interval 6`. O app usa 1
+  fixo até a fórmula ser conferida no jogo.
 - **Lv 0 = valores crus do dataset**: sem bônus de atributos em HP, mana, armadura, dano ou AS. Pela fórmula pura, Lv 0
   daria o mesmo que Lv 1, então essa diferença é intencional.
 - `attackTime = BAT / (AS/100)`. Attack point e backswing de ataque também são divididos por `AS/100`.

@@ -74,6 +74,8 @@ export interface HeroLevelStats {
   attackBackswing: number;
   attackBackswingEstimated: boolean;
   moveSpeed: number;
+  /** Almas do Necromastery (só Shadow Fiend). */
+  souls?: number;
 }
 
 /** Parâmetro numérico extra editável de uma habilidade (ex.: almas do SF). */
@@ -177,6 +179,8 @@ export interface AbilityDef {
   charge?: AbilityCharge;
   /** Dano extra acumulativo para usos repetidos (ex.: Shadowraze). */
   stack?: { key: string; bonusByLevel: number[]; window: number };
+  /** Dano extra por alma do Necromastery (Shadowraze). */
+  damagePerSoul?: number;
 }
 
 /** Etapa do combo — segue a estrutura `AbilityStep` da especificação. */

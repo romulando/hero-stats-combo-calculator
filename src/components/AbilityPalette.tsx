@@ -31,7 +31,7 @@ export function AbilityPalette({
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
         {abilities.map((ab) => {
           const lvl = levels[ab.key] ?? 1;
-          const dmg = valueAtLevel(ab.damageByLevel, lvl);
+          const dmg = valueAtLevel(ab.damageByLevel, lvl) + (souls?.souls ?? 0) * (ab.damagePerSoul ?? 0);
           const mana = valueAtLevel(ab.manaCostByLevel, lvl);
           const cd = valueAtLevel(ab.cooldownByLevel, lvl);
           const dim = ab.isPassive || ab.damageSource === "none";

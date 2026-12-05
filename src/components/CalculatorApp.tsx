@@ -60,7 +60,7 @@ export function CalculatorApp() {
     necro?.lqTraits?.["Attack Damage Bonus per Stack"]?.[0] ?? necro?.attribs.necromastery_damage_per_soul?.[0] ?? 0;
   const souls = Math.min(ui.souls, maxSouls);
   const stats = useMemo(
-    () => (hero ? computeHeroStats(hero, ui.level, 0, souls * damagePerSoul) : null),
+    () => (hero ? { ...computeHeroStats(hero, ui.level, 0, souls * damagePerSoul), souls } : null),
     [hero, ui.level, souls, damagePerSoul],
   );
   const heroAbilities = useMemo(

@@ -286,7 +286,16 @@ function stepDamage(
       disable: res.disable,
     };
   }
-  return { damage: valueAtLevel(step.damageByLevel, step.abilityLevel), detail: undefined, damageDuration: duration };
+  const base = valueAtLevel(step.damageByLevel, step.abilityLevel);
+  const souls = opts.stats.souls ?? 0;
+  if (ability?.damagePerSoul && souls > 0) {
+    return {
+      damage: base + souls * ability.damagePerSoul,
+      detail: `${base} + ${souls} almas × ${ability.damagePerSoul}`,
+      damageDuration: duration,
+    };
+  }
+  return { damage: base, detail: undefined, damageDuration: duration };
 }
 
 /** Valor de carga da etapa (tempo de preparo ou distância), limitado à faixa da habilidade. */

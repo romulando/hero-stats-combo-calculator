@@ -168,7 +168,8 @@ export const ABILITY_OVERRIDES: Record<string, Override> = {
       ((b: AbilityDef) => ({
         castBackswing: 0.83,
         stack: { key: "sf_raze", bonusByLevel: b.attribs.stack_bonus_damage ?? [], window: b.attribs.duration?.[0] ?? 6 },
-        note: "Razes seguidas acumulam dano extra.",
+        damagePerSoul: b.attribs.damage_per_soul?.[0] ?? 0,
+        note: "Cada alma soma dano; razes seguidas acumulam dano extra.",
       })) as Override,
     ]),
   ),
