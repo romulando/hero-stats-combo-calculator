@@ -3,20 +3,12 @@
 import type { AbilityDef, DamageType, Hero, PrimaryAttr } from "@/types/dota";
 import { STEAM_CDN } from "./cdn";
 import { buildHeroAliases } from "@/data/heroAliases";
-// Dados raspados da Liquipedia (npm run scrape:liquipedia) — CC-BY-SA 3.0.
-// heroes.json: status base dos heróis (prioridade sobre o OpenDota); abilities.json: tempos de animação.
-import lqHeroes from "@/data/liquipedia/heroes.json";
-import lqAbilities from "@/data/liquipedia/abilities.json";
 import { PAYLOAD_SCHEMA } from "./payloadSchema";
+// Dados da Liquipedia (fonte principal; CC-BY-SA 3.0). Chegam por parâmetro: ao vivo (liquipediaCache.ts) ou a reserva.
+import type { LiquipediaAbility, LiquipediaData, LiquipediaHero } from "./liquipedia";
 
 export { STEAM_CDN };
 
-/** Status do {{Hero infobox}} da Liquipedia, já com os nomes de campo do app. */
-type LiquipediaHero = Partial<Record<string, number>> & { patch?: string; primary_attr?: string };
-const LQ = {
-  heroes: lqHeroes.heroes as unknown as Record<string, LiquipediaHero>,
-  abilities: lqAbilities.abilities as Record<string, { castPoint?: number; castBackswing?: number }>,
-};
 export const DEFAULT_CAST_POINT = 0.3;
 export const DEFAULT_BACKSWING = 0.5;
 
@@ -59,6 +51,10 @@ export interface DotaDataPayload {
   heroAbilities: Record<string, string[]>;
   source: "live" | "snapshot";
   fetchedAt: string;
+  /** Conversões de atributo do patch (Liquipedia {{G|...}}): HP_PER_STR, ARMOR_PER_AGI... */
+  constants: Record<string, number>;
+  /** Quando os dados da Liquipedia foram buscados. */
+  liquipediaFetchedAt: string;
 }
 
 /* ------------------------------ helpers ------------------------------- */
@@ -80,13 +76,13 @@ const ATTRS: PrimaryAttr[] = ["str", "agi", "int", "all"];
 
 /* ------------------------------- heróis ------------------------------- */
 
-export function normalizeHero(raw: RawHero): Hero {
+export function normalizeHero(raw: RawHero, lq?: LiquipediaHero): Hero {
   const shortName = raw.name.replace("npc_dota_hero_", "");
-  const lq = LQ.heroes[shortName];
+  const lqNum = (field: string) => (typeof lq?.[field] === "number" ? (lq[field] as number) : undefined);
   /** Liquipedia primeiro; sem o campo, usa o OpenDota. */
-  const stat = (field: string, fallback = 0) => lq?.[field] ?? num(raw[field], fallback);
+  const stat = (field: string, fallback = 0) => lqNum(field) ?? num(raw[field], fallback);
   // No OpenDota, `base_attack_time` guarda o attack speed base (100), não o BAT.
-  const baseAS = lq?.base_attack_speed ?? num(raw.base_attack_time, 100);
+  const baseAS = lqNum("base_attack_speed") ?? num(raw.base_attack_time, 100);
   const primary = lq?.primary_attr ?? raw.primary_attr;
   return {
     id: raw.id,
@@ -115,7 +111,7 @@ export function normalizeHero(raw: RawHero): Hero {
     attack_rate: stat("attack_rate", 1.7),
     base_attack_speed: baseAS >= 50 ? baseAS : 100,
     attack_point: stat("attack_point", 0.4),
-    attack_backswing: lq?.attack_backswing,
+    attack_backswing: lqNum("attack_backswing"),
     move_speed: stat("move_speed"),
     statsSource: lq ? "liquipedia" : "opendota",
     statsPatch: lq?.patch,
@@ -128,7 +124,34 @@ export function normalizeHero(raw: RawHero): Hero {
 const EXCLUDED_DAMAGE_KEY =
   /pct|percent|reduction|amp|bonus|outgoing|incoming|threshold|scepter|shard|per_|_per|radius|range|duration|interval|tooltip|heal|barrier|block|reflect|return|creep|building|illusion|min_|max_|_min|_max|multiplier|chance|crit|delay|tick|speed|resist|armor|spell_|attack_damage|trigger|self/;
 
-/** Descobre o dano por nível a partir de `dmg` ou dos atributos. */
+const findTrait = (traits: Record<string, number[]> | undefined, re: RegExp) =>
+  traits ? Object.entries(traits).find(([name, v]) => re.test(name) && v.some((x) => x > 0))?.[1] : undefined;
+
+/** Sobe e depois desce (ou o contrário): quase sempre erro de digitação na wiki (ex.: 570/6850/800). */
+const zigzag = (v: number[]) => {
+  const steps = v.slice(1).map((x, i) => Math.sign(x - v[i])).filter((s) => s !== 0);
+  return steps.some((s) => s > 0) && steps.some((s) => s < 0);
+};
+
+/** Dano pela Liquipedia: trait "Damage" ou "Damage per Second" × "Duration" (DoT). */
+function liquipediaDamage(traits: Record<string, number[]> | undefined) {
+  const found = findTrait(traits, /^damage$/i);
+  const direct = found && !zigzag(found) ? found : undefined;
+  if (direct) return { damageByLevel: direct, damageDuration: undefined as number | undefined };
+  const dps = findTrait(traits, /^damage per second$/i);
+  const dur = findTrait(traits, /^(duration|debuff duration|burn duration)$/i);
+  if (dps && dur) {
+    const len = Math.max(dps.length, dur.length);
+    const at = (a: number[], i: number) => a[Math.min(i, a.length - 1)];
+    return {
+      damageByLevel: Array.from({ length: len }, (_, i) => Math.round(at(dps, i) * at(dur, i))),
+      damageDuration: Math.max(...dur),
+    };
+  }
+  return null;
+}
+
+/** Descobre o dano por nível a partir de `dmg` ou dos atributos (dotaconstants). */
 function inferDamage(raw: RawAbility, attribs: Record<string, number[]>) {
   const dmg = parseValues(raw.dmg);
   if (dmg.some((d) => d > 0)) return { damageByLevel: dmg, damageDuration: undefined as number | undefined };
@@ -177,7 +200,7 @@ function inferDelay(attribs: Record<string, number[]>) {
   return v && v > 0 && v < 10 ? v : undefined;
 }
 
-export function normalizeAbility(key: string, raw: RawAbility): SerializableAbility {
+export function normalizeAbility(key: string, raw: RawAbility, lq?: LiquipediaAbility): SerializableAbility {
   const behaviors = Array.isArray(raw.behavior) ? raw.behavior : raw.behavior ? [raw.behavior] : [];
   const attribs: Record<string, number[]> = {};
   for (const a of raw.attrib ?? []) {
@@ -185,9 +208,26 @@ export function normalizeAbility(key: string, raw: RawAbility): SerializableAbil
     if (values.length) attribs[a.key] = values;
   }
 
-  const manaCostByLevel = parseValues(raw.mc);
-  const cooldownByLevel = parseValues(raw.cd);
-  const { damageByLevel, damageDuration } = inferDamage(raw, attribs);
+  // Liquipedia primeiro; dotaconstants como reserva. `fromLiquipedia` lista o que veio de lá (mostrado na UI).
+  const fromLiquipedia: string[] = [];
+  // Nº de níveis pelos dados do jogo: a Liquipedia às vezes acrescenta o valor com Aghanim (ex.: 100/105/110/115/115).
+  const rawMax = Math.max(1, ...[parseValues(raw.dmg), parseValues(raw.mc), parseValues(raw.cd), ...Object.values(attribs)].map((a) => a.length));
+  const clip = (v: number[] | undefined) => (v && rawMax > 1 && v.length > rawMax ? v.slice(0, rawMax) : v);
+  const prefer = <T,>(label: string, lqValue: T | undefined, fallback: T): T => {
+    const ok = Array.isArray(lqValue) ? lqValue.length > 0 : lqValue !== undefined;
+    if (ok) fromLiquipedia.push(label);
+    return ok ? (lqValue as T) : fallback;
+  };
+  const manaCostByLevel = prefer("mana", clip(lq?.manaCostByLevel), parseValues(raw.mc));
+  const cooldownByLevel = prefer("cooldown", clip(lq?.cooldownByLevel), parseValues(raw.cd));
+  if (lq?.castRangeByLevel?.some((r) => r > 0)) {
+    attribs.abilitycastrange = clip(lq.castRangeByLevel)!;
+    fromLiquipedia.push("alcance");
+  }
+  const lqDamageRaw = liquipediaDamage(lq?.traits);
+  const lqDamage = lqDamageRaw && { ...lqDamageRaw, damageByLevel: clip(lqDamageRaw.damageByLevel)! };
+  const { damageByLevel, damageDuration } = lqDamage ?? inferDamage(raw, attribs);
+  if (lqDamage) fromLiquipedia.push("dano");
   const hasDamage = damageByLevel.some((d) => d > 0);
   const isChanneled = behaviors.includes("Channeled");
   const channelTime = attribs.abilitychanneltime?.[0] ?? (isChanneled ? attribs.duration?.[0] : undefined);
@@ -197,17 +237,17 @@ export function normalizeAbility(key: string, raw: RawAbility): SerializableAbil
     .filter((l) => l > 1);
   const maxLevel = Math.min(9, Math.max(1, ...lengths));
 
-  // Cast point: dados do jogo (dotaconstants) → Liquipedia → padrão. Backswing: Liquipedia → padrão estimado.
-  const lq = LQ.abilities[key];
-  const castPoint = attribs.abilitycastpoint?.[0] ?? lq?.castPoint;
+  // Cast point e backswing: Liquipedia → dotaconstants (só cast point) → padrão estimado.
+  const castPoint = prefer("cast point", lq?.castPoint, attribs.abilitycastpoint?.[0]);
   const lqBackswing = lq?.castBackswing;
+  const lqDamageType = lq?.damageType && (hasDamage || raw.dmg_type) ? lq.damageType : undefined;
 
   return {
     key,
     name: raw.dname ?? key,
     img: raw.img ? `${STEAM_CDN}${raw.img}` : "",
     description: (raw.desc ?? "").slice(0, 420),
-    damageType: raw.dmg_type ? (DAMAGE_TYPES[raw.dmg_type] ?? null) : hasDamage ? "magical" : null,
+    damageType: lqDamageType ?? (raw.dmg_type ? (DAMAGE_TYPES[raw.dmg_type] ?? null) : hasDamage ? "magical" : null),
     behaviors,
     isPassive: behaviors.includes("Passive"),
     isHidden: behaviors.includes("Hidden"),
@@ -222,7 +262,9 @@ export function normalizeAbility(key: string, raw: RawAbility): SerializableAbil
     isChanneled: isChanneled || undefined,
     projectileSpeed: inferProjectileSpeed(attribs),
     attribs,
-    damageSource: hasDamage ? "auto" : "none",
+    damageSource: !hasDamage ? "none" : lqDamage ? "liquipedia" : "auto",
+    lqTraits: lq?.traits,
+    fromLiquipedia,
     backswingEstimated: lqBackswing === undefined,
     animationSource: lqBackswing !== undefined ? "liquipedia" : "default",
   };
@@ -234,9 +276,10 @@ export function buildPayload(
   rawAbilities: Record<string, RawAbility>,
   rawHeroAbilities: Record<string, string[] | { abilities?: string[] }>,
   source: DotaDataPayload["source"],
+  lq: LiquipediaData,
 ): DotaDataPayload {
   const heroes = rawHeroes
-    .map(normalizeHero)
+    .map((raw) => normalizeHero(raw, lq.heroes[raw.name.replace("npc_dota_hero_", "")]))
     .sort((a, b) => a.localized_name.localeCompare(b.localized_name));
 
   const abilities: Record<string, SerializableAbility> = {};
@@ -247,8 +290,17 @@ export function buildPayload(
       (a) => a && a !== "generic_hidden" && rawAbilities[a],
     );
     heroAbilities[hero.shortName] = list;
-    for (const key of list) abilities[key] ??= normalizeAbility(key, rawAbilities[key]);
+    for (const key of list) abilities[key] ??= normalizeAbility(key, rawAbilities[key], lq.abilities[key]);
   }
 
-  return { schema: PAYLOAD_SCHEMA, heroes, abilities, heroAbilities, source, fetchedAt: new Date().toISOString() };
+  return {
+    schema: PAYLOAD_SCHEMA,
+    heroes,
+    abilities,
+    heroAbilities,
+    source,
+    fetchedAt: new Date().toISOString(),
+    constants: lq.constants,
+    liquipediaFetchedAt: lq.fetchedAt,
+  };
 }

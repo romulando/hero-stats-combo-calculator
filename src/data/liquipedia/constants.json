@@ -1,7 +1,7 @@
 {
  "source": "https://liquipedia.net/dota2",
  "license": "CC-BY-SA 3.0",
- "fetchedAt": "2026-12-05T22:40:24.630Z",
+ "fetchedAt": "2026-12-05T22:54:05.089Z",
  "constants": {
   "BASE_HEALTH": 200,
   "BASE_MANA": 75,

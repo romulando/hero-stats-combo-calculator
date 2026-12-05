@@ -98,11 +98,22 @@ export function CalculatorApp() {
           <div className="flex items-center gap-3 text-xs text-fog">
             <span className="flex items-center gap-1.5">
               <span className={`h-2 w-2 rounded-full ${data.source === "snapshot" ? "bg-amber-400" : "bg-agi"}`} />
-              Dados:{" "}
-              {data.source === "live" ? "OpenDota ao vivo + Liquipedia" : data.source === "cache" ? "cache local" : "snapshot offline"} ·{" "}
-              {new Date(data.fetchedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
+              <span title="Liquipedia: fonte principal (status, habilidades, constantes); atualiza sozinha a cada 24h">
+                Liquipedia · {new Date(data.liquipediaFetchedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
+              </span>
+              <span className="text-ink-500">|</span>
+              <span title="OpenDota/dotaconstants: lista de heróis, habilidades e reservas">
+                OpenDota {data.source === "live" ? "ao vivo" : data.source === "cache" ? "(cache local)" : "(snapshot offline)"} ·{" "}
+                {new Date(data.fetchedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
+              </span>
             </span>
-            <button type="button" onClick={reload} className="rounded px-2 py-1 text-mist ring-1 ring-ink-600 hover:text-bone">
+            <button
+              type="button"
+              onClick={reload}
+              title="Busca de novo OpenDota e Liquipedia (a Liquipedia no máximo 1x a cada 10 min)"
+              className="rounded px-2 py-1 text-mist ring-1 ring-ink-600 hover:text-bone disabled:opacity-50"
+              disabled={loading}
+            >
               ↻ Atualizar
             </button>
           </div>

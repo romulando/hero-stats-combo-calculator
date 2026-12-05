@@ -12,7 +12,9 @@ Calculadora web para Dota 2:
   - magias que dependem de carga ou distância (Sacred Arrow da Mirana, Unstable Concoction do Alchemist, Powershot...);
   - stuns e disables somados, DPS do combo e uma linha do tempo visual.
 - Busca de heróis por nome ou apelido (`sf`, `qop`, `wk`, `np`, `naix`...), filtros por atributo e combos sugeridos.
-- Dados **ao vivo** do OpenDota/dotaconstants, com um snapshot embutido para funcionar offline.
+- Dados da **Liquipedia** como fonte principal (status dos heróis, mana, cooldown, dano, tempos de animação, constantes
+  do patch), **atualizados sozinhos a cada 24h**, com OpenDota/dotaconstants como reserva e um snapshot embutido para
+  funcionar offline.
 
 Interface em português (pt-BR), com tema escuro inspirado no Dota.
 
@@ -53,17 +55,19 @@ npm start          # também na porta 5000
 | `npm run build` / `npm start` | Build e servidor de produção |
 | `npm run typecheck` | Checagem de tipos (TypeScript) |
 | `npm run snapshot` | Atualiza o fallback offline (`src/data/snapshot`) com os dados atuais do OpenDota/dotaconstants |
-| `npm run scrape:liquipedia` | Atualiza a partir da Liquipedia os status dos heróis, os tempos de animação e as constantes de atributo (`src/data/liquipedia/`) |
+| `npm run scrape:liquipedia` | Regrava a reserva offline da Liquipedia (`src/data/liquipedia/`) e mostra as diferenças com o OpenDota |
 
-O app já busca os dados do patch atual sozinho, com cache de 6h no servidor e 12h no navegador. Os dois scripts de
-atualização só são necessários para renovar o fallback offline e os tempos de animação depois de um patch.
+O app se atualiza sozinho: o OpenDota é buscado ao vivo (cache de 6h) e a Liquipedia é consultada de novo a cada 24h, em
+segundo plano, com o resultado salvo em `.cache/`. O botão **↻ Atualizar** força a busca na hora (a Liquipedia no máximo
+1 vez a cada 10 min, para respeitar a API). Os dois scripts só renovam as reservas offline guardadas no repositório.
 
 ## De onde vêm os dados
 
 | Dado | Fonte |
 |---|---|
+| Mana, cooldown, dano, tipo de dano, cast point, alcance das habilidades | [Liquipedia](https://liquipedia.net/dota2) (dotaconstants como reserva) |
 | Lista de heróis, papéis, HP/mana base, apelidos | [OpenDota](https://www.opendota.com) `/api/heroStats` |
-| Habilidades: dano, mana, cooldown, cast point, alcance, AoE | [dotaconstants](https://github.com/odota/dotaconstants) |
+| Lista e ordem das habilidades, AoE, projéteis, comportamento | [dotaconstants](https://github.com/odota/dotaconstants) |
 | Status base dos heróis (atributos, ganhos, dano, armadura, regen, BAT, attack point/backswing) | [Liquipedia](https://liquipedia.net/dota2) (OpenDota como reserva) |
 | Conversões de atributo do patch (20 HP por força, 12 mana por inteligência, 1/6 de armadura por agilidade...) | [Liquipedia](https://liquipedia.net/dota2) |
 | Backswing de magias | [Liquipedia](https://liquipedia.net/dota2) |

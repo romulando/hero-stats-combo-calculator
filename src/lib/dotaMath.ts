@@ -12,8 +12,9 @@ import type {
 import lqConstants from "@/data/liquipedia/constants.json";
 
 /**
- * Conversões de atributo do patch atual, raspadas da Liquipedia ({{G|bonus health}} etc.) por
- * `npm run scrape:liquipedia`. Os valores abaixo de LIQUIPEDIA são só a reserva, caso o arquivo não traga o campo.
+ * Conversões de atributo do patch atual, vindas da Liquipedia ({{G|bonus health}} etc.).
+ * Começam com a reserva do repositório (src/data/liquipedia/constants.json) e são atualizadas com os valores ao vivo
+ * do payload por applyDotaConstants() (chamado em useDotaData). Os números após `??` são a última reserva.
  */
 const LIQUIPEDIA = lqConstants.constants as Partial<Record<string, number>>;
 export const DOTA_CONSTANTS = {
@@ -31,7 +32,27 @@ export const DOTA_CONSTANTS = {
   MIN_ATTACK_SPEED: 20,
   MAX_ATTACK_SPEED: 700,
   MAX_LEVEL: 30,
-} as const;
+};
+
+/** Campos que a Liquipedia pode atualizar (os demais são limites fixos do app). */
+const LIVE_CONSTANT_KEYS = [
+  "HP_PER_STR",
+  "HP_REGEN_PER_STR",
+  "MANA_PER_INT",
+  "MANA_REGEN_PER_INT",
+  "ARMOR_PER_AGI",
+  "ATTACK_SPEED_PER_AGI",
+  "DAMAGE_PER_PRIMARY",
+  "UNIVERSAL_DAMAGE_MULTIPLIER",
+] as const;
+
+/** Aplica as constantes recebidas no payload (Liquipedia ao vivo). Valores ausentes ou inválidos são ignorados. */
+export function applyDotaConstants(constants: Partial<Record<string, number>> | undefined) {
+  for (const key of LIVE_CONSTANT_KEYS) {
+    const v = constants?.[key];
+    if (typeof v === "number" && Number.isFinite(v)) DOTA_CONSTANTS[key] = v;
+  }
+}
 
 export const DEFAULT_TARGET: TargetSettings = { magicResist: 0.25, armor: 0, distance: 600 };
 
@@ -232,6 +253,7 @@ function stepDamage(
       hero: opts.hero,
       params,
       attr: (key, level = step.abilityLevel) => valueAtLevel(ability.attribs[key], level),
+      lq: (trait, level = step.abilityLevel) => valueAtLevel(ability.lqTraits?.[trait], level),
     });
     return {
       damage: res.damage,

@@ -5,6 +5,7 @@ import type { AbilityDef, Hero } from "@/types/dota";
 import type { DotaDataPayload } from "@/lib/normalize";
 import { applyOverrides } from "@/data/abilitiesData";
 import { PAYLOAD_SCHEMA } from "@/lib/payloadSchema";
+import { applyDotaConstants } from "@/lib/dotaMath";
 
 // Chave fixa: a validade do cache é decidida pelo PAYLOAD_SCHEMA gravado no próprio payload.
 const STORAGE_KEY = "dota-calc:data";
@@ -44,6 +45,7 @@ export interface DotaData {
   heroAbilities: Record<string, string[]>;
   source: DotaDataPayload["source"] | "cache";
   fetchedAt: string;
+  liquipediaFetchedAt: string;
 }
 
 export function useDotaData() {
@@ -55,24 +57,26 @@ export function useDotaData() {
   const load = useCallback(async (force = false) => {
     setLoading(true);
     setError(null);
-    if (!force) {
-      const cached = readCache();
-      if (cached) {
-        setPayload(cached);
-        setFromCache(true);
-        setLoading(false);
-        return;
-      }
+    // Com cache local: mostra na hora e revalida em segundo plano (pega atualizações da Liquipedia sem esperar 12h).
+    const cached = force ? null : readCache();
+    if (cached) {
+      setPayload(cached);
+      setFromCache(true);
+      setLoading(false);
     }
     try {
-      const res = await fetch("/api/dota", { cache: "no-store" });
+      const res = await fetch(force ? "/api/dota?refresh=1" : "/api/dota", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as DotaDataPayload;
-      setPayload(data);
-      setFromCache(false);
+      const changed =
+        !cached || cached.liquipediaFetchedAt !== data.liquipediaFetchedAt || cached.source !== data.source || force;
+      if (changed) {
+        setPayload(data);
+        setFromCache(false);
+      }
       writeCache(data);
     } catch (err) {
-      setError((err as Error).message);
+      if (!cached) setError((err as Error).message);
     } finally {
       setLoading(false);
     }
@@ -84,6 +88,7 @@ export function useDotaData() {
 
   const data = useMemo<DotaData | null>(() => {
     if (!payload) return null;
+    applyDotaConstants(payload.constants); // conversões de atributo do patch (Liquipedia)
     const abilities = new Map<string, AbilityDef>();
     for (const [key, ab] of Object.entries(payload.abilities)) abilities.set(key, applyOverrides(ab as AbilityDef));
     return {
@@ -92,6 +97,7 @@ export function useDotaData() {
       heroAbilities: payload.heroAbilities,
       source: fromCache ? "cache" : payload.source,
       fetchedAt: payload.fetchedAt,
+      liquipediaFetchedAt: payload.liquipediaFetchedAt,
     };
   }, [payload, fromCache]);
 

@@ -53,6 +53,14 @@ export function AbilityPalette({
                 <div className="flex items-center gap-1.5">
                   <span className="truncate text-sm font-semibold text-bone">{ab.name}</span>
                   {ab.isPassive && <span className="text-[10px] uppercase text-fog">passiva</span>}
+                  {!!ab.fromLiquipedia?.length && (
+                    <span
+                      className="ml-auto shrink-0 rounded bg-ink-700/70 px-1 text-[9px] font-semibold uppercase tracking-wider text-fog"
+                      title={`Da Liquipedia: ${ab.fromLiquipedia.join(", ")}. O resto vem do dotaconstants.`}
+                    >
+                      LQ
+                    </span>
+                  )}
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-mist">
                   <DamageBadge type={ab.damageSource === "none" ? null : ab.damageType} />
@@ -119,7 +127,8 @@ export function AbilityPalette({
       </div>
 
       <p className="text-[11px] text-fog">
-        Cast point dos dados do jogo · backswing da Liquipedia · N/A* = sem dado (o cálculo usa 0,5s; ajuste no ⚙ da etapa).
+        Números da Liquipedia (selo LQ; passe o mouse para ver os campos) com dotaconstants como reserva · N/A* = sem
+        backswing em nenhuma fonte (o cálculo usa 0,5s; ajuste no ⚙ da etapa).
         Clique no ícone para adicionar ao combo.
       </p>
     </div>

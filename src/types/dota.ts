@@ -116,6 +116,8 @@ export interface DamageContext {
   params: Record<string, number>;
   /** Atributos crus (attrib) da habilidade, já convertidos para número por nível. */
   attr: (key: string, level?: number) => number;
+  /** Atributo da Liquipedia pelo nome do trait (ex.: c.lq("Damage")); 0 se não existir. */
+  lq: (trait: string, level?: number) => number;
 }
 
 export interface DamageComputation {
@@ -153,8 +155,12 @@ export interface AbilityDef {
   projectileSpeed?: number;
   /** Valores crus por nível (para fórmulas). */
   attribs: Record<string, number[]>;
-  /** Origem do valor de dano: mapeado à mão, inferido dos dados ou sem dano. */
-  damageSource: "mapped" | "auto" | "none";
+  /** Origem do valor de dano: mapeado à mão, Liquipedia, inferido do dotaconstants ou sem dano. */
+  damageSource: "mapped" | "liquipedia" | "auto" | "none";
+  /** Atributos da Liquipedia ({{Spellcard}} traitN/valueN), ex.: { "Damage": [65,125,185,245] }. */
+  lqTraits?: Record<string, number[]>;
+  /** Campos que vieram da Liquipedia (mana, cooldown, dano, cast point, alcance). */
+  fromLiquipedia?: string[];
   /** Indica se cast point / backswing são estimados (não vêm dos dados). */
   backswingEstimated: boolean;
   /** De onde vêm os tempos de animação: Liquipedia, ajuste manual ou padrão estimado. */

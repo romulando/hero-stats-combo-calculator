@@ -4,3 +4,6 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# cache da Liquipedia (atualizado sozinho pelo servidor)
+.cache
