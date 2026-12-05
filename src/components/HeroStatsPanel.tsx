@@ -126,7 +126,7 @@ export function AttributeCards({ hero, stats }: { hero: Hero; stats: HeroLevelSt
             </div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-3xl font-bold tabular-nums" style={{ color: ATTR_COLOR[it.key] }}>
-                {fmt(it.value, 1)}
+                {fmt(it.value, 0)}
               </span>
               <span className="text-sm font-semibold text-bone/80">+{fmt(it.gain, 1)}/nv</span>
             </div>

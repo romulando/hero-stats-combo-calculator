@@ -113,7 +113,8 @@ public/heroes/<shortName>.png   retratos locais (127); fallback automático na C
   Os números escritos em `dotaMath.ts` são só reserva. **Patch novo → `npm run scrape:liquipedia`**, não edite à mão.
   A especificação original dizia 22 HP/STR, mas o valor atual é 20.
 - AS entre 20 e 700 e nível máximo 30 continuam fixos em `DOTA_CONSTANTS`.
-- `ATRIB(L) = base + ganho × max(0, L − 1)`.
+- `ATRIB(L) = floor(base + ganho × max(0, L − 1))`: **só a parte inteira** vale para HP, mana, regen, armadura, dano,
+  attack speed e fórmulas de habilidade, como no jogo (SF Lv 2: 21,7 STR → 21 → 620 HP).
 - **Lv 0 = valores crus do dataset**: sem bônus de atributos em HP, mana, armadura, dano ou AS. Pela fórmula pura, Lv 0
   daria o mesmo que Lv 1, então essa diferença é intencional.
 - `attackTime = BAT / (AS/100)`. Attack point e backswing de ataque também são divididos por `AS/100`.

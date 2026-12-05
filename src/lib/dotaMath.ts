@@ -64,13 +64,16 @@ export const levelMultiplier = (level: number) => Math.max(0, level - 1);
 /**
  * Atributos no nível L.
  * STR(L) = base_str + str_gain × max(0, L − 1)  (idem AGI / INT)
+ * Só a parte inteira vale, como no jogo: SF Lv 2 tem 19 + 2,7 = 21,7 STR → 21 → 620 de HP.
  */
 export function attributesAtLevel(hero: Hero, level: number) {
   const m = levelMultiplier(level);
+  // A folga evita que um total exato caia um ponto por erro de ponto flutuante (45,9999… → 46).
+  const whole = (base: number, gain: number) => Math.floor(base + gain * m + 1e-6);
   return {
-    str: hero.base_str + hero.str_gain * m,
-    agi: hero.base_agi + hero.agi_gain * m,
-    int: hero.base_int + hero.int_gain * m,
+    str: whole(hero.base_str, hero.str_gain),
+    agi: whole(hero.base_agi, hero.agi_gain),
+    int: whole(hero.base_int, hero.int_gain),
   };
 }
 
