@@ -61,17 +61,31 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 /** Multiplicador de nível dos atributos: o ganho só entra a partir do nível 2. */
 export const levelMultiplier = (level: number) => Math.max(0, level - 1);
 
+/** Níveis em que o +2 em todos os atributos entra sozinho (o 18 vai para a ultimate). */
+const ATTRIBUTE_BONUS_LEVELS = [15, 16, 17, 19, 20, 21, 22];
+const ATTRIBUTE_BONUS_PER_LEVEL = 2;
+
+/**
+ * Bônus acumulado do "Attribute Bonus" numa build normal (pontos nas habilidades primeiro).
+ * Invoker fica de fora: com Quas/Wex/Exort os níveis são outros e não temos o dado.
+ */
+export function attributeBonusAtLevel(hero: Hero, level: number) {
+  if (hero.shortName === "invoker") return 0;
+  return ATTRIBUTE_BONUS_PER_LEVEL * ATTRIBUTE_BONUS_LEVELS.filter((l) => l <= level).length;
+}
+
 /**
  * Atributos no nível L.
- * STR(L) = base_str + str_gain × max(0, L − 1)  (idem AGI / INT)
+ * STR(L) = base_str + str_gain × max(0, L − 1) + attributeBonusAtLevel(L)  (idem AGI / INT)
  * Retorna o valor com decimal; para HP, mana e exibição use wholeAttribute().
  */
 export function attributesAtLevel(hero: Hero, level: number) {
   const m = levelMultiplier(level);
+  const bonus = attributeBonusAtLevel(hero, level);
   return {
-    str: hero.base_str + hero.str_gain * m,
-    agi: hero.base_agi + hero.agi_gain * m,
-    int: hero.base_int + hero.int_gain * m,
+    str: hero.base_str + hero.str_gain * m + bonus,
+    agi: hero.base_agi + hero.agi_gain * m + bonus,
+    int: hero.base_int + hero.int_gain * m + bonus,
   };
 }
 

@@ -118,6 +118,9 @@ public/heroes/<shortName>.png   retratos locais (127); fallback automático na C
     analogia (não conferido).
   - **Armadura e attack speed** usam o decimal (conferido: SF Lv 2 = 1,24s por ataque; Lv 3 = 5,4 de armadura).
   - Regen, dano e fórmulas de habilidade usam o decimal (não conferido). Não arredonde sem um valor do jogo.
+- **Attribute Bonus** (`attributeBonusAtLevel`): +2 em STR/AGI/INT nos níveis 15, 16, 17, 19, 20, 21 e 22 (máx. +14),
+  como numa build com os pontos nas habilidades primeiro. Pegar o bônus antes não é simulado. Invoker fica sem, porque
+  os níveis dele são outros (dado não levantado).
 - **Lv 0 = valores crus do dataset**: sem bônus de atributos em HP, mana, armadura, dano ou AS. Pela fórmula pura, Lv 0
   daria o mesmo que Lv 1, então essa diferença é intencional.
 - `attackTime = BAT / (AS/100)`. Attack point e backswing de ataque também são divididos por `AS/100`.

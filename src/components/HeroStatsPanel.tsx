@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { Hero, HeroLevelStats } from "@/types/dota";
-import { computeProgression, DOTA_CONSTANTS, wholeAttribute } from "@/lib/dotaMath";
+import { attributeBonusAtLevel, computeProgression, DOTA_CONSTANTS, wholeAttribute } from "@/lib/dotaMath";
 import { ATTR_COLOR, ATTR_LABEL, fmt } from "@/lib/format";
 import { MAPPED_HEROES } from "@/data/abilitiesData";
 import { AttrIcon, HeroPortrait } from "./ui";
@@ -108,6 +108,7 @@ export function AttributeCards({ hero, stats }: { hero: Hero; stats: HeroLevelSt
     { key: "agi" as const, label: "Agilidade", value: stats.agi, gain: hero.agi_gain },
     { key: "int" as const, label: "Inteligência", value: stats.int, gain: hero.int_gain },
   ];
+  const bonus = attributeBonusAtLevel(hero, stats.level);
   return (
     <div className="grid grid-cols-3 gap-3">
       {items.map((it) => {
@@ -124,11 +125,12 @@ export function AttributeCards({ hero, stats }: { hero: Hero; stats: HeroLevelSt
               {it.label}
               {primary && <span className="ml-auto text-[10px] text-dota-gold">PRIMÁRIO</span>}
             </div>
-            <div className="mt-1 flex items-baseline gap-2">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
               <span className="text-3xl font-bold tabular-nums" style={{ color: ATTR_COLOR[it.key] }}>
                 {fmt(wholeAttribute(it.value))}
               </span>
               <span className="text-sm font-semibold text-bone/80">+{fmt(it.gain, 1)}/nv</span>
+              {bonus > 0 && <span className="text-xs font-semibold text-dota-gold">+{bonus} bônus</span>}
             </div>
           </div>
         );
