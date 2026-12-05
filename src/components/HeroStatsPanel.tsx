@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import type { Hero, HeroLevelStats } from "@/types/dota";
 import { attributeBonusAtLevel, computeProgression, DOTA_CONSTANTS, wholeAttribute } from "@/lib/dotaMath";
-import { ATTR_COLOR, ATTR_LABEL, fmt } from "@/lib/format";
+import { ATTR_COLOR, ATTR_LABEL, fmt, fmtAttackTime } from "@/lib/format";
 import { MAPPED_HEROES } from "@/data/abilitiesData";
 import { AttrIcon, HeroPortrait } from "./ui";
 import { StepButton } from "./AbilityPalette";
@@ -191,7 +191,7 @@ export function StatsGrid({ hero, stats }: { hero: Hero; stats: HeroLevelStats }
         />
         <Stat
           label="Tempo por ataque"
-          value={`${fmt(stats.attackTime, 3)}s`}
+          value={`${fmtAttackTime(stats.attackTime)}s`}
           sub="ciclo completo do ataque"
           hint="BAT / (AS / 100)"
         />
@@ -211,7 +211,7 @@ const COLUMNS: { key: keyof HeroLevelStats; label: string; digits: number }[] = 
   { key: "armor", label: "Armadura", digits: 1 },
   { key: "attackAvg", label: "Dano médio", digits: 1 },
   { key: "attackSpeed", label: "AS", digits: 0 },
-  { key: "attackTime", label: "s/ataque", digits: 3 },
+  { key: "attackTime", label: "s/ataque", digits: 2 },
   { key: "attackPoint", label: "Pré-atq", digits: 3 },
   { key: "attackBackswing", label: "Pós-atq", digits: 3 },
   { key: "attacksPerSecond", label: "Ataques/s", digits: 2 },
@@ -251,7 +251,9 @@ export function ProgressionTable({ hero, level, onSelect }: { hero: Hero; level:
                   <td className="px-3 py-1.5 text-left font-semibold text-bone">{r.level === 0 ? "Base" : r.level}</td>
                   {COLUMNS.map((c) => (
                     <td key={c.key} className="px-2 py-1.5">
-                      {fmt(["str", "agi", "int"].includes(c.key) ? wholeAttribute(r[c.key] as number) : (r[c.key] as number), c.digits)}
+                      {c.key === "attackTime"
+                        ? fmtAttackTime(r.attackTime)
+                        : fmt(["str", "agi", "int"].includes(c.key) ? wholeAttribute(r[c.key] as number) : (r[c.key] as number), c.digits)}
                     </td>
                   ))}
                 </tr>

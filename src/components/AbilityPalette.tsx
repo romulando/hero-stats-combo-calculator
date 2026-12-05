@@ -1,7 +1,7 @@
 "use client";
 import type { AbilityDef, HeroLevelStats } from "@/types/dota";
 import { valueAtLevel } from "@/lib/dotaMath";
-import { fmt, fmtSec } from "@/lib/format";
+import { fmt, fmtAttackTime, fmtSec } from "@/lib/format";
 import { aoeInfo, castRangeInfo } from "@/lib/abilityInfo";
 import { AbilityIcon, DamageBadge } from "./ui";
 
@@ -143,7 +143,7 @@ export function BasicAttackCard({ stats, onAddAttack }: { stats: HeroLevelStats;
       <div className="mr-auto">
         <div className="text-sm font-semibold">Ataque Básico</div>
         <div className="text-[11px] text-mist">
-          {fmt(stats.attackAvg, 1)} dano físico · {fmtSec(stats.attackTime, 3)} por ataque
+          {fmt(stats.attackAvg, 1)} dano físico · {fmtAttackTime(stats.attackTime)}s por ataque
         </div>
       </div>
       {[1, 3, 5].map((n) => (

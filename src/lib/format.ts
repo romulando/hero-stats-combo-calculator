@@ -5,6 +5,9 @@ export const fmt = (n: number, digits = 0) =>
 
 export const fmtSec = (n: number, digits = 2) => `${fmt(n, digits)}s`;
 
+/** Tempo por ataque como no jogo: 2 casas, 5 na terceira sobe (1,065 → 1,07; 1,064 → 1,06). Só na exibição. */
+export const fmtAttackTime = (n: number) => fmt(n + 1e-9, 2);
+
 export const ATTR_LABEL: Record<PrimaryAttr, string> = {
   str: "Força",
   agi: "Agilidade",
