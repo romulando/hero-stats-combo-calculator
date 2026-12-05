@@ -5,6 +5,7 @@ import { STEAM_CDN } from "./cdn";
 import { buildHeroAliases } from "@/data/heroAliases";
 // Tempos de animação raspados da Liquipedia (npm run scrape:liquipedia) — CC-BY-SA 3.0.
 import liquipedia from "@/data/liquipedia/animations.json";
+import { PAYLOAD_SCHEMA } from "./payloadSchema";
 
 export { STEAM_CDN };
 
@@ -47,6 +48,8 @@ export interface RawAbility {
 export type SerializableAbility = Omit<AbilityDef, "compute">;
 
 export interface DotaDataPayload {
+  /** Versão do formato (PAYLOAD_SCHEMA): caches com outra versão são descartados. */
+  schema: number;
   heroes: Hero[];
   abilities: Record<string, SerializableAbility>;
   /** shortName do herói → chaves das habilidades na ordem do jogo. */
@@ -238,5 +241,5 @@ export function buildPayload(
     for (const key of list) abilities[key] ??= normalizeAbility(key, rawAbilities[key]);
   }
 
-  return { heroes, abilities, heroAbilities, source, fetchedAt: new Date().toISOString() };
+  return { schema: PAYLOAD_SCHEMA, heroes, abilities, heroAbilities, source, fetchedAt: new Date().toISOString() };
 }

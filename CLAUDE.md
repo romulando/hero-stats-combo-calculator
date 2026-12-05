@@ -36,7 +36,7 @@ dotaconstants hero_abil. ┘      │  cache em memória de 6h; se falhar → sr
                              canalização; cast point (jogo) e backswing (Liquipedia)
                                 ▼  JSON (~775 KB)
                          src/lib/useDotaData.ts  (cliente)
-                           • localStorage "dota-calc:data:v3", TTL 12h
+                           • localStorage "dota-calc:data", TTL 12h, validado pelo PAYLOAD_SCHEMA
                            • applyOverrides() de src/data/abilitiesData.ts (ajustes finos e fórmulas)
                                 ▼
                          src/components/CalculatorApp.tsx → painéis e construtor de combo
@@ -44,9 +44,10 @@ dotaconstants hero_abil. ┘      │  cache em memória de 6h; se falhar → sr
                            • ?hero=<shortName> na URL abre direto naquele herói
 ```
 
-> ⚠️ **Mudou o formato do payload** (novos campos em `Hero`/`AbilityDef` vindos do servidor)? Troque a chave
-> `STORAGE_KEY` em `src/lib/useDotaData.ts` (ex.: `v3` → `v4`) e coloque a chave antiga em `OLD_KEYS`, para ela ser apagada.
-> Senão, o navegador dos usuários continua usando o payload antigo por até 12h.
+> ⚠️ **Mudou o formato do payload** (novos campos em `Hero`/`AbilityDef` vindos do servidor)? Aumente
+> `PAYLOAD_SCHEMA` em `src/lib/payloadSchema.ts`. O navegador descarta o cache local com outra versão, e o servidor
+> descarta o cache em memória. `/api/dota` responde com `Cache-Control: no-store`; não coloque cache HTTP de volta,
+> porque o navegador passaria a reaproveitar respostas antigas.
 
 ## Mapa de arquivos
 
@@ -66,6 +67,7 @@ src/
     abilityInfo.ts        alcance de conjuração, alcance real da linha (Earth Spike 650 → 925), AoE/largura
     format.ts             formatação pt-BR, cores e rótulos por tipagem/atributo
     cdn.ts                STEAM_CDN (separado para o cliente não importar normalize.ts)
+    payloadSchema.ts      PAYLOAD_SCHEMA: versão do formato do payload (invalida caches antigos)
   data/
     abilitiesData.ts      ABILITY_OVERRIDES (ajustes finos/fórmulas), MAPPED_HEROES, applyOverrides()
     comboPresets.ts       combos sugeridos ("★ Carregar combo sugerido")

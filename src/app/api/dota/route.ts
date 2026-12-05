@@ -2,6 +2,7 @@
 // Busca dados ao vivo (OpenDota + dotaconstants) e cai no snapshot local se falhar.
 import { NextResponse } from "next/server";
 import { buildPayload, type DotaDataPayload, type RawAbility, type RawHero } from "@/lib/normalize";
+import { PAYLOAD_SCHEMA } from "@/lib/payloadSchema";
 import snapshotHeroes from "@/data/snapshot/heroes.json";
 import snapshotAbilities from "@/data/snapshot/abilities.json";
 import snapshotHeroAbilities from "@/data/snapshot/hero_abilities.json";
@@ -41,7 +42,8 @@ function loadSnapshot(): DotaDataPayload {
 export async function GET(request: Request) {
   const forceSnapshot = new URL(request.url).searchParams.get("source") === "snapshot";
 
-  if (!forceSnapshot && memoryCache && memoryCache.expires > Date.now()) {
+  // Só reaproveita o cache em memória se ele foi montado com o formato atual do payload.
+  if (!forceSnapshot && memoryCache && memoryCache.expires > Date.now() && memoryCache.payload.schema === PAYLOAD_SCHEMA) {
     return respond(memoryCache.payload);
   }
 
@@ -62,7 +64,7 @@ export async function GET(request: Request) {
 }
 
 function respond(payload: DotaDataPayload) {
-  return NextResponse.json(payload, {
-    headers: { "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400" },
-  });
+  // no-store: o cliente já guarda o payload no localStorage (validado pelo PAYLOAD_SCHEMA) e o servidor em memória.
+  // Cache HTTP aqui fazia o navegador reaproveitar respostas antigas (até 24h) depois de mudanças no formato.
+  return NextResponse.json(payload, { headers: { "Cache-Control": "no-store" } });
 }

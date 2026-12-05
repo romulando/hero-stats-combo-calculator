@@ -4,10 +4,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AbilityDef, Hero } from "@/types/dota";
 import type { DotaDataPayload } from "@/lib/normalize";
 import { applyOverrides } from "@/data/abilitiesData";
+import { PAYLOAD_SCHEMA } from "@/lib/payloadSchema";
 
-// v3: payload com tempos da Liquipedia (incl. backswing de ataque) e apelidos (invalida caches antigos).
-const STORAGE_KEY = "dota-calc:data:v3";
-const OLD_KEYS = ["dota-calc:data:v1", "dota-calc:data:v2"];
+// Chave fixa: a validade do cache é decidida pelo PAYLOAD_SCHEMA gravado no próprio payload.
+const STORAGE_KEY = "dota-calc:data";
+const OLD_KEYS = ["dota-calc:data:v1", "dota-calc:data:v2", "dota-calc:data:v3"];
 const TTL_MS = 12 * 60 * 60 * 1000;
 
 interface Stored {
@@ -22,6 +23,7 @@ function readCache(): DotaDataPayload | null {
     if (!raw) return null;
     const stored = JSON.parse(raw) as Stored;
     if (Date.now() - stored.savedAt > TTL_MS) return null;
+    if (stored.payload?.schema !== PAYLOAD_SCHEMA) return null; // formato antigo: baixa de novo
     return stored.payload;
   } catch {
     return null;
@@ -63,7 +65,7 @@ export function useDotaData() {
       }
     }
     try {
-      const res = await fetch("/api/dota");
+      const res = await fetch("/api/dota", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as DotaDataPayload;
       setPayload(data);

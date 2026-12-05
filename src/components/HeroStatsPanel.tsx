@@ -179,7 +179,7 @@ export function StatsGrid({ hero, stats }: { hero: Hero; stats: HeroLevelStats }
           value={stats.attackBackswingEstimated ? "N/A*" : `${fmt(stats.attackBackswing, 3)}s`}
           sub={
             stats.attackBackswingEstimated || hero.attack_backswing == null
-              ? "sem dado na Liquipedia"
+              ? "sem dado — clique em ↻ Atualizar"
               : `base ${fmt(hero.attack_backswing, 2)}s ÷ ${fmt(asFactor, 2)}`
           }
           hint="Resto da animação depois do golpe (pode ser cortado). Escala com a attack speed. Fonte: Liquipedia."
