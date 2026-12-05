@@ -82,6 +82,7 @@ const findKey = (o: KV, key: string): KV | undefined => {
 /* ------------------------------ extração ------------------------------ */
 // Campo do app → chave no jogo. Só os campos já comparados com o app.
 const HERO_FIELDS: Record<string, string> = {
+  base_health: "StatusHealth", base_mana: "StatusMana",
   base_str: "AttributeBaseStrength", str_gain: "AttributeStrengthGain",
   base_agi: "AttributeBaseAgility", agi_gain: "AttributeAgilityGain",
   base_int: "AttributeBaseIntelligence", int_gain: "AttributeIntelligenceGain",

@@ -164,7 +164,7 @@ Para cada etapa, em ordem, com `t` = instante em que a ação começa:
 
 ## Prioridade das fontes de dados
 
-**Arquivos do jogo instalado (VPK) vencem** nos status base do herói (menos HP/mana base) e em mana, cooldown e cast
+**Arquivos do jogo instalado (VPK) vencem** nos status base do herói (incluindo HP e mana base) e em mana, cooldown e cast
 point das habilidades ativas (quando diferem; selo **Jogo** no card). Ficam em `src/data/vpk/*.json`, gerados por
 `npm run extract:vpk` (`scripts/extract-vpk.ts`, somente leitura; `DOTA_DIR` se o jogo estiver em outra pasta).
 ⚠️ Não atualizam sozinhos: **rode o comando depois de cada patch**, senão o valor antigo continua vencendo a Liquipedia.
@@ -173,7 +173,7 @@ O VPK não trouxe backswing nem conversões de atributo nos textos lidos. A tabe
 | Dado | 1ª fonte | 2ª fonte | Reserva |
 |---|---|---|---|
 | Status base do herói (atributos, ganhos, dano, armadura, regen, velocidade, alcance, BAT, AS base, primário) | Liquipedia `{{Hero infobox}}` | OpenDota `heroStats` | — |
-| HP/mana base | OpenDota (`base_health`/`base_mana`, iguais à Liquipedia: 200/75; Huskar 0 e Ogre 120 de mana) | — | 120 / 75 |
+| HP/mana base | Jogo (VPK): 200/75; Huskar 0 e Ogre Magi 120 de mana | OpenDota | 120 / 75 |
 | Conversões de atributo | Liquipedia `{{G|...}}` (`constants.json`) | — | números em `dotaMath.ts` |
 | Mana, cooldown | Liquipedia `mp`, `cd` | dotaconstants `mc`, `cd` | — |
 | Dano | Liquipedia trait `Damage` (ou `Damage per Second` × `Duration`) | dotaconstants `dmg`/atributos (heurística) | — |

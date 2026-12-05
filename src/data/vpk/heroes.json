@@ -3,6 +3,8 @@
  "gameFilesDate": "2026-12-05T07:56:07.193Z",
  "heroes": {
   "abaddon": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.6,
    "base_agi": 22,
@@ -21,6 +23,8 @@
    "base_mana_regen": 0
   },
   "abyssal_underlord": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 3.2,
    "base_agi": 12,
@@ -39,6 +43,8 @@
    "base_mana_regen": 0
   },
   "alchemist": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2.7,
    "base_agi": 19,
@@ -57,6 +63,8 @@
    "base_mana_regen": 0
   },
   "ancient_apparition": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 1.9,
    "base_agi": 20,
@@ -75,6 +83,8 @@
    "base_mana_regen": 0
   },
   "antimage": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 1.6,
    "base_agi": 25,
@@ -93,6 +103,8 @@
    "base_mana_regen": 0
   },
   "arc_warden": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.2,
    "base_agi": 22,
@@ -111,6 +123,8 @@
    "base_mana_regen": 0
   },
   "axe": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 2.7,
    "base_agi": 18,
@@ -129,6 +143,8 @@
    "base_mana_regen": 0
   },
   "bane": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2.5,
    "base_agi": 23,
@@ -147,6 +163,8 @@
    "base_mana_regen": 0
   },
   "batrider": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2.9,
    "base_agi": 13,
@@ -165,6 +183,8 @@
    "base_mana_regen": 0
   },
   "beastmaster": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 2.9,
    "base_agi": 19,
@@ -183,6 +203,8 @@
    "base_mana_regen": 0
   },
   "bloodseeker": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 2.7,
    "base_agi": 24,
@@ -201,6 +223,8 @@
    "base_mana_regen": 0
   },
   "bounty_hunter": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.5,
    "base_agi": 21,
@@ -219,6 +243,8 @@
    "base_mana_regen": 0.5
   },
   "brewmaster": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 3.2,
    "base_agi": 19,
@@ -237,6 +263,8 @@
    "base_mana_regen": 0
   },
   "bristleback": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.8,
    "base_agi": 17,
@@ -255,6 +283,8 @@
    "base_mana_regen": 0.4
   },
   "broodmother": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2.9,
    "base_agi": 20,
@@ -273,6 +303,8 @@
    "base_mana_regen": 0
   },
   "centaur": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 28,
    "str_gain": 4.3,
    "base_agi": 15,
@@ -291,6 +323,8 @@
    "base_mana_regen": 0
   },
   "chaos_knight": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 3.1,
    "base_agi": 18,
@@ -309,6 +343,8 @@
    "base_mana_regen": 0
   },
   "chen": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2.2,
    "base_agi": 15,
@@ -327,6 +363,8 @@
    "base_mana_regen": 0.5
   },
   "clinkz": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2,
    "base_agi": 25,
@@ -345,6 +383,8 @@
    "base_mana_regen": 0
   },
   "crystal_maiden": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 17,
    "str_gain": 2.2,
    "base_agi": 16,
@@ -363,6 +403,8 @@
    "base_mana_regen": 0
   },
   "dark_seer": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.6,
    "base_agi": 19,
@@ -381,6 +423,8 @@
    "base_mana_regen": 0
   },
   "dark_willow": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2,
    "base_agi": 18,
@@ -399,6 +443,8 @@
    "base_mana_regen": 0
   },
   "dawnbreaker": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 3.4,
    "base_agi": 14,
@@ -417,6 +463,8 @@
    "base_mana_regen": 0
   },
   "dazzle": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.3,
    "base_agi": 20,
@@ -435,6 +483,8 @@
    "base_mana_regen": 0.3
   },
   "death_prophet": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.9,
    "base_agi": 17,
@@ -453,6 +503,8 @@
    "base_mana_regen": 0.5
   },
   "disruptor": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.4,
    "base_agi": 15,
@@ -471,6 +523,8 @@
    "base_mana_regen": 0
   },
   "doom_bringer": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 3.6,
    "base_agi": 15,
@@ -489,6 +543,8 @@
    "base_mana_regen": 0
   },
   "dragon_knight": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 3.2,
    "base_agi": 14,
@@ -507,6 +563,8 @@
    "base_mana_regen": 0
   },
   "drow_ranger": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 16,
    "str_gain": 1.9,
    "base_agi": 24,
@@ -525,6 +583,8 @@
    "base_mana_regen": 0
   },
   "earth_spirit": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 3.8,
    "base_agi": 17,
@@ -543,6 +603,8 @@
    "base_mana_regen": 0
   },
   "earthshaker": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 3.7,
    "base_agi": 12,
@@ -561,6 +623,8 @@
    "base_mana_regen": 0.25
   },
   "elder_titan": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 26,
    "str_gain": 3,
    "base_agi": 16,
@@ -579,6 +643,8 @@
    "base_mana_regen": 0.25
   },
   "ember_spirit": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.5,
    "base_agi": 21,
@@ -597,6 +663,8 @@
    "base_mana_regen": 0
   },
   "enchantress": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 17,
    "str_gain": 2,
    "base_agi": 19,
@@ -615,6 +683,8 @@
    "base_mana_regen": 0.5
   },
   "enigma": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.5,
    "base_agi": 14,
@@ -633,6 +703,8 @@
    "base_mana_regen": 0.5
   },
   "faceless_void": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.6,
    "base_agi": 24,
@@ -651,6 +723,8 @@
    "base_mana_regen": 0
   },
   "furion": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.6,
    "base_agi": 14,
@@ -669,6 +743,8 @@
    "base_mana_regen": 0
   },
   "grimstroke": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.4,
    "base_agi": 18,
@@ -687,6 +763,8 @@
    "base_mana_regen": 0
   },
   "gyrocopter": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.5,
    "base_agi": 25,
@@ -705,6 +783,8 @@
    "base_mana_regen": 0
   },
   "hoodwink": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 16,
    "str_gain": 2,
    "base_agi": 22,
@@ -723,6 +803,8 @@
    "base_mana_regen": 0
   },
   "huskar": {
+   "base_health": 200,
+   "base_mana": 0,
    "base_str": 22,
    "str_gain": 3.4,
    "base_agi": 10,
@@ -741,6 +823,8 @@
    "base_mana_regen": 0
   },
   "invoker": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.5,
    "base_agi": 14,
@@ -759,6 +843,8 @@
    "base_mana_regen": 0
   },
   "jakiro": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 2.8,
    "base_agi": 15,
@@ -777,6 +863,8 @@
    "base_mana_regen": 0.25
   },
   "juggernaut": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2,
    "base_agi": 32,
@@ -795,6 +883,8 @@
    "base_mana_regen": 0
   },
   "keeper_of_the_light": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2.3,
    "base_agi": 15,
@@ -813,6 +903,8 @@
    "base_mana_regen": 0
   },
   "kez": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.8,
    "base_agi": 27,
@@ -831,6 +923,8 @@
    "base_mana_regen": 0.25
   },
   "kunkka": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 3.6,
    "base_agi": 14,
@@ -849,6 +943,8 @@
    "base_mana_regen": 0
   },
   "largo": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 3.6,
    "base_agi": 14,
@@ -867,6 +963,8 @@
    "base_mana_regen": 0
   },
   "legion_commander": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 2.8,
    "base_agi": 18,
@@ -885,6 +983,8 @@
    "base_mana_regen": 0
   },
   "leshrac": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.5,
    "base_agi": 17,
@@ -903,6 +1003,8 @@
    "base_mana_regen": 0
   },
   "lich": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.1,
    "base_agi": 17,
@@ -921,6 +1023,8 @@
    "base_mana_regen": -1
   },
   "life_stealer": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2.4,
    "base_agi": 15,
@@ -939,6 +1043,8 @@
    "base_mana_regen": 0
   },
   "lina": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.4,
    "base_agi": 21,
@@ -957,6 +1063,8 @@
    "base_mana_regen": 0
   },
   "lion": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2.4,
    "base_agi": 18,
@@ -975,6 +1083,8 @@
    "base_mana_regen": 0
   },
   "lone_druid": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.7,
    "base_agi": 22,
@@ -993,6 +1103,8 @@
    "base_mana_regen": 0
   },
   "luna": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.2,
    "base_agi": 24,
@@ -1011,6 +1123,8 @@
    "base_mana_regen": 0
   },
   "lycan": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 28,
    "str_gain": 3.4,
    "base_agi": 18,
@@ -1029,6 +1143,8 @@
    "base_mana_regen": 0
   },
   "magnataur": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 3.1,
    "base_agi": 14,
@@ -1047,6 +1163,8 @@
    "base_mana_regen": 0.5
   },
   "marci": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 3.2,
    "base_agi": 22,
@@ -1065,6 +1183,8 @@
    "base_mana_regen": 0
   },
   "mars": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 3.7,
    "base_agi": 18,
@@ -1083,6 +1203,8 @@
    "base_mana_regen": 0.5
   },
   "medusa": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 0,
    "str_gain": 0,
    "base_agi": 22,
@@ -1101,6 +1223,8 @@
    "base_mana_regen": 0
   },
   "meepo": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2,
    "base_agi": 17,
@@ -1119,6 +1243,8 @@
    "base_mana_regen": 0.25
   },
   "mirana": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.2,
    "base_agi": 26,
@@ -1137,6 +1263,8 @@
    "base_mana_regen": 0.4
   },
   "monkey_king": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.8,
    "base_agi": 23,
@@ -1155,6 +1283,8 @@
    "base_mana_regen": 0
   },
   "morphling": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 16,
    "str_gain": 2.8,
    "base_agi": 33,
@@ -1173,6 +1303,8 @@
    "base_mana_regen": 0
   },
   "muerta": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2,
    "base_agi": 21,
@@ -1191,6 +1323,8 @@
    "base_mana_regen": 0
   },
   "naga_siren": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.4,
    "base_agi": 22,
@@ -1209,6 +1343,8 @@
    "base_mana_regen": 0
   },
   "necrolyte": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2.3,
    "base_agi": 12,
@@ -1227,6 +1363,8 @@
    "base_mana_regen": 0
   },
   "nevermore": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.7,
    "base_agi": 25,
@@ -1245,6 +1383,8 @@
    "base_mana_regen": 0.3
   },
   "night_stalker": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 3,
    "base_agi": 18,
@@ -1263,6 +1403,8 @@
    "base_mana_regen": 0.25
   },
   "nyx_assassin": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 17,
    "str_gain": 2.7,
    "base_agi": 18,
@@ -1281,6 +1423,8 @@
    "base_mana_regen": 0
   },
   "obsidian_destroyer": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.7,
    "base_agi": 17,
@@ -1299,6 +1443,8 @@
    "base_mana_regen": 0
   },
   "ogre_magi": {
+   "base_health": 200,
+   "base_mana": 120,
    "base_str": 26,
    "str_gain": 4,
    "base_agi": 14,
@@ -1317,6 +1463,8 @@
    "base_mana_regen": 0
   },
   "omniknight": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 3.1,
    "base_agi": 15,
@@ -1335,6 +1483,8 @@
    "base_mana_regen": 0
   },
   "oracle": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.2,
    "base_agi": 15,
@@ -1353,6 +1503,8 @@
    "base_mana_regen": 0.5
   },
   "pangolier": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.7,
    "base_agi": 17,
@@ -1371,6 +1523,8 @@
    "base_mana_regen": 0
   },
   "phantom_assassin": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.2,
    "base_agi": 22,
@@ -1389,6 +1543,8 @@
    "base_mana_regen": 0
   },
   "phantom_lancer": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.2,
    "base_agi": 26,
@@ -1407,6 +1563,8 @@
    "base_mana_regen": 0
   },
   "phoenix": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 3.3,
    "base_agi": 12,
@@ -1425,6 +1583,8 @@
    "base_mana_regen": 0
   },
   "primal_beast": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 26,
    "str_gain": 4.3,
    "base_agi": 15,
@@ -1443,6 +1603,8 @@
    "base_mana_regen": 0
   },
   "puck": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 17,
    "str_gain": 2.4,
    "base_agi": 16,
@@ -1461,6 +1623,8 @@
    "base_mana_regen": 0.5
   },
   "pudge": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 3,
    "base_agi": 13,
@@ -1479,6 +1643,8 @@
    "base_mana_regen": 0
   },
   "pugna": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2,
    "base_agi": 16,
@@ -1497,6 +1663,8 @@
    "base_mana_regen": 0.75
   },
   "queenofpain": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.4,
    "base_agi": 20,
@@ -1515,6 +1683,8 @@
    "base_mana_regen": 0
   },
   "rattletrap": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 26,
    "str_gain": 3.2,
    "base_agi": 13,
@@ -1533,6 +1703,8 @@
    "base_mana_regen": 0
   },
   "razor": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.8,
    "base_agi": 24,
@@ -1551,6 +1723,8 @@
    "base_mana_regen": 0
   },
   "riki": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2,
    "base_agi": 26,
@@ -1569,6 +1743,8 @@
    "base_mana_regen": 0
   },
   "ringmaster": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.1,
    "base_agi": 11,
@@ -1587,6 +1763,8 @@
    "base_mana_regen": 0
   },
   "rubick": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2,
    "base_agi": 23,
@@ -1605,6 +1783,8 @@
    "base_mana_regen": 0.5
   },
   "sand_king": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2.5,
    "base_agi": 19,
@@ -1623,6 +1803,8 @@
    "base_mana_regen": 0
   },
   "shadow_demon": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 2.6,
    "base_agi": 18,
@@ -1641,6 +1823,8 @@
    "base_mana_regen": 0
   },
   "shadow_shaman": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.3,
    "base_agi": 16,
@@ -1659,6 +1843,8 @@
    "base_mana_regen": 0
   },
   "shredder": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 3.6,
    "base_agi": 13,
@@ -1677,6 +1863,8 @@
    "base_mana_regen": 0.5
   },
   "silencer": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.2,
    "base_agi": 22,
@@ -1695,6 +1883,8 @@
    "base_mana_regen": 0
   },
   "skeleton_king": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.8,
    "base_agi": 16,
@@ -1713,6 +1903,8 @@
    "base_mana_regen": 0
   },
   "skywrath_mage": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2,
    "base_agi": 13,
@@ -1731,6 +1923,8 @@
    "base_mana_regen": 0.5
   },
   "slardar": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 3.4,
    "base_agi": 17,
@@ -1749,6 +1943,8 @@
    "base_mana_regen": 0
   },
   "slark": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.1,
    "base_agi": 21,
@@ -1767,6 +1963,8 @@
    "base_mana_regen": 0
   },
   "snapfire": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 3.5,
    "base_agi": 16,
@@ -1785,6 +1983,8 @@
    "base_mana_regen": 0
   },
   "sniper": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2,
    "base_agi": 27,
@@ -1803,6 +2003,8 @@
    "base_mana_regen": 0
   },
   "spectre": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.3,
    "base_agi": 29,
@@ -1821,6 +2023,8 @@
    "base_mana_regen": 0
   },
   "spirit_breaker": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 28,
    "str_gain": 3.3,
    "base_agi": 17,
@@ -1839,6 +2043,8 @@
    "base_mana_regen": 0.5
   },
   "storm_spirit": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2,
    "base_agi": 22,
@@ -1857,6 +2063,8 @@
    "base_mana_regen": 0
   },
   "sven": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 24,
    "str_gain": 3.5,
    "base_agi": 18,
@@ -1875,6 +2083,8 @@
    "base_mana_regen": 0
   },
   "techies": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.6,
    "base_agi": 16,
@@ -1893,6 +2103,8 @@
    "base_mana_regen": 0.5
   },
   "templar_assassin": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.4,
    "base_agi": 23,
@@ -1911,6 +2123,8 @@
    "base_mana_regen": 0
   },
   "terrorblade": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2,
    "base_agi": 23,
@@ -1929,6 +2143,8 @@
    "base_mana_regen": 0
   },
   "tidehunter": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 3.7,
    "base_agi": 15,
@@ -1947,6 +2163,8 @@
    "base_mana_regen": 0
   },
   "tinker": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.3,
    "base_agi": 17,
@@ -1965,6 +2183,8 @@
    "base_mana_regen": 0.5
   },
   "tiny": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 30,
    "str_gain": 4.2,
    "base_agi": 0,
@@ -1983,6 +2203,8 @@
    "base_mana_regen": 0
   },
   "treant": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 3.4,
    "base_agi": 15,
@@ -2001,6 +2223,8 @@
    "base_mana_regen": 0.25
   },
   "troll_warlord": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.5,
    "base_agi": 24,
@@ -2019,6 +2243,8 @@
    "base_mana_regen": 0
   },
   "tusk": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 23,
    "str_gain": 3.9,
    "base_agi": 23,
@@ -2037,6 +2263,8 @@
    "base_mana_regen": 0.5
   },
   "undying": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.4,
    "base_agi": 13,
@@ -2055,6 +2283,8 @@
    "base_mana_regen": 0.5
   },
   "ursa": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 25,
    "str_gain": 2.4,
    "base_agi": 18,
@@ -2073,6 +2303,8 @@
    "base_mana_regen": 0
   },
   "vengefulspirit": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.6,
    "base_agi": 23,
@@ -2091,6 +2323,8 @@
    "base_mana_regen": 0
   },
   "venomancer": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 2.1,
    "base_agi": 25,
@@ -2109,6 +2343,8 @@
    "base_mana_regen": 0
   },
   "viper": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.4,
    "base_agi": 21,
@@ -2127,6 +2363,8 @@
    "base_mana_regen": 0
   },
   "visage": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.8,
    "base_agi": 12,
@@ -2145,6 +2383,8 @@
    "base_mana_regen": 0
   },
   "void_spirit": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.6,
    "base_agi": 22,
@@ -2163,6 +2403,8 @@
    "base_mana_regen": 0
   },
   "warlock": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.4,
    "base_agi": 10,
@@ -2181,6 +2423,8 @@
    "base_mana_regen": 0
   },
   "weaver": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 16,
    "str_gain": 2.1,
    "base_agi": 17,
@@ -2199,6 +2443,8 @@
    "base_mana_regen": 0.5
   },
   "windrunner": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 18,
    "str_gain": 2.6,
    "base_agi": 20,
@@ -2217,6 +2463,8 @@
    "base_mana_regen": 0.25
   },
   "winter_wyvern": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 22,
    "str_gain": 2.5,
    "base_agi": 16,
@@ -2235,6 +2483,8 @@
    "base_mana_regen": 0.5
   },
   "wisp": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 19,
    "str_gain": 3,
    "base_agi": 14,
@@ -2253,6 +2503,8 @@
    "base_mana_regen": 0
   },
   "witch_doctor": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 20,
    "str_gain": 2.1,
    "base_agi": 13,
@@ -2271,6 +2523,8 @@
    "base_mana_regen": 0
   },
   "zuus": {
+   "base_health": 200,
+   "base_mana": 75,
    "base_str": 21,
    "str_gain": 2.1,
    "base_agi": 11,
