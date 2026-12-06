@@ -218,7 +218,8 @@ export function CalculatorApp() {
       )}
 
       <footer className="mt-6 border-t border-ink-800 pt-3 text-center text-[11px] text-fog">
-        Dados de heróis e habilidades: OpenDota / dotaconstants · Tempos de animação (backswing):{" "}
+        Dados de heróis e habilidades: arquivos do Dota 2 instalado, com OpenDota / dotaconstants como reserva · Backswing
+        e constantes:{" "}
         <a href="https://liquipedia.net/dota2" target="_blank" rel="noreferrer" className="text-mist underline hover:text-bone">
           Liquipedia
         </a>{" "}

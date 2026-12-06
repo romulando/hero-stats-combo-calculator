@@ -74,7 +74,7 @@ export function AbilityPalette({
                   {!!ab.fromLiquipedia?.length && (
                     <span
                       className="ml-auto shrink-0 rounded bg-ink-700/70 px-1 text-[9px] font-semibold uppercase tracking-wider text-fog"
-                      title={`Da Liquipedia: ${ab.fromLiquipedia.join(", ")}. O resto vem do dotaconstants.`}
+                      title={`Da Liquipedia: ${ab.fromLiquipedia.join(", ")}. O resto vem do jogo ou do dotaconstants.`}
                     >
                       LQ
                     </span>
@@ -152,9 +152,9 @@ export function AbilityPalette({
       </div>
 
       <p className="text-[11px] text-fog">
-        Números da Liquipedia (selo LQ; passe o mouse para ver os campos) com dotaconstants como reserva · N/A* = sem
-        backswing em nenhuma fonte (o cálculo usa 0,5s; ajuste no ⚙ da etapa).
-        Clique no ícone para adicionar ao combo.
+        Selo <b>Jogo</b>: dados do Dota instalado · selo <b>LQ</b>: Liquipedia (passe o mouse para ver os campos) ·
+        N/A* = sem backswing em nenhuma fonte (o cálculo usa 0,5s; ajuste no ⚙ da etapa). Clique no ícone para
+        adicionar ao combo.
       </p>
     </div>
   );
